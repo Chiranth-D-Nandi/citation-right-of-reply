@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+.cache/
+.DS_Store
+*.log
+tmp/
+playwright-report/
+test-results/
+audit-logs/

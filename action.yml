@@ -1,0 +1,17 @@
+name: "stet-check"
+description: "Verify W3C Web Annotation reply slips against a published record.json using @stet/check"
+inputs:
+  slips:
+    description: "Glob or path to slip JSON file(s)"
+    required: true
+  record:
+    description: "Path to record.json"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - shell: bash
+      run: node "${{ github.action_path }}/packages/stet-check/bin/cli.js" verify ${{ inputs.slips }} "${{ inputs.record }}"
