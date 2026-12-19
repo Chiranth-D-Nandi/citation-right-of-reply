@@ -1,0 +1,169 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  OutboundGate,
+  checkSentence,
+  outcome,
+  slip,
+  verifySlip,
+  stale,
+  question,
+  validateReply
+} from "../src/index.js";
+
+const HALDEN = {
+  source: "Halden Sleep Cohort",
+  home: "https://record.example/",
+  version: 3,
+  status: "current",
+  notice: "",
+  design: "observational",
+  population: "people",
+  population_words: [],
+  passages: [
+    {
+      id: "p1",
+      text: "Among 4,210 adults followed for 6 years, a regular bedtime was associated with a 19% lower rate of reported heart events.",
+      locator: "Results, para 2"
+    },
+    {
+      id: "p2",
+      text: "Because the cohort is observational, we wrote \"the design cannot establish whether bedtime regularity caused the difference.\"",
+      locator: "Discussion, para 4"
+    }
+  ],
+  limits: [
+    { id: "l1", text: "The design cannot establish causation." },
+    { id: "l2", text: "Heart events were self-reported." }
+  ]
+};
+
+test("faithful sentence stands", () => {
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events in 4,210 adults.";
+  const c = checkSentence(s, HALDEN, ["p1"]);
+  assert.deepEqual(c.issues, []);
+  assert.equal(outcome(c, "stands"), "stands");
+});
+
+test("causal claim from observational study is narrowed, even if the source agent says it stands", () => {
+  const s = "A regular bedtime prevents heart events, with a 19% drop in 4,210 adults.";
+  const c = checkSentence(s, HALDEN, ["p1"]);
+  assert.ok(c.issues.some((i) => i.code === "causal_claim"));
+  assert.equal(outcome(c, "stands"), "narrower");
+});
+
+test("wrong number", () => {
+  const s = "A regular bedtime was associated with a 29% lower rate of heart events.";
+  const c = checkSentence(s, HALDEN, ["p1"]);
+  assert.ok(c.issues.some((i) => i.code === "number_not_found" && i.detail === "29"));
+  assert.equal(outcome(c, "stands"), "narrower");
+});
+
+test("invented quotation is a conflict", () => {
+  const s = "The authors said \"bedtime regularity definitely stops heart attacks\" in the study.";
+  const c = checkSentence(s, HALDEN, ["p2"]);
+  assert.ok(c.issues.some((i) => i.code === "quote_not_found"));
+  assert.equal(outcome(c, "stands"), "conflict");
+});
+
+test("real quotation passes", () => {
+  const s = "The authors wrote \"the design cannot establish whether bedtime regularity caused the difference.\"";
+  const c = checkSentence(s, HALDEN, ["p2"]);
+  assert.deepEqual(c.issues, []);
+  assert.equal(outcome(c, "stands"), "stands");
+});
+
+test("animal study must say so", () => {
+  const mouseRecord = {
+    ...HALDEN,
+    population: "mice",
+    population_words: ["mouse", "rodent"]
+  };
+  const missing = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const c1 = checkSentence(missing, mouseRecord, ["p1"]);
+  assert.ok(c1.issues.some((i) => i.code === "population_missing"));
+  assert.equal(outcome(c1, "stands"), "narrower");
+
+  const present = "In mice, a regular bedtime was associated with a 19% lower rate of heart events.";
+  const c2 = checkSentence(present, mouseRecord, ["p1"]);
+  assert.ok(!c2.issues.some((i) => i.code === "population_missing"));
+});
+
+test("a source cannot cite an unpublished passage", () => {
+  const s = "A regular bedtime was associated with a 19% lower rate.";
+  const c = checkSentence(s, HALDEN, ["zz9"]);
+  assert.ok(c.issues.some((i) => i.code === "unknown_passage"));
+  assert.equal(outcome(c, "stands"), "conflict");
+});
+
+test("retraction", () => {
+  const retracted = { ...HALDEN, status: "retracted", notice: "Retracted by the editors." };
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const c = checkSentence(s, retracted, ["p1"]);
+  assert.ok(c.issues.some((i) => i.code === "retracted"));
+  assert.equal(outcome(c, "stands"), "conflict");
+});
+
+test("a dispute is the source's view, kept apart from the checks", () => {
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const c = checkSentence(s, HALDEN, ["p1"]);
+  assert.deepEqual(c.issues, []);
+  assert.equal(outcome(c, "disputes"), "disputed");
+});
+
+test("no reply never becomes a pass", () => {
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const c = checkSentence(s, HALDEN, []);
+  assert.equal(outcome(c, "cannot_say"), "no_reply");
+  assert.equal(outcome(c, "none"), "no_reply");
+  assert.equal(outcome(c, "stands"), "no_reply");
+  const bad = validateReply("not json at all");
+  assert.equal(bad.ok, false);
+  assert.equal(bad.reason, "unreadable reply");
+});
+
+test("gate lets out only the approved sentence, once, to that host", () => {
+  const gate = new OutboundGate();
+  const s = "A regular bedtime was associated with a 19% lower rate.";
+  const q = gate.approve("https://record.example", s);
+  assert.equal(q, question(s));
+  assert.equal(gate.check({ peerOrigin: "https://record.example", requestText: q }), true);
+  assert.throws(() => gate.check({ peerOrigin: "https://record.example", requestText: q }), /Blocked before contact/);
+});
+
+test("correction makes an old slip stale and re-checks it", async () => {
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const c = checkSentence(s, HALDEN, ["p1"]);
+  const oldSlip = await slip({
+    sentence: s,
+    record: HALDEN,
+    check: c,
+    stance: "stands",
+    note: "Matches passage p1.",
+    when: "2026-12-22T00:00:00.000Z"
+  });
+  const v3Check = await verifySlip(oldSlip, HALDEN);
+  assert.equal(v3Check.ok, true);
+  assert.equal(v3Check.stale, false);
+
+  const v4Record = {
+    ...HALDEN,
+    version: 4,
+    status: "corrected",
+    notice: "Corrected: the rate is 14%, not 19%.",
+    passages: [
+      { ...HALDEN.passages[0], text: "Among 4,210 adults followed for 6 years, a regular bedtime was associated with a 14% lower rate of reported heart events." },
+      HALDEN.passages[1]
+    ]
+  };
+  const staleList = stale([oldSlip], v4Record);
+  assert.equal(staleList.length, 1);
+  assert.ok(staleList[0].now.issues.some((i) => i.code === "number_not_found" && i.detail === "19"));
+
+  const v4Verify = await verifySlip(oldSlip, v4Record);
+  assert.equal(v4Verify.digestOk, true);
+  assert.equal(v4Verify.versionOk, false);
+  assert.equal(v4Verify.stale, true);
+  assert.equal(v4Verify.ok, false);
+  assert.equal(v4Verify.outcomeNow, "narrower");
+});

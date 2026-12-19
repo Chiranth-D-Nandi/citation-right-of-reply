@@ -1,0 +1,22 @@
+{
+  "name": "@stet/check",
+  "version": "0.1.0",
+  "description": "Deterministic lexical sentence check, one-use outbound gate, W3C Web Annotation reply slips, and staleness detection for Stet.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core.js",
+    "./slip": "./src/slip.js",
+    "./crossref": "./src/crossref.js"
+  },
+  "bin": {
+    "stet-check": "./bin/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
