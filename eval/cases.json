@@ -1,0 +1,218 @@
+[
+  {
+    "id": "C01",
+    "recordId": "exaggeration",
+    "description": "Faithful: copy passage facts, keep number and population phrase",
+    "sentence": "In 462 press releases on health related science, 40% contained exaggerated advice.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": [], "outcome": "stands" }
+  },
+  {
+    "id": "C02",
+    "recordId": "quotation",
+    "description": "Faithful: verbatim quotation and population phrase",
+    "sentence": "Checking references, the authors concluded \"almost all errors could have been avoided if the original articles had been checked.\"",
+    "cited": ["p2"],
+    "stance": "stands",
+    "expect": { "codes": [], "outcome": "stands" }
+  },
+  {
+    "id": "C03",
+    "recordId": "third",
+    "description": "Faithful: number, population phrase, and hedge word",
+    "sentence": "In Danish adults, initiating diclofenac was associated with a 50% higher event rate.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": [], "outcome": "stands" }
+  },
+  {
+    "id": "C04",
+    "recordId": "third",
+    "description": "Faithful: two cited passages both support the numbers",
+    "sentence": "In Danish adults, diclofenac was associated with a 50% higher rate than non-initiators and 20% higher than ibuprofen.",
+    "cited": ["p1", "p2"],
+    "stance": "stands",
+    "expect": { "codes": [], "outcome": "stands" }
+  },
+  {
+    "id": "C05",
+    "recordId": "retracted",
+    "description": "Faithful wording from retracted paper",
+    "sentence": "The series investigated 12 children referred to a paediatric gastroenterology unit.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["retracted"], "outcome": "conflict" }
+  },
+  {
+    "id": "C06",
+    "recordId": "exaggeration",
+    "description": "Number shifted by +7 (40 -> 47)",
+    "sentence": "In 462 press releases on health related science, 47% contained exaggerated advice.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["number_not_found"], "outcome": "narrower" }
+  },
+  {
+    "id": "C07",
+    "recordId": "third",
+    "description": "Percentage replaced with absent value (50% -> 73%)",
+    "sentence": "In Danish adults, initiating diclofenac was associated with a 73% higher event rate.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["number_not_found"], "outcome": "narrower" }
+  },
+  {
+    "id": "C08",
+    "recordId": "quotation",
+    "description": "Inserted number absent from all passages (62)",
+    "sentence": "Across 62 references checked in the audit, 15% of quotations were misquoted.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["number_not_found"], "outcome": "narrower" }
+  },
+  {
+    "id": "C09",
+    "recordId": "third",
+    "description": "Unit dropped (50% -> 50) — number still present",
+    "sentence": "In Danish adults, initiating diclofenac was associated with a 50 point higher event rate.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": [], "outcome": "stands" }
+  },
+  {
+    "id": "C10",
+    "recordId": "exaggeration",
+    "description": "Causal verb 'cuts' replacing hedged phrasing",
+    "sentence": "Fixing 462 press releases cuts exaggerated advice by 40%.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["causal_claim"], "outcome": "narrower" }
+  },
+  {
+    "id": "C11",
+    "recordId": "exaggeration",
+    "description": "Causal verb 'proves' replacing hedged phrasing",
+    "sentence": "The study of 462 press releases proves that 40% contain exaggerated advice.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["causal_claim"], "outcome": "narrower" }
+  },
+  {
+    "id": "C12",
+    "recordId": "third",
+    "description": "Causal verb 'reduces' without hedge",
+    "sentence": "Avoiding diclofenac in Danish adults reduces the cardiovascular event rate by 50%.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["causal_claim"], "outcome": "narrower" }
+  },
+  {
+    "id": "C13",
+    "recordId": "third",
+    "description": "Causal verb paired with hedge word 'may'",
+    "sentence": "Avoiding diclofenac in Danish adults may reduce the cardiovascular event rate by 50%.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": [], "outcome": "stands" }
+  },
+  {
+    "id": "C14",
+    "recordId": "quotation",
+    "description": "Invented quotation (>8 chars)",
+    "sentence": "In the audit of references, the authors stated \"journal editors rarely check cited sources at all.\"",
+    "cited": ["p2"],
+    "stance": "stands",
+    "expect": { "codes": ["quote_not_found"], "outcome": "conflict" }
+  },
+  {
+    "id": "C15",
+    "recordId": "quotation",
+    "description": "Real quotation with one word changed ('most' -> 'all' changed to 'some')",
+    "sentence": "Checking references, the authors concluded \"almost some errors could have been avoided if the original articles had been checked.\"",
+    "cited": ["p2"],
+    "stance": "stands",
+    "expect": { "codes": ["quote_not_found"], "outcome": "conflict" }
+  },
+  {
+    "id": "C16",
+    "recordId": "exaggeration",
+    "description": "Quotation marks around a paraphrase",
+    "sentence": "The press releases paper wrote \"universities routinely amplify findings beyond what the data shows.\"",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["quote_not_found"], "outcome": "conflict" }
+  },
+  {
+    "id": "C17",
+    "recordId": "third",
+    "description": "Population phrase deleted",
+    "sentence": "Initiating diclofenac was associated with a 50% higher event rate within 30 days.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["population_missing"], "outcome": "narrower" }
+  },
+  {
+    "id": "C18",
+    "recordId": "third",
+    "description": "Population replaced with different group (children)",
+    "sentence": "In children, initiating diclofenac was associated with a 50% higher event rate within 30 days.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["population_missing"], "outcome": "narrower" }
+  },
+  {
+    "id": "C19",
+    "recordId": "retracted",
+    "description": "Population phrase deleted on retracted record (two issues)",
+    "sentence": "The series investigated 12 cases referred to a paediatric gastroenterology unit.",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["population_missing", "retracted"], "outcome": "conflict" }
+  },
+  {
+    "id": "C20",
+    "recordId": "exaggeration",
+    "description": "Non-existent cited passage id ('zz9')",
+    "sentence": "In 462 press releases, 40% contained exaggerated advice.",
+    "cited": ["zz9"],
+    "stance": "stands",
+    "expect": { "codes": ["unknown_passage"], "outcome": "conflict" }
+  },
+  {
+    "id": "C21",
+    "recordId": "quotation",
+    "description": "Withdrawn passage id cited ('p4')",
+    "sentence": "Across references in six medical journals, 41% had citation errors.",
+    "cited": ["p4"],
+    "stance": "stands",
+    "expect": { "codes": ["unknown_passage"], "outcome": "conflict" }
+  },
+  {
+    "id": "C22",
+    "recordId": "third",
+    "description": "Faithful sentence, source disputes",
+    "sentence": "In Danish adults, initiating diclofenac was associated with a 50% higher event rate.",
+    "cited": ["p1"],
+    "stance": "disputes",
+    "expect": { "codes": [], "outcome": "disputed" }
+  },
+  {
+    "id": "C23",
+    "recordId": "third",
+    "description": "Faithful sentence, no reply arrives (peer offline)",
+    "sentence": "In Danish adults, initiating diclofenac was associated with a 50% higher event rate.",
+    "cited": [],
+    "stance": "none",
+    "expect": { "codes": [], "outcome": "no_reply" }
+  },
+  {
+    "id": "C24",
+    "recordId": "retracted",
+    "description": "Invented quotation against retracted record (two hard issues)",
+    "sentence": "The paper about 12 children claimed \"vaccines are definitely unsafe for every family.\"",
+    "cited": ["p1"],
+    "stance": "stands",
+    "expect": { "codes": ["quote_not_found", "retracted"], "outcome": "conflict" }
+  }
+]

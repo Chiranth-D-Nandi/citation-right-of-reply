@@ -1,0 +1,136 @@
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { checkSentence, outcome } from "../packages/stet-check/src/index.js";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function sameSet(a, b) {
+  const sa = new Set(a);
+  const sb = new Set(b);
+  if (sa.size !== sb.size) return false;
+  for (const x of sa) if (!sb.has(x)) return false;
+  return true;
+}
+
+function getCommit() {
+  try {
+    return execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
+  } catch {
+    return "uncommitted";
+  }
+}
+
+async function main() {
+  const cases = JSON.parse(await readFile(path.join(ROOT, "eval", "cases.json"), "utf8"));
+  const records = new Map();
+  for (const slug of ["exaggeration", "quotation", "third", "retracted"]) {
+    const rec = JSON.parse(await readFile(path.join(ROOT, "records", slug, "record.json"), "utf8"));
+    records.set(slug, rec);
+  }
+
+  const rows = [];
+  let matches = 0;
+  const misses = [];
+
+  for (const tc of cases) {
+    const record = records.get(tc.recordId);
+    if (!record) throw new Error(`Unknown recordId: ${tc.recordId}`);
+    const check = checkSentence(tc.sentence, record, tc.cited);
+    const actualOutcome = outcome(check, tc.stance);
+    const actualCodes = [...new Set(check.issues.map((i) => i.code))].sort();
+    const expectCodes = [...new Set(tc.expect.codes)].sort();
+
+    const ok = sameSet(actualCodes, expectCodes) && actualOutcome === tc.expect.outcome;
+    if (ok) matches++;
+    else {
+      misses.push({
+        id: tc.id,
+        recordId: tc.recordId,
+        description: tc.description,
+        expectCodes,
+        actualCodes,
+        expectOutcome: tc.expect.outcome,
+        actualOutcome
+      });
+    }
+    rows.push({ ...tc, expectCodes, actualCodes, actualOutcome, ok });
+  }
+
+  const pct = ((matches / cases.length) * 100).toFixed(1);
+  console.log("ID   RECORD        RESULT  EXPECTED -> ACTUAL");
+  console.log("---  ------------  ------  --------------------------------");
+  for (const r of rows) {
+    const tag = r.ok ? "PASS" : "MISS";
+    console.log(
+      `${r.id.padEnd(4)} ${r.recordId.padEnd(13)} ${tag.padEnd(7)} [${r.expectCodes.join(",")}] ${r.expect.outcome} -> [${r.actualCodes.join(",")}] ${r.actualOutcome}`
+    );
+  }
+  console.log(`\nagreement: ${matches}/${cases.length} (${pct}%)`);
+
+  if (misses.length) {
+    console.log("\nMisses:");
+    for (const m of misses) {
+      console.log(`- ${m.id} (${m.recordId}): expected [${m.expectCodes.join(",")}] / ${m.expectOutcome}, got [${m.actualCodes.join(",")}] / ${m.actualOutcome}`);
+    }
+  }
+
+  const date = new Date().toISOString();
+  const commit = getCommit();
+  const mdLines = [
+    "# Evaluation Report",
+    "",
+    `Generated automatically by \`node eval/run_eval.mjs\` — do not hand-edit.`,
+    "",
+    `- **Date:** ${date}`,
+    `- **Commit:** \`${commit}\``,
+    `- **Agreement:** ${matches}/${cases.length} (${pct}%)`,
+    `- **Threshold:** >= 22/24 (90%)`,
+    "",
+    "## Per-case results",
+    "",
+    "| ID | Record | Description | Expected codes | Actual codes | Expected outcome | Actual outcome | Status |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- |"
+  ];
+
+  for (const r of rows) {
+    mdLines.push(
+      `| ${r.id} | ${r.recordId} | ${r.description} | \`${r.expectCodes.join(", ") || "[]"}\` | \`${r.actualCodes.join(", ") || "[]"}\` | \`${r.expect.outcome}\` | \`${r.actualOutcome}\` | ${r.ok ? "PASS" : "MISS"} |`
+    );
+  }
+
+  mdLines.push("", "## Misses", "");
+  if (misses.length === 0) {
+    mdLines.push("0 misses across all 24 mechanically derived cases.");
+  } else {
+    for (const m of misses) {
+      mdLines.push(
+        `- **${m.id}** (\`${m.recordId}\`): ${m.description}. Expected \`[${m.expectCodes.join(", ")}]\` / \`${m.expectOutcome}\`, got \`[${m.actualCodes.join(", ")}]\` / \`${m.actualOutcome}\`.`
+      );
+    }
+  }
+
+  mdLines.push(
+    "",
+    "## Limitations",
+    "",
+    "- Matching is lexical, not semantic; synonyms and paraphrases escape the deterministic check.",
+    "- The check never decides truth: the source's stance, the cited passages, and the writer's judgement are the authority.",
+    "- `no_reply` is never a pass or an approval.",
+    "- A passing check on a single sentence does not validate the rest of the draft.",
+    "- The 24 cases test deterministic check behaviour against four real published records; they do not measure LLM behaviour or real-world newsroom adoption.",
+    ""
+  );
+
+  await mkdir(path.join(ROOT, "docs"), { recursive: true });
+  await writeFile(path.join(ROOT, "docs", "EVALUATION.md"), mdLines.join("\n"), "utf8");
+  console.log("Wrote docs/EVALUATION.md");
+
+  process.exitCode = matches >= 22 ? 0 : 1;
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

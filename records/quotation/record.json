@@ -1,0 +1,68 @@
+{
+  "source": "de Lacey, Record & Wade (BMJ 1985)",
+  "home": "http://127.0.0.1:8802/",
+  "version": 3,
+  "status": "current",
+  "notice": "",
+  "design": "observational",
+  "population": "references",
+  "population_words": ["reference", "references", "quotations", "medical journals"],
+  "passages": [
+    {
+      "id": "p1",
+      "text": "The accuracy of 300 references and quotations in six medical journals was examined; 15% of the quotations in the original papers were misquoted.",
+      "locator": "Abstract, Results"
+    },
+    {
+      "id": "p2",
+      "text": "In the worst cases the authors concluded \"almost all errors could have been avoided if the original articles had been checked.\"",
+      "locator": "Discussion"
+    },
+    {
+      "id": "p3",
+      "text": "Overall citation errors occurred in 24% of the references examined across the six medical journals.",
+      "locator": "Results, Table 1"
+    },
+    {
+      "id": "p4",
+      "text": "Earlier preliminary count estimated 41% error rate prior to reconciliation of duplicate citations.",
+      "locator": "Preliminary draft note",
+      "withdrawn": true
+    }
+  ],
+  "limits": [
+    {
+      "id": "l1",
+      "text": "Only six medical journals were sampled from a single year, so error rates may differ in other journals or disciplines."
+    },
+    {
+      "id": "l2",
+      "text": "The audit classifies quotation accuracy and cannot determine whether an author misunderstood the cited paper."
+    }
+  ],
+  "meta": {
+    "doi": "10.1136/bmj.291.6499.884",
+    "title": "How accurate are quotations and references in medical journals?",
+    "container": "BMJ",
+    "published": "1985-9-28",
+    "url": "https://doi.org/10.1136/bmj.291.6499.884",
+    "authors": [
+      "G de Lacey",
+      "C Record",
+      "J Wade"
+    ],
+    "crossref": {
+      "checkedAt": "2026-12-22T15:21:57.227Z",
+      "updateTo": [],
+      "updatedBy": [],
+      "type": "journal-article"
+    }
+  },
+  "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-22",
+      "change": "initial publication of this record"
+    }
+  ]
+}
