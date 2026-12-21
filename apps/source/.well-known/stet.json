@@ -1,0 +1,17 @@
+{
+  "protocol": "stet-link/v1",
+  "exports": [
+    {
+      "network": "source_desk",
+      "front_man": "source_desk",
+      "aliases": [
+        "source_desk"
+      ],
+      "url": "source_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

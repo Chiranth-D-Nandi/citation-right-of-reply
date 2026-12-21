@@ -1,0 +1,7 @@
+{
+  "protocol": "stet-agent-mcp/v1",
+  "network": "source_desk",
+  "front_man": "source_desk",
+  "available": false,
+  "reason": "Static bundle; a public MCP facade needs an application host."
+}

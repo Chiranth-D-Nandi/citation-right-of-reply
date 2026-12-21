@@ -1,0 +1,69 @@
+{
+  "brand": "BMJ 2014 Exaggeration Study — Source Record",
+  "networks": [
+    {
+      "name": "source_desk",
+      "front_man": "source_desk",
+      "hocon": "./source_desk.network.json",
+      "description": "Answers for this published study from its own record: what the study found, what it does not show, and whether it has been corrected.",
+      "tags": [
+        "agentified-website",
+        "provenance",
+        "source-record"
+      ],
+      "sample_queries": [
+        "Does the study show that press releases caused news exaggeration?",
+        "Has this study been corrected?",
+        "What did the authors say the study does not show?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "linking": {
+    "protocol": "stet-link/v1",
+    "exports": [
+      {
+        "network": "source_desk",
+        "front_man": "source_desk",
+        "aliases": [
+          "source_desk"
+        ],
+        "url": "source_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "stet-agent-mcp/v1",
+    "network": "source_desk",
+    "front_man": "source_desk",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade needs an application host."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_passages",
+      "get_limits"
+    ]
+  }
+}

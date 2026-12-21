@@ -1,0 +1,17 @@
+{
+  "headers": [
+    {
+      "source": "/(agent-manifest\\.json|source_desk\\.network\\.json|links\\.json|agent-mcp\\.json|record\\.json|\\.well-known/.*|records/.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors *" }
+      ]
+    }
+  ]
+}

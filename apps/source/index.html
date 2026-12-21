@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Source Record Desk — Stet Origin B</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles/source.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 120 48" role="img" aria-label="Stet">
+          <text x="0" y="32" font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="34" letter-spacing="1" fill="currentColor">stet</text>
+          <path d="M4 40 H116" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-sub">Source's Desk · Origin B</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn ghost" href="./record.json" target="_blank" rel="noopener">record.json</a>
+        <a class="btn ghost" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:16px;">
+    <div class="banner quiet">
+      <span>
+        This is an independent origin hosting the source's own published record. It never receives the writer's full draft or private notes.
+      </span>
+      <div class="btn-row" style="margin-top:0;">
+        <label class="sr-only" for="record-switcher">Switch published record</label>
+        <select id="record-switcher" style="font-family:var(--mono); font-size:12.5px; padding:6px 8px; border:1px solid var(--rule-2); background:var(--paper); color:var(--ink);">
+          <option value="exaggeration">BMJ 2014 (Exaggeration)</option>
+          <option value="quotation">BMJ 1985 (Quotations)</option>
+          <option value="third">BMJ 2018 (Diclofenac)</option>
+          <option value="retracted">Lancet 1998 (Retracted)</option>
+        </select>
+        <button type="button" id="simulate-correction-btn">Simulate a correction</button>
+        <button type="button" class="ghost" id="reset-record-btn">Reset</button>
+      </div>
+    </div>
+
+    <section id="record-view" class="source-panel" aria-live="polite">
+      <p class="para-id">Loading published record…</p>
+    </section>
+
+    <section id="assistant" class="assistant-section" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" class="pane-heading">Ask the source's record</h2>
+      <p class="assistant-note">
+        Answers only from this study's published record (<code>find_passages</code> and <code>get_limits</code>). Replies are advisory and carry cited passage ids.
+      </p>
+      <p id="assistant-status" class="assistant-note" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <footer class="limits-footer">
+      <details>
+        <summary>Limits and honest disclosure</summary>
+        <p>
+          This desk speaks only for the loaded published record. Advisory only; one sentence at a time; no veto over any writer's draft.
+          Matching in the Stet check package is lexical, not semantic. <code>no_reply</code> is never an approval.
+        </p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
