@@ -1,0 +1,603 @@
+import { Desk } from "./desk.js";
+
+const $ = (sel) => document.querySelector(sel);
+
+const ISSUE_GLOSS = {
+  unknown_passage: "The reply cites a passage the source has not published.",
+  quote_not_found: "A quoted phrase does not appear verbatim in the published record.",
+  number_not_found: "A number in the sentence is not in the cited passage.",
+  causal_claim: "The study is observational; the sentence uses causal wording without a hedge.",
+  population_missing: "The sentence omits the study population.",
+  retracted: "The cited record has been retracted."
+};
+
+const STANCE_LABELS = {
+  stands: "STANDS — source supports the sentence and cited passages pass checks",
+  narrower: "NARROWER — deterministic checks or source narrowed the claim",
+  disputed: "DISPUTED — source disputes the sentence",
+  disputes: "DISPUTES — source disputes the sentence",
+  cannot_say: "CANNOT SAY — source did not take a stance",
+  conflict: "CONFLICT — hard mismatch (missing quote, unknown passage, or retracted record)",
+  no_reply: "NO REPLY — source did not answer; never counts as approval",
+  pending: "UNCHECKED — ask the source to check this sentence"
+};
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showError(msg) {
+  const el = $("#error-banner");
+  if (!el) return;
+  if (!msg) {
+    el.classList.add("hidden");
+    el.textContent = "";
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+function showQuiet(msg) {
+  const el = $("#quiet-banner");
+  if (!el) return;
+  if (!msg) {
+    el.classList.add("hidden");
+    el.textContent = "";
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove("hidden");
+}
+
+/** Accessible keyboard-reachable Consent Card — shows the FULL sentence, origin, purpose, and one-use warning. */
+function openConsentDialog({ label, origin, purpose, sentence, warning, onApprove }) {
+  return new Promise((resolve) => {
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "consent-title");
+
+    overlay.innerHTML = `
+      <div class="dialog-card" tabindex="-1">
+        <h3 id="consent-title">Send one sentence to ${esc(label)}?</h3>
+        <p class="meta-label">To: ${esc(label)} · ${esc(origin)}</p>
+        <p>${esc(purpose)}</p>
+        <div class="dialog-quote">${esc(sentence)}</div>
+        <p class="dialog-warn">${esc(warning)}</p>
+        <div class="btn-row">
+          <button type="button" class="primary" id="consent-send">Send once</button>
+          <button type="button" id="consent-cancel">Cancel</button>
+        </div>
+      </div>
+    `;
+
+    const cleanup = (result) => {
+      document.removeEventListener("keydown", onKey);
+      overlay.remove();
+      resolve(result);
+    };
+
+    const onKey = (e) => {
+      if (e.key === "Escape") cleanup("decline");
+    };
+    document.addEventListener("keydown", onKey);
+
+    overlay.querySelector("#consent-send").addEventListener("click", () => {
+      try {
+        if (onApprove) onApprove();
+        cleanup("allow");
+      } catch (err) {
+        showError(err.message || String(err));
+        cleanup("decline");
+      }
+    });
+    overlay.querySelector("#consent-cancel").addEventListener("click", () => cleanup("decline"));
+
+    document.body.appendChild(overlay);
+    overlay.querySelector("#consent-send").focus();
+  });
+}
+
+/** Accessible irreversible confirmation dialog showing destination + exact arguments. */
+function openSealDialog({ title, destination, argsObj }) {
+  return new Promise((resolve) => {
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "seal-title");
+
+    overlay.innerHTML = `
+      <div class="dialog-card" tabindex="-1">
+        <h3 id="seal-title">${esc(title)}</h3>
+        <p><strong>Destination:</strong> ${esc(destination)}</p>
+        <p class="meta-label">Exact arguments</p>
+        <pre class="dialog-args">${esc(JSON.stringify(argsObj, null, 2))}</pre>
+        <p class="dialog-warn">Sealing writes an append-only W3C Web Annotation slip with a SHA-256 digest and record version. It cannot be undone.</p>
+        <div class="btn-row">
+          <button type="button" class="primary" id="seal-confirm">Seal slip</button>
+          <button type="button" id="seal-cancel">Cancel</button>
+        </div>
+      </div>
+    `;
+
+    const cleanup = (result) => {
+      document.removeEventListener("keydown", onKey);
+      overlay.remove();
+      resolve(result);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") cleanup(false);
+    };
+    document.addEventListener("keydown", onKey);
+
+    overlay.querySelector("#seal-confirm").addEventListener("click", () => cleanup(true));
+    overlay.querySelector("#seal-cancel").addEventListener("click", () => cleanup(false));
+    document.body.appendChild(overlay);
+    overlay.querySelector("#seal-confirm").focus();
+  });
+}
+
+function renderBadge(code) {
+  const cls = code || "pending";
+  const text = (code || "pending").replace("_", " ").toUpperCase();
+  const label = STANCE_LABELS[code] || text;
+  return `<span class="badge ${esc(cls)}" aria-label="${esc(label)}">${esc(text)}</span>`;
+}
+
+function render() {
+  const listEl = $("#sentence-list");
+  const sourceEl = $("#source-panel");
+  const watchEl = $("#correction-watch");
+  const peerLink = $("#open-source-link");
+  const peerFrame = $("#peer-iframe");
+
+  if (peerLink) peerLink.href = `${Desk.peerOrigin}/`;
+  if (peerFrame && peerFrame.getAttribute("src") !== `${Desk.peerOrigin}/`) {
+    peerFrame.setAttribute("src", `${Desk.peerOrigin}/`);
+  }
+
+  // Correction Watch banner
+  const staleList = Desk.staleSlips();
+  if (watchEl) {
+    if (staleList.length > 0 && Desk.record) {
+      const items = staleList.map(({ slip, now }) => {
+        const was = slip["stet:outcome"] || slip["stet:stance"];
+        const nowOutcome = now.issues.length
+          ? (now.issues.some((i) => ["quote_not_found", "retracted", "unknown_passage"].includes(i.code)) ? "conflict" : "narrower")
+          : slip["stet:stance"];
+        return `<div><strong>${esc(slip["stet:recordVersion"])} → v${esc(Desk.record.version)}</strong> · was: <code>${esc(was)}</code> / now: <code>${esc(nowOutcome)}</code></div>`;
+      }).join("");
+      watchEl.innerHTML = `
+        <div>
+          <strong>Correction Watch ×${staleList.length}</strong>: this draft has slips pinned to an older record version.
+          ${items}
+        </div>
+        <button type="button" id="watch-ask-again">Ask again</button>
+      `;
+      watchEl.classList.remove("hidden");
+      watchEl.querySelector("#watch-ask-again")?.addEventListener("click", () => {
+        const firstStale = staleList[0]?.slip?.target?.exact;
+        const match = Desk.sentences.find((s) => s.text === firstStale);
+        if (match) Desk.select(match.id);
+        handleAsk(Desk.selectedId);
+      });
+    } else {
+      watchEl.classList.add("hidden");
+      watchEl.innerHTML = "";
+    }
+  }
+
+  // Draft sentences
+  if (listEl) {
+    listEl.innerHTML = Desk.sentences.map((s) => {
+      const isSelected = s.id === Desk.selectedId;
+      const latest = Desk.latestSlipFor(s.text);
+      const pending = Desk.pendingReplies.get(s.id);
+      const activeOutcome = pending ? pending.outcome : (latest ? latest["stet:outcome"] : "pending");
+      const citedList = pending ? pending.cited : (latest ? latest["stet:passages"] : []);
+      const noteText = pending ? pending.note : (latest ? latest.body?.value : "");
+
+      const sealDisabled = !pending || pending.peerOffline || pending.outcome === "no_reply";
+      const slipFooter = latest ? `
+        <div class="slip-footer">
+          <div class="slip-meta-line">
+            slip pinned · record v${esc(latest["stet:recordVersion"])} · ${esc((latest.target?.digest || "").slice(0, 18))}…
+          </div>
+          <div class="btn-row">
+            <button type="button" class="ghost" data-copy-slip="${esc(s.id)}">Copy JSON</button>
+            <button type="button" class="ghost" data-download-slip="${esc(s.id)}">Download</button>
+            <button type="button" class="ghost" data-verify-slip="${esc(s.id)}">Verify</button>
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <article class="sentence-card ${isSelected ? "selected" : ""}" data-select="${esc(s.id)}" tabindex="0">
+          <div class="sentence-meta">
+            <span class="para-id">${esc(s.paragraph)} · ${esc(s.id)}</span>
+            <span aria-live="polite">${renderBadge(activeOutcome)}</span>
+            ${citedList?.length ? `<span class="para-id">passages: ${esc(citedList.join(", "))}</span>` : ""}
+          </div>
+          <p class="sentence-prose">${esc(s.text)}</p>
+          ${noteText ? `
+            <div class="reply-box">
+              <div class="meta-label">Answered by the source</div>
+              <p class="reply-note">${esc(noteText)}</p>
+            </div>
+          ` : ""}
+          <div class="btn-row">
+            <button type="button" class="primary" data-ask="${esc(s.id)}">Ask the source</button>
+            <button type="button" data-use="${esc(s.id)}">Use the source's wording</button>
+            <button type="button" data-keep="${esc(s.id)}">Keep mine</button>
+            <button type="button" data-seal="${esc(s.id)}" ${sealDisabled ? "disabled" : ""}>Seal slip</button>
+          </div>
+          ${slipFooter}
+        </article>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("[data-select]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        Desk.select(el.getAttribute("data-select"));
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest("button")) return;
+          e.preventDefault();
+          Desk.select(el.getAttribute("data-select"));
+        }
+      });
+    });
+
+    listEl.querySelectorAll("[data-ask]").forEach((btn) => {
+      btn.addEventListener("click", () => handleAsk(btn.getAttribute("data-ask")));
+    });
+    listEl.querySelectorAll("[data-use]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-use");
+        const s = Desk.sentence(id);
+        if (s && s.suggested) {
+          Desk.updateSentenceText(id, s.suggested);
+          showQuiet("Updated sentence to the source's narrower wording. Ask again to seal a new slip.");
+        }
+      });
+    });
+    listEl.querySelectorAll("[data-keep]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showQuiet("Kept your wording. The source has no veto; you can publish against a slip.");
+      });
+    });
+    listEl.querySelectorAll("[data-seal]").forEach((btn) => {
+      btn.addEventListener("click", () => handleSeal(btn.getAttribute("data-seal"), btn));
+    });
+    listEl.querySelectorAll("[data-copy-slip]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const s = Desk.sentence(btn.getAttribute("data-copy-slip"));
+        const sl = s && Desk.latestSlipFor(s.text);
+        if (!sl) return;
+        const json = JSON.stringify(sl, null, 2);
+        try {
+          await navigator.clipboard.writeText(json);
+          showQuiet("Copied reply slip JSON to clipboard.");
+        } catch {
+          $("#verify-input").value = json;
+          showQuiet("Clipboard unavailable; pasted slip JSON into the Verify panel below.");
+        }
+      });
+    });
+    listEl.querySelectorAll("[data-download-slip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = Desk.sentence(btn.getAttribute("data-download-slip"));
+        const sl = s && Desk.latestSlipFor(s.text);
+        if (!sl) return;
+        const blob = new Blob([JSON.stringify(sl, null, 2) + "\n"], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `stet-slip-${s.id}-v${sl["stet:recordVersion"]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    });
+    listEl.querySelectorAll("[data-verify-slip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = Desk.sentence(btn.getAttribute("data-verify-slip"));
+        const sl = s && Desk.latestSlipFor(s.text);
+        if (!sl) return;
+        $("#verify-input").value = JSON.stringify(sl, null, 2);
+        $("#verify-btn").click();
+        $("#verify-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  }
+
+  // Right pane: Source's Desk panel
+  if (sourceEl) {
+    const rec = Desk.record;
+    const selected = Desk.sentence(Desk.selectedId);
+    const pending = selected ? Desk.pendingReplies.get(selected.id) : null;
+    const latest = selected ? Desk.latestSlipFor(selected.text) : null;
+    const activeCited = new Set(pending ? pending.cited : (latest ? latest["stet:passages"] : []));
+    const activeIssues = pending ? pending.check.issues : (latest ? latest["stet:issues"] : []);
+    const activeIssueCodes = new Set((activeIssues || []).map((i) => i.code));
+
+    const checkRows = ["number_not_found", "quote_not_found", "population_missing", "causal_claim", "unknown_passage", "retracted"].map((code) => {
+      const fail = activeIssueCodes.has(code);
+      return `<li class="check-row ${fail ? "fail" : ""}">
+        <span class="check-glyph" aria-hidden="true">${fail ? "■" : "✓"}</span>
+        <span>${esc(code)} — ${fail ? "FAIL: " : "pass: "}${esc(ISSUE_GLOSS[code])}</span>
+      </li>`;
+    }).join("");
+
+    sourceEl.innerHTML = `
+      <div class="source-header">
+        <div>
+          <div class="meta-label">${esc(rec?.source || "Source desk")}</div>
+          <div>
+            record v${esc(rec?.version ?? "?")} · ${esc(rec?.status || "unknown")}
+            ${Desk.peerOnline ? "" : " · <strong>offline</strong>"}
+          </div>
+          ${rec?.meta?.doi ? `<div class="para-id">DOI: <a href="${esc(rec.meta.url)}" target="_blank" rel="noopener">${esc(rec.meta.doi)}</a></div>` : ""}
+        </div>
+        <button type="button" class="ghost" id="refresh-record-btn">Refresh record</button>
+      </div>
+      ${rec?.notice ? `<div class="banner">${esc(rec.notice)}</div>` : ""}
+      <div class="meta-label">Published passages (verbatim)</div>
+      <ul class="passage-list">
+        ${(rec?.passages || []).map((p) => `
+          <li class="passage-item ${activeCited.has(p.id) ? "cited" : ""} ${p.withdrawn ? "withdrawn" : ""}">
+            <span class="passage-id">${esc(p.id)}</span>
+            “${esc(p.text)}”
+            <span class="para-id">(${esc(p.locator || "source")}${p.withdrawn ? ", withdrawn" : ""})</span>
+          </li>
+        `).join("")}
+      </ul>
+      <div class="meta-label">What the authors say it does not show</div>
+      <ul class="limit-list">
+        ${(rec?.limits || []).map((l) => `
+          <li class="passage-item">
+            <span class="passage-id">${esc(l.id)}</span>
+            “${esc(l.text)}”
+          </li>
+        `).join("")}
+      </ul>
+      <div class="meta-label">Deterministic lexical checks (${esc(selected?.id || "—")})</div>
+      <ul class="check-list" aria-live="polite">${checkRows}</ul>
+    `;
+
+    sourceEl.querySelector("#refresh-record-btn")?.addEventListener("click", () => Desk.refreshRecord());
+  }
+}
+
+async function handleAsk(sentenceId) {
+  showError("");
+  showQuiet("");
+  const approved = Desk.approveQuestion(sentenceId);
+  if (!approved.ok) {
+    showError(approved.reason);
+    return;
+  }
+
+  let gatePassed = false;
+  const decision = await openConsentDialog({
+    label: Desk.record?.source || "Source Record Desk",
+    origin: approved.peerOrigin,
+    purpose: "Ask this source whether it stands by the sentence below.",
+    sentence: approved.question,
+    warning: "Sent once. This page cannot send your draft, your notes or any other sentence.",
+    onApprove: () => { gatePassed = true; }
+  });
+
+  if (decision !== "allow" || !gatePassed) {
+    showQuiet("Cancelled. Nothing left this page.");
+    return;
+  }
+
+  // Test replay button tracks the exact approved requestText for the selected sentence
+  const replayBtn = $("#replay-test-btn");
+  if (replayBtn) {
+    replayBtn.dataset.lastQuestion = approved.question;
+    replayBtn.dataset.lastSentence = sentenceId;
+    replayBtn.disabled = false;
+  }
+
+  const res = await Desk.sendApprovedQuestion(sentenceId, approved.question);
+  if (!res.ok) {
+    showError(res.reason);
+    return;
+  }
+  if (res.pending.outcome === "no_reply") {
+    showError("NO REPLY: the source desk did not respond. Silence never counts as approval.");
+  } else {
+    showQuiet(`Source replied: ${res.pending.stance.toUpperCase()} · outcome after checks: ${res.pending.outcome.toUpperCase()}.`);
+  }
+}
+
+async function handleSeal(sentenceId, buttonEl) {
+  showError("");
+  const pending = Desk.pendingReplies.get(sentenceId);
+  if (!pending) {
+    showError("Ask the source before sealing a slip.");
+    return;
+  }
+  const argsObj = {
+    sentence_id: sentenceId,
+    stance: pending.stance,
+    cited: pending.cited,
+    note: pending.note,
+    expectedVersion: Desk.version
+  };
+
+  const confirmed = await openSealDialog({
+    title: "Seal this reply as a slip?",
+    destination: "local slip store (stet.slips.v1) + optional append-only Supabase table if configured",
+    argsObj
+  });
+  if (!confirmed) {
+    showQuiet("Cancelled. No slip was sealed.");
+    return;
+  }
+
+  // 3-second unknown outcome timer (never auto-retry a write)
+  let done = false;
+  const origText = buttonEl.textContent;
+  buttonEl.disabled = true;
+  const timer = setTimeout(() => {
+    if (!done) {
+      buttonEl.textContent = "Unknown outcome — check page";
+      showError("Unknown outcome: the write did not finish within 3 seconds. Check the page before clicking again; Stet never auto-retries a write.");
+    }
+  }, 3000);
+
+  const result = await Desk.settle(argsObj);
+  done = true;
+  clearTimeout(timer);
+  buttonEl.textContent = origText;
+
+  if (!result.ok) {
+    showError(result.reason);
+    buttonEl.disabled = false;
+    return;
+  }
+  if (result.configured && !result.durable) {
+    showQuiet("Saved on this device. The shared record is unavailable right now.");
+  } else {
+    showQuiet(`Sealed slip · record v${result.slip["stet:recordVersion"]} · ${result.slip.target.digest.slice(0, 18)}…`);
+  }
+}
+
+async function bootRuntime() {
+  const status = $("#assistant-status");
+  const modePill = $("#mode-pill");
+  const siteBase = new URL("./", import.meta.url).href;
+
+  try {
+    const { boot } = await import("./runtime/index.js");
+    const booted = await boot("#agent-app", {
+      originUrl: siteBase,
+      sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href
+    });
+
+    const engine = booted.engine;
+    const defaultConfirm = engine.onActionConfirm;
+
+    // Override onConsent (stock runtime allows by default and truncates at 140 chars)
+    engine.onConsent = async (info) => {
+      let allowed = false;
+      const decision = await openConsentDialog({
+        label: info.peerLabel || "Source Record Desk",
+        origin: info.peerOrigin,
+        purpose: "Ask this source whether it stands by the sentence below.",
+        sentence: info.requestText, // shown IN FULL
+        warning: "Sent once. This page cannot send your draft, your notes or any other sentence.",
+        onApprove: () => {
+          Desk.gate.check({ peerOrigin: info.peerOrigin, requestText: info.requestText });
+          allowed = true;
+        }
+      });
+      return decision === "allow" && allowed ? "allow" : "decline";
+    };
+
+    // Override onActionConfirm for settle_sentence (P4 irreversible confirmation)
+    engine.onActionConfirm = async (items) => {
+      const pageOrigin = new URL(document.URL).origin;
+      const own = items.length === 1 && items[0].origin === pageOrigin && items[0].action === "settle_sentence";
+      if (own) {
+        return openSealDialog({
+          title: "Seal this reply as a slip?",
+          destination: "local slip store (stet.slips.v1) + optional append-only table",
+          argsObj: items[0].arguments || {}
+        });
+      }
+      return defaultConfirm(items);
+    };
+
+    const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
+    if (status) {
+      status.textContent = needsKey
+        ? "Demo mode active: add your Otari key below to run the live model, or use the desk buttons above."
+        : "Assistant connected to this page.";
+    }
+    if (modePill) {
+      modePill.textContent = needsKey ? "no key: demo mode" : "BYOK connected";
+      modePill.classList.toggle("connected", !needsKey);
+    }
+
+    // Wire visible Delete my key button
+    $("#delete-key-btn")?.addEventListener("click", () => {
+      try {
+        for (const k of Object.keys(localStorage)) {
+          if (/key|token|byok|otari|ns-/i.test(k)) localStorage.removeItem(k);
+        }
+        engine.byokKey = "";
+        showQuiet("Deleted saved API key from this browser.");
+        if (modePill) {
+          modePill.textContent = "no key: demo mode";
+          modePill.classList.remove("connected");
+        }
+      } catch (err) {
+        showError(`Could not clear key: ${err.message}`);
+      }
+    });
+  } catch (err) {
+    if (status) status.textContent = "Assistant runtime unavailable offline. The desk controls and checks above still work.";
+    console.warn("Runtime boot failed:", err);
+  }
+}
+
+async function main() {
+  Desk.subscribe(render);
+  await Desk.init();
+  render();
+
+  // Private draft notes (never sent anywhere)
+  $("#private-notes")?.addEventListener("input", (e) => {
+    Desk.setPrivateNotes(e.target.value);
+  });
+
+  // Replay block test button (sends the exact already-used question a second time)
+  $("#replay-test-btn")?.addEventListener("click", async (e) => {
+    const q = e.currentTarget.dataset.lastQuestion;
+    const sid = e.currentTarget.dataset.lastSentence;
+    if (!q || !sid) return;
+    try {
+      await Desk.sendApprovedQuestion(sid, q);
+      showError("Unexpected: replay was allowed.");
+    } catch (err) {
+      showError(err.message);
+    }
+  });
+
+  // Verify panel
+  $("#verify-btn")?.addEventListener("click", async () => {
+    const raw = $("#verify-input")?.value || "";
+    const out = $("#verify-result");
+    if (!out) return;
+    const res = await Desk.verifyPastedSlip(raw);
+    out.classList.remove("hidden");
+    if (!res.ok && res.reason) {
+      out.textContent = `ERROR: ${res.reason}`;
+      return;
+    }
+    out.textContent =
+      `digest: ${res.digestOk ? "ok" : "MISMATCH"}\n` +
+      `version: ${res.versionOk ? `current (v${res.recordVersionNow})` : `STALE (slip v${res.slipVersion}, record v${res.recordVersionNow})`}\n` +
+      `outcome now: ${res.outcomeNow}\n` +
+      `issues now: ${res.issues.length ? res.issues.map((i) => `${i.code}: ${i.detail}`).join("; ") : "none"}`;
+  });
+
+  // Reload record periodically to catch live simulated corrections from Origin B
+  window.addEventListener("focus", () => Desk.refreshRecord());
+
+  await bootRuntime();
+}
+
+main();

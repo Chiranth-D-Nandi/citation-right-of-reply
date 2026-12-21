@@ -1,0 +1,16 @@
+{
+  "headers": [
+    {
+      "source": "/(agent-manifest\\.json|stet_desk\\.network\\.json|links\\.json|agent-mcp\\.json|\\.well-known/.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ]
+}

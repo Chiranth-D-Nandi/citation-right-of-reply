@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stet — Right-of-reply desk for the source of a sentence</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles/desk.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 120 48" role="img" aria-label="Stet">
+          <text x="0" y="32" font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="34" letter-spacing="1" fill="currentColor">stet</text>
+          <path d="M4 40 H116" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-sub">Writer's Desk · Draft #1</span>
+      </a>
+      <div class="header-actions">
+        <span id="mode-pill" class="mode-pill">no key: demo mode</span>
+        <button type="button" class="ghost" id="delete-key-btn">Delete my key</button>
+        <a id="open-source-link" class="btn ghost" href="http://127.0.0.1:8802/" target="_blank" rel="noopener">Open the source's desk ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="demo-banner" class="banner">
+      <span><strong>Demo mode: no model key.</strong> The reply you see is scripted from a recorded example; the checks are real.</span>
+    </div>
+
+    <div id="correction-watch" class="banner hidden" role="status" aria-live="polite"></div>
+    <div id="error-banner" class="banner error hidden" role="alert" aria-live="polite"></div>
+    <div id="quiet-banner" class="banner quiet hidden" role="status" aria-live="polite"></div>
+
+    <section class="intro-strip" aria-label="About Stet">
+      <p>
+        Advisory only: one sentence, after drafting; never copy review; the source has no veto; the writer can publish against a slip.
+        One sentence leaves this page. Code checks the reply; you decide.
+      </p>
+      <span class="para-id">Two origins · MIT @stet/check</span>
+    </section>
+
+    <div class="desk-grid">
+      <section aria-labelledby="draft-heading">
+        <h2 id="draft-heading" class="pane-heading">
+          <span>The Draft</span>
+          <span class="para-id">Select a sentence to inspect</span>
+        </h2>
+
+        <div id="sentence-list" class="sentence-list"></div>
+
+        <div class="draft-tools">
+          <label for="private-notes">Private editor notes (stays on this page; never sent to the source)</label>
+          <textarea id="private-notes" rows="2" placeholder="Optional private notes or canary string to test the outbound gate..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="ghost" id="replay-test-btn" disabled>Attempt replay (must block)</button>
+          </div>
+        </div>
+
+        <section id="verify-panel" class="verify-panel" aria-labelledby="verify-heading">
+          <h3 id="verify-heading" class="meta-label">Verify a reply slip offline</h3>
+          <textarea id="verify-input" rows="4" placeholder='Paste a W3C Web Annotation slip JSON here to check digest, version staleness, and issues now.'></textarea>
+          <div class="btn-row">
+            <button type="button" id="verify-btn">Verify against current record</button>
+          </div>
+          <pre id="verify-result" class="verify-result hidden" aria-live="polite"></pre>
+        </section>
+      </section>
+
+      <aside aria-labelledby="source-heading">
+        <h2 id="source-heading" class="pane-heading">
+          <span>The Source's Desk</span>
+          <span class="para-id">Origin B · published record</span>
+        </h2>
+
+        <div id="source-panel" class="source-panel">
+          <p class="para-id">Loading source record…</p>
+        </div>
+
+        <div class="peer-preview">
+          <div class="meta-label">Live preview of the source's own website</div>
+          <iframe id="peer-iframe" class="peer-iframe" title="Source's Desk (Origin B)" src="http://127.0.0.1:8802/"></iframe>
+        </div>
+      </aside>
+    </div>
+
+    <section id="assistant" class="assistant-section" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" class="pane-heading">Ask Stet</h2>
+      <p class="assistant-note">
+        Your messages go only to the model router you configure in settings below (Bring Your Own Key stored in this browser).
+        Nothing leaves for the source without your explicit one-use approval.
+      </p>
+      <p id="assistant-status" class="assistant-note" role="status">Connecting the assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <footer class="limits-footer">
+      <details>
+        <summary>Limits and honest disclosure</summary>
+        <ul>
+          <li><strong>Lexical matching only:</strong> synonyms, paraphrases, and context shifts escape the deterministic checks.</li>
+          <li><strong>Never decides truth:</strong> code checks numbers, verbatim quotes, causal wording, population phrasing, passage ids, and retraction status. The source's stance and the writer's judgement are the authority.</li>
+          <li><strong>Advisory only:</strong> one sentence, after drafting; never copy review; the source has no veto; the writer can publish against a slip.</li>
+          <li><strong>no_reply is not approval:</strong> if the source desk is offline or returns an unreadable reply, the state is <code>no_reply</code>, never <code>stands</code>.</li>
+          <li><strong>Optional shared store:</strong> by default slips are stored only in <code>localStorage</code>. When Supabase is configured, only an anon key is used in page code and row-level security enforces an append-only table.</li>
+        </ul>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>

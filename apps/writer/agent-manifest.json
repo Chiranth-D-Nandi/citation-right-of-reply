@@ -1,0 +1,72 @@
+{
+  "brand": "Stet",
+  "networks": [
+    {
+      "name": "stet_desk",
+      "front_man": "desk_editor",
+      "hocon": "./stet_desk.network.json",
+      "description": "Checks each sentence of a draft that speaks for a source, and asks the source's own site to reply on the record.",
+      "tags": [
+        "agentified-website",
+        "provenance",
+        "source-reply"
+      ],
+      "sample_queries": [
+        "Which sentences in my draft speak for somebody else?",
+        "Ask the source whether it stands by the first sentence.",
+        "Show me what changed since I last asked."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8802"
+  ],
+  "peer_policy": {
+    "mode": "consent",
+    "deny_origins": []
+  },
+  "linking": {
+    "protocol": "stet-link/v1",
+    "exports": [
+      {
+        "network": "stet_desk",
+        "front_man": "desk_editor",
+        "aliases": [
+          "stet_desk"
+        ],
+        "url": "stet_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "stet-agent-mcp/v1",
+    "network": "stet_desk",
+    "front_man": "desk_editor",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade needs an application host."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_draft",
+      "prepare_question",
+      "settle_sentence"
+    ]
+  }
+}

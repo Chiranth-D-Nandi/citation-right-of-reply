@@ -1,0 +1,62 @@
+{
+  "source": "Schmidt, Sorensen & Pedersen (BMJ 2018)",
+  "home": "http://127.0.0.1:8802/",
+  "version": 3,
+  "status": "current",
+  "notice": "",
+  "design": "observational",
+  "population": "Danish adults",
+  "population_words": ["danish adults", "adults"],
+  "passages": [
+    {
+      "id": "p1",
+      "text": "In a series of 252 nationwide cohort studies of Danish adults, initiating diclofenac was associated with a 50% higher event rate of major adverse cardiovascular events within 30 days compared with non-initiators.",
+      "locator": "Abstract, Results"
+    },
+    {
+      "id": "p2",
+      "text": "The cardiovascular risk was increased by 20% compared with ibuprofen or paracetamol initiators and by 30% compared with naproxen initiators.",
+      "locator": "Abstract, Results"
+    },
+    {
+      "id": "p3",
+      "text": "The increased event rate ratio for diclofenac initiation was observed in both men and women of all ages and also at low doses in Danish adults.",
+      "locator": "Results, Subgroup analyses"
+    }
+  ],
+  "limits": [
+    {
+      "id": "l1",
+      "text": "As an observational study using registry data, residual confounding cannot be completely excluded."
+    },
+    {
+      "id": "l2",
+      "text": "Absolute event rates remained low among young and otherwise healthy Danish adults without baseline cardiovascular risk."
+    }
+  ],
+  "meta": {
+    "doi": "10.1136/bmj.k3426",
+    "title": "Diclofenac use and cardiovascular risks: series of nationwide cohort studies",
+    "container": "BMJ",
+    "published": "2018-9-4",
+    "url": "https://doi.org/10.1136/bmj.k3426",
+    "authors": [
+      "Morten Schmidt",
+      "Henrik Toft Sørensen",
+      "Lars Pedersen"
+    ],
+    "crossref": {
+      "checkedAt": "2026-12-22T15:21:57.502Z",
+      "updateTo": [],
+      "updatedBy": [],
+      "type": "journal-article"
+    }
+  },
+  "changelog": [
+    {
+      "version": 3,
+      "date": "2026-12-22",
+      "change": "initial publication of this record"
+    }
+  ]
+}
