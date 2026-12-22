@@ -16,7 +16,7 @@ Track 2 — trust, discovery, provenance, and security
 
 ## Try it
 
-Open `https://stet.<domain>/`, click **Ask the source** on the first sentence, approve the consent card — it names the origin, the purpose, and the exact sentence, and it allows one send. The source's desk is a second origin and also opens on its own at `https://record.<domain>/`. Press **Attempt replay (must block)** to watch the gate refuse. Click **Simulate a correction** on the source's desk (or run `node scripts/simulate-correction.mjs`) to trigger **Correction Watch**.
+Open `https://citation-right-of-reply-writer.vercel.app/`, click **Ask the source** on the first sentence, approve the consent card — it names the origin, the purpose, and the exact sentence, and it allows one send. The source's desk is a second origin and also opens on its own at `https://citation-right-of-reply-source.vercel.app/`. Press **Attempt replay (must block)** to watch the gate refuse. Click **Simulate a correction** on the source's desk (or run `node scripts/simulate-correction.mjs`) to trigger **Correction Watch**.
 
 ## Description
 
