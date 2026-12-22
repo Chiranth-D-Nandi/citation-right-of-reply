@@ -19,7 +19,7 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8802/source_desk": "Source Record Desk"
+        "https://citation-right-of-reply-source.vercel.app/source_desk": "Source Record Desk"
     },
 
     "commondefs": {
@@ -66,7 +66,7 @@ You are the assistant on Stet, a right-of-reply desk for the source of a sentenc
 {partner_rules}
 How to work:
 - Read the draft with website_get_draft first in every turn that needs sentence ids or the current version.
-- To ask a source: call website_prepare_question with the sentence_id, then send exactly the returned question, unchanged, to http://127.0.0.1:8802/source_desk.
+- To ask a source: call website_prepare_question with the sentence_id, then send exactly the returned question, unchanged, to https://citation-right-of-reply-source.vercel.app/source_desk.
 - After the source replies, call website_settle_sentence with sentence_id, stance, cited, note, and the latest expectedVersion from website_get_draft. Report the outcome that action returns; never overrule it.
 - Ask rewording_editor for a narrower sentence only when the outcome is narrower or conflict.
 - If the source does not reply, report no_reply; never treat silence as approval.
@@ -76,7 +76,7 @@ How to work:
                 "website_prepare_question",
                 "website_settle_sentence",
                 "rewording_editor",
-                "http://127.0.0.1:8802/source_desk"
+                "https://citation-right-of-reply-source.vercel.app/source_desk"
             ]
         },
         {
