@@ -2,7 +2,7 @@ name: "stet-check"
 description: "Verify W3C Web Annotation reply slips against a published record.json using @stet/check"
 inputs:
   slips:
-    description: "Glob or path to slip JSON file(s)"
+    description: "Path(s) to slip JSON file(s) (space-separated, no shell metacharacters)"
     required: true
   record:
     description: "Path to record.json"
@@ -14,4 +14,24 @@ runs:
       with:
         node-version: "20"
     - shell: bash
-      run: node "${{ github.action_path }}/packages/stet-check/bin/cli.js" verify ${{ inputs.slips }} "${{ inputs.record }}"
+      env:
+        INPUT_SLIPS: ${{ inputs.slips }}
+        INPUT_RECORD: ${{ inputs.record }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        node -e '
+          const { execFileSync } = require("node:child_process");
+          const path = require("node:path");
+          const bad = /[;&|`$<>\\]/;
+          const slips = (process.env.INPUT_SLIPS || "").split(/\s+/).filter(Boolean);
+          const record = (process.env.INPUT_RECORD || "").trim();
+          if (!slips.length || !record) { console.error("Missing slips or record input."); process.exit(1); }
+          for (const p of [...slips, record]) {
+            if (bad.test(p) || p.split(/[\\/]/).includes("..")) {
+              console.error("Rejected unsafe path:", p);
+              process.exit(1);
+            }
+          }
+          const cli = path.join(process.env.ACTION_PATH, "packages", "stet-check", "bin", "cli.js");
+          execFileSync(process.execPath, [cli, "verify", ...slips, record], { stdio: "inherit" });
+        '

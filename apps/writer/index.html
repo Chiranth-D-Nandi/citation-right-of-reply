@@ -16,7 +16,7 @@
           <text x="0" y="32" font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="34" letter-spacing="1" fill="currentColor">stet</text>
           <path d="M4 40 H116" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
         </svg>
-        <span class="brand-sub">Writer's Desk · Draft #1</span>
+        <h1 class="brand-sub" style="margin:0; font-weight:600;">Writer's Desk · Draft #1</h1>
       </a>
       <div class="header-actions">
         <span id="mode-pill" class="mode-pill">no key: demo mode</span>
@@ -81,8 +81,12 @@
         </div>
 
         <div class="peer-preview">
-          <div class="meta-label">Live preview of the source's own website</div>
-          <iframe id="peer-iframe" class="peer-iframe" title="Source's Desk (Origin B)" src="http://127.0.0.1:8802/"></iframe>
+          <div class="meta-label">Live preview of the source's own website (click to connect)</div>
+          <div id="peer-preview-gate" class="banner quiet" style="margin-top:6px;">
+            <span>Origin B is not contacted until you choose to connect or approve a one-use question.</span>
+            <button type="button" id="load-peer-preview-btn">Load Origin B preview</button>
+          </div>
+          <iframe id="peer-iframe" class="peer-iframe hidden" title="Source's Desk (Origin B)" src="about:blank"></iframe>
         </div>
       </aside>
     </div>

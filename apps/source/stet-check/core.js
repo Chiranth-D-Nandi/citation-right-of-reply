@@ -10,7 +10,22 @@ export const numbers = (s) => [
 ];
 
 const CAUSAL = /\b(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|makes?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|works?|worked|effect(ive)?|driv(e|es|en)|drove)\b/i;
+const NEGATED_CAUSAL = /\b(not|no|never|cannot|can't|did not|didn't|does not|doesn't|do not|don't|failed to|no evidence(?: that)?|unable to)\s+(?:\w+\s+){0,4}(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|driv(e|es|en)|drove)\b/i;
 const HEDGE  = /\b(associated|association|linked|link between|correlat\w+|may|might|could)\b/i;
+
+/** Extract (value, unit) pairs for explicit time/currency units so unit swaps like "6 days" vs "6 weeks" or "€980" vs "$980" are caught. */
+export function numberUnits(s) {
+  const txt = norm(s);
+  const out = [];
+  for (const m of txt.matchAll(/([$€£])\s*(\d+(?:[.,]\d+)?)/g)) {
+    out.push({ value: Number(m[2].replace(",", "")), unit: m[1] });
+  }
+  for (const m of txt.matchAll(/(\d+(?:[.,]\d+)?)\s*(days?|weeks?|months?|years?)\b/g)) {
+    const raw = m[2].replace(/s$/, "");
+    out.push({ value: Number(m[1].replace(",", "")), unit: raw });
+  }
+  return out;
+}
 
 export const VALID_STANCES = new Set(["stands", "narrower", "disputes", "cannot_say"]);
 
@@ -80,7 +95,23 @@ export function checkSentence(sentence, record, citedIds = []) {
   const body = String(sentence).replace(/["\u201c][^"\u201d]*["\u201d]/g, "");
   const have = new Set(numbers((cited.length ? cited : passages).map((p) => p.text).join(" ")));
   for (const n of numbers(body)) if (!have.has(n)) issues.push({ code: "number_not_found", detail: String(n) });
-  if (record.design === "observational" && CAUSAL.test(body) && !HEDGE.test(body))
+  // Flag explicit time/currency unit swaps (e.g. "6 days" vs "6 weeks", "€980" vs "$980").
+  const srcText = (cited.length ? cited : passages).map((p) => p.text).join(" ");
+  const srcUnits = numberUnits(srcText);
+  if (srcUnits.length) {
+    const srcByValue = new Map();
+    for (const u of srcUnits) {
+      if (!srcByValue.has(u.value)) srcByValue.set(u.value, new Set());
+      srcByValue.get(u.value).add(u.unit);
+    }
+    for (const u of numberUnits(body)) {
+      const allowed = srcByValue.get(u.value);
+      if (allowed && !allowed.has(u.unit)) {
+        issues.push({ code: "unit_mismatch", detail: `${u.value} ${u.unit} (record uses ${[...allowed].join("/")})` });
+      }
+    }
+  }
+  if (record.design === "observational" && CAUSAL.test(body) && !HEDGE.test(body) && !NEGATED_CAUSAL.test(body))
     issues.push({ code: "causal_claim", detail: "The study is observational; the sentence says one thing causes the other." });
   if (record.population !== "people" && !norm(body).includes(norm(record.population)) && !(record.population_words || []).some((w) => norm(body).includes(w)))
     issues.push({ code: "population_missing", detail: `The study was in ${record.population}, and the sentence does not say so.` });

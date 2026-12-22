@@ -28,3 +28,12 @@ When no visitor API key is configured, the writer's desk runs a **disclosed demo
 - Live public HTTPS deployment requires hosting credentials (Cloudflare Pages / Netlify) and a custom domain.
 - Public YouTube demo video requires human voice recording from `docs/VIDEO-SCRIPT.md`.
 - Real-model Stage-1 conformance check (`P2`) requires an active Otari API key (`CONFORMANCE_OTARI_API_KEY`).
+
+## Trust Ladder (integrity vs. authorship)
+
+1. **Tier 1 — Integrity hash (built today):** every reply slip carries a SHA-256 `digest` of the normalised sentence so offline verifiers detect tampering.
+2. **Tier 2 — Origin-fetched record (built today):** the record is served via HTTPS CORS from the source origin (`record.json`).
+3. **Tier 3 — Ed25519 signature (not yet built):** cryptographic signature verified against `/.well-known/stet-key.json`.
+4. **Tier 4 — Named human approval (not yet built):** explicit sign-off by a named editor or author at the source.
+
+Note: a SHA-256 digest proves **integrity** (the sentence matches the slip), not cryptographic authorship or truth. Origin B is a **demonstration record** hosted for this challenge — it is **not operated by the authors or BMJ**.

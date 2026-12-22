@@ -25,11 +25,20 @@ grep -q "Result: PASS" /tmp/stet-a
 grep -q "Result: PASS" /tmp/stet-b
 grep -q "PASS    P4" /tmp/stet-a
 
+ALLOW_SKIP="${ALLOW_SKIP:-0}"
+for arg in "$@"; do
+  if [ "$arg" = "--allow-skip" ]; then ALLOW_SKIP=1; fi
+done
+
 echo "== 5. end-to-end + a11y =="
 if command -v npx >/dev/null 2>&1 && [ -d node_modules/@playwright/test ]; then
   npx playwright test tests/e2e.spec.mjs tests/a11y.spec.mjs
 else
-  echo "SKIP: Playwright not installed locally; install @playwright/test to run e2e/a11y."
+  echo "UNVERIFIED: Playwright not installed locally; install @playwright/test and @axe-core/playwright to run e2e/a11y."
+  if [ "$ALLOW_SKIP" != "1" ]; then
+    echo "FAIL: refusing to print ALL GATES PASSED with skipped checks (pass --allow-skip to override)."
+    exit 1
+  fi
 fi
 
 echo "== 6. no secrets in public files =="

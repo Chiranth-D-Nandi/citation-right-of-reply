@@ -53,6 +53,7 @@ class DeskStore {
     this.peerOrigin = DEFAULT_PEER_ORIGIN;
     this.recordSlug = "exaggeration";
     this.record = null;
+    this.recordSource = "local_snapshot"; // "local_snapshot" | "live_peer"
     this.peerOnline = true;
     this.lastError = "";
     this.version = 1;
@@ -89,7 +90,15 @@ class DeskStore {
     } catch {
       // Keep default local peer origin
     }
-    await this.refreshRecord();
+    // Load bundled local snapshot on initial page load so Origin B is NEVER contacted before consent (Stage-1 P5).
+    try {
+      const fb = await fetch("./records/exaggeration/record.json", { cache: "no-store" });
+      if (fb.ok) {
+        this.record = await fb.json();
+        this.recordSource = "local_snapshot";
+      }
+    } catch { /* ignore */ }
+    this.emit();
   }
 
   async refreshRecord() {
@@ -98,6 +107,7 @@ class DeskStore {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rec = await res.json();
       this.record = rec;
+      this.recordSource = "live_peer";
       this.peerOnline = true;
       this.lastError = "";
       this.emit();
@@ -105,11 +115,13 @@ class DeskStore {
     } catch (err) {
       this.peerOnline = false;
       this.lastError = `Source desk unreachable (${err.message || "network error"}). Silent peer counts as no_reply, never as approval.`;
-      // Load local fallback record only for display if we have never fetched one
       if (!this.record) {
         try {
           const fb = await fetch("./records/exaggeration/record.json", { cache: "no-store" });
-          if (fb.ok) this.record = await fb.json();
+          if (fb.ok) {
+            this.record = await fb.json();
+            this.recordSource = "local_snapshot";
+          }
         } catch { /* ignore */ }
       }
       this.emit();

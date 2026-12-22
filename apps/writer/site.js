@@ -159,9 +159,6 @@ function render() {
   const peerFrame = $("#peer-iframe");
 
   if (peerLink) peerLink.href = `${Desk.peerOrigin}/`;
-  if (peerFrame && peerFrame.getAttribute("src") !== `${Desk.peerOrigin}/`) {
-    peerFrame.setAttribute("src", `${Desk.peerOrigin}/`);
-  }
 
   // Correction Watch banner
   const staleList = Desk.staleSlips();
@@ -228,7 +225,7 @@ function render() {
           <p class="sentence-prose">${esc(s.text)}</p>
           ${noteText ? `
             <div class="reply-box">
-              <div class="meta-label">Answered by the source</div>
+              <div class="meta-label">Recorded example reply (demo mode — source agent not run)</div>
               <p class="reply-note">${esc(noteText)}</p>
             </div>
           ` : ""}
@@ -343,6 +340,7 @@ function render() {
           <div class="meta-label">${esc(rec?.source || "Source desk")}</div>
           <div>
             record v${esc(rec?.version ?? "?")} · ${esc(rec?.status || "unknown")}
+            · ${Desk.recordSource === "live_peer" ? "live from Origin B" : "local snapshot (not contacted yet)"}
             ${Desk.peerOnline ? "" : " · <strong>offline</strong>"}
           </div>
           ${rec?.meta?.doi ? `<div class="para-id">DOI: <a href="${esc(rec.meta.url)}" target="_blank" rel="noopener">${esc(rec.meta.doi)}</a></div>` : ""}
@@ -417,7 +415,7 @@ async function handleAsk(sentenceId) {
   if (res.pending.outcome === "no_reply") {
     showError("NO REPLY: the source desk did not respond. Silence never counts as approval.");
   } else {
-    showQuiet(`Source replied: ${res.pending.stance.toUpperCase()} · outcome after checks: ${res.pending.outcome.toUpperCase()}.`);
+    showQuiet(`Recorded example (demo mode — source agent not run): ${res.pending.stance.toUpperCase()} · outcome after checks: ${res.pending.outcome.toUpperCase()}. Add a key below for a live source reply.`);
   }
 }
 
@@ -594,8 +592,22 @@ async function main() {
       `issues now: ${res.issues.length ? res.issues.map((i) => `${i.code}: ${i.detail}`).join("; ") : "none"}`;
   });
 
-  // Reload record periodically to catch live simulated corrections from Origin B
-  window.addEventListener("focus", () => Desk.refreshRecord());
+  // Click-to-connect preview of Origin B (prevents pre-consent cross-origin contact; Stage-1 P5)
+  $("#load-peer-preview-btn")?.addEventListener("click", () => {
+    const frame = $("#peer-iframe");
+    const gateBox = $("#peer-preview-gate");
+    if (frame) {
+      frame.setAttribute("src", `${Desk.peerOrigin}/`);
+      frame.classList.remove("hidden");
+    }
+    if (gateBox) gateBox.classList.add("hidden");
+    Desk.refreshRecord();
+  });
+
+  // Reload record on focus only if visitor already connected to Origin B
+  window.addEventListener("focus", () => {
+    if (Desk.recordSource === "live_peer") Desk.refreshRecord();
+  });
 
   await bootRuntime();
 }

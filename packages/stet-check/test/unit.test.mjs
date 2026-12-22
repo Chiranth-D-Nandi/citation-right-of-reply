@@ -167,3 +167,21 @@ test("correction makes an old slip stale and re-checks it", async () => {
   assert.equal(v4Verify.ok, false);
   assert.equal(v4Verify.outcomeNow, "narrower");
 });
+
+test("negated causal wording does not trigger a false-positive causal_claim", () => {
+  const s1 = "The study does not prevent heart events in 4,210 adults.";
+  assert.ok(!checkSentence(s1, HALDEN, ["p1"]).issues.some((i) => i.code === "causal_claim"));
+  const s2 = "There is no evidence that a regular bedtime causes heart events in 4,210 adults.";
+  assert.ok(!checkSentence(s2, HALDEN, ["p1"]).issues.some((i) => i.code === "causal_claim"));
+});
+
+test("time and currency unit swaps are flagged as unit_mismatch", () => {
+  const rec = {
+    ...HALDEN,
+    passages: [{ id: "p1", text: "In 4,210 adults, improvement appeared after 6 weeks at a cost of $980.", locator: "Results" }]
+  };
+  const badTime = checkSentence("In 4,210 adults, improvement appeared after 6 days.", rec, ["p1"]);
+  assert.ok(badTime.issues.some((i) => i.code === "unit_mismatch"));
+  const badCurr = checkSentence("In 4,210 adults, the cost was €980.", rec, ["p1"]);
+  assert.ok(badCurr.issues.some((i) => i.code === "unit_mismatch"));
+});
