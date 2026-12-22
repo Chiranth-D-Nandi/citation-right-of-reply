@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stet-otari-gateway
+    runtime: docker
+    plan: free
+    repo: https://github.com/mozilla-ai/otari
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8080"
+      # Configure your upstream free-tier provider key in the Render dashboard (never commit secrets).
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

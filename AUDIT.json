@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-22T18:16:00Z",
+  "commit": "uncommitted",
+  "referenceCommit": "a54a1e499ad0f8166752795cb13210b87b4eb0e9",
+  "node": "v22.18.0",
+  "chrome": "159.0.8154.113",
+  "submissionReady": false,
+  "checks": [
+    {
+      "id": "1.1",
+      "area": "tests",
+      "requirement": "12 unit + 4 adversarial tests pass",
+      "verdict": "PASS",
+      "evidence": "TESTS_EXIT=0 (16/16 pass, 0 fail)",
+      "command": "node --test tests/unit.test.mjs tests/adversarial.test.mjs",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "1.2",
+      "area": "eval",
+      "requirement": "24-case eval >= 22/24 and regenerates docs/EVALUATION.md",
+      "verdict": "PASS",
+      "evidence": "EVAL_EXIT=0, EVAL_MTIME_CHANGED=True, agreement 23/24 (95.8%)",
+      "command": "node eval/run_eval.mjs",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "1.3",
+      "area": "build",
+      "requirement": "Build exits 0 with 0 ERROR lines",
+      "verdict": "PASS",
+      "evidence": "BUILD_EXIT=0, BUILD_ERRORS=0",
+      "command": "node scripts/build.mjs --peer-origin http://127.0.0.1:8802",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "1.4",
+      "area": "conformance-local-A",
+      "requirement": "Origin A local Stage-1 PASS with P4 PASS",
+      "verdict": "PASS",
+      "evidence": "CONF_A_EXIT=0, Result: PASS, P4 PASS, P5 PASS, P6 PASS",
+      "command": "node vendor/agentic-web/conformance/check_site.mjs http://localhost:8801/ --scripted-only --local-site",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "1.5",
+      "area": "conformance-local-B",
+      "requirement": "Origin B local Stage-1 PASS",
+      "verdict": "PASS",
+      "evidence": "CONF_B_EXIT=0, Result: PASS, P5 PASS, P6 PASS, P4 INFO (no irreversible actions)",
+      "command": "node vendor/agentic-web/conformance/check_site.mjs http://127.0.0.1:8802/ --scripted-only --local-site",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "D3",
+      "area": "runtime",
+      "requirement": "Unmodified reference runtime byte-identical to pinned commit",
+      "verdict": "PASS",
+      "evidence": "RUNTIME_CHECKED=39 files, RUNTIME_DIFFS=0",
+      "command": "SHA256 comparison vs vendor/agentic-web/skills/agentify-website/runtime",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "D11",
+      "area": "copy",
+      "requirement": "No banned marketing claims or trust scores",
+      "verdict": "PASS",
+      "evidence": "0 matches in apps/writer and apps/source (excl. runtime/ and bridge/)",
+      "command": "Select-String banned terms",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "D10",
+      "area": "design-css",
+      "requirement": "No gradients, external fonts, @import, or CDNs in CSS",
+      "verdict": "PASS",
+      "evidence": "0 matches in apps/writer/styles/desk.css",
+      "command": "Select-String desk.css",
+      "severity": "none",
+      "fix": ""
+    },
+    {
+      "id": "S0-1",
+      "area": "deployment",
+      "requirement": "Two live HTTPS origins passing Stage 1 including S2 and P2",
+      "verdict": "UNVERIFIED",
+      "evidence": "Not yet deployed to Vercel; docs/SUBMISSION.md still has <domain>",
+      "command": "n/a",
+      "severity": "S0",
+      "fix": "Push to GitHub, deploy apps/source and apps/writer to Vercel, run non-scripted check_site.mjs"
+    },
+    {
+      "id": "S0-2",
+      "area": "repo",
+      "requirement": "Root directory is an initialized git repository",
+      "verdict": "FAIL",
+      "evidence": "git status --porcelain -> fatal: not a git repository",
+      "command": "git status --porcelain",
+      "severity": "S0",
+      "fix": "Run git init, commit, and push to GitHub"
+    },
+    {
+      "id": "S1-1",
+      "area": "domain",
+      "requirement": "Submitted URL not bare *.vercel.app",
+      "verdict": "FAIL",
+      "evidence": "User decision: not paying for custom domains",
+      "command": "n/a",
+      "severity": "S1",
+      "fix": "Accepted divergence per user budget constraint"
+    },
+    {
+      "id": "S1-3",
+      "area": "perf",
+      "requirement": "Single file un-gzipped <= 300 KB",
+      "verdict": "FAIL",
+      "evidence": "apps/writer/runtime/generated/agent-runner.bundle.js = 1,574,315 bytes",
+      "command": "Get-ChildItem apps/writer -Recurse -File | Sort-Object Length -Descending",
+      "severity": "S1",
+      "fix": "Do not modify unmodified reference runtime (D3); serve with gzip/brotli"
+    },
+    {
+      "id": "S1-4",
+      "area": "e2e-a11y",
+      "requirement": "Playwright E2E + axe-core tests executed",
+      "verdict": "UNVERIFIED",
+      "evidence": "@playwright/test and @axe-core/playwright not installed in node_modules",
+      "command": "n/a",
+      "severity": "S1",
+      "fix": "Install devDependencies and run tests/e2e.spec.mjs + tests/a11y.spec.mjs"
+    }
+  ]
+}
