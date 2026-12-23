@@ -72,3 +72,12 @@ HTML/CSS/JS, the unmodified reference runtime (`skills/agentify-website`), data-
 2. The consent card showing the full sentence and origin (`Send once`).
 3. The issue checklist with `causal_claim` flagged and passing checks marked.
 4. The **Correction Watch** banner after `v3 → v4`.
+
+## Shared with the community
+
+- **Published npm checker:** `https://www.npmjs.com/package/@chiranth_nandi/stet-check` (`0.2.3`, MIT, zero dependencies)
+- **Source origin scaffolder (source ready to publish):** `packages/create-stet-source/` (`@chiranth_nandi/create-stet-source`, MIT, zero dependencies)
+- **Composite GitHub Action:** `Chiranth-D-Nandi/citation-right-of-reply` (`action.yml`, `.github/workflows/stet-check-action.yml`)
+- **Protocol specification:** `SPEC.md` and `scripts/stet-conformance.mjs`
+- **Upstream contribution plan:** [CONTRIBUTIONS.md](./CONTRIBUTIONS.md) (`#322`, `#63`, `#300`, `#281`, `#135`: ready for human review)
+- **Awesome-list PR / technical post:** Ready for human submission (include the documented `C21` miss and `PR05` false positive).

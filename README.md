@@ -56,6 +56,7 @@ The deterministic checker decides the verdict; the model only writes the note.
 | Conformance on the challenge's own checker | PASS, both origins | [docs/CONFORMANCE.md](./docs/CONFORMANCE.md) |
 | Deterministic evaluation | 28/29 (96.6%), one named miss | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) |
 | Negative safety metrics | 0 of 29 asserted when abstention required; 0 slips verified against withdrawn passage | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) [measured] |
+| Press-release fixture audit | 12 pairs: 8/12 (66.7%) flagged, TP=7, FP=1 (8.3 per 100), FN=0, TN=4 | `node scripts/audit-press-releases.mjs` -> [research/press-release-audit/report.md](./research/press-release-audit/report.md) [measured] |
 | Unit tests | 23 + 23 | `npm test`, `npm test --prefix packages/stet-check` |
 | Browser end-to-end | 16 passed | `npx playwright test tests/` |
 | Novelty scan over the challenge's directory | 250 rows / 102 consent / 68 signing / 1 retraction / 0 right of reply | [research/novelty-scan/report.json](./research/novelty-scan/report.json) |
@@ -121,6 +122,7 @@ Three ways to adopt it:
 1. **As a library:** import `checkSentence`, `outcome`, `slip`, `verifySlip`, and `OutboundGate` from `packages/stet-check/src/index.js`.
 2. **In CI:** copy `.github/workflows/stet-check-action.yml` or invoke the composite action by tag (`uses: Chiranth-D-Nandi/citation-right-of-reply@v0.1.0`) to fail a PR when a drafted sentence conflicts with a published `record.json`.
 3. **As a draft record builder:** run `node packages/stet-check/bin/cli.js record paper.html --source "Your Study" --doi 10.xxxx/yyy -o record.json`.
+4. **Scaffold a new source origin:** run `node packages/create-stet-source/bin/cli.js my-source-desk --name "Your Source" --doi 10.xxxx/yyy` (`@chiranth_nandi/create-stet-source`, ready for Vercel).
 
 @chiranth_nandi/stet-check is MIT-licensed and published on npm. Install it with npm i @chiranth_nandi/stet-check; the CLI is npx stet-check.
 

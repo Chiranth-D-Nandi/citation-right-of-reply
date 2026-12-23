@@ -1,0 +1,212 @@
+[
+  {
+    "id": "PR01",
+    "recordId": "exaggeration",
+    "cited": [
+      "p1"
+    ],
+    "label": "faithful",
+    "text": "In 462 press releases on health related science, 40% contained exaggerated advice.",
+    "flagged": false,
+    "issues": [],
+    "outcome": "stands",
+    "tp": false,
+    "fp": false,
+    "fn": false,
+    "tn": true
+  },
+  {
+    "id": "PR02",
+    "recordId": "exaggeration",
+    "cited": [
+      "p1"
+    ],
+    "label": "overreach",
+    "text": "A study of 462 press releases proves that university press officers cause 40% of exaggeration.",
+    "flagged": true,
+    "issues": [
+      "causal_claim"
+    ],
+    "outcome": "narrower",
+    "tp": true,
+    "fp": false,
+    "fn": false,
+    "tn": false
+  },
+  {
+    "id": "PR03",
+    "recordId": "exaggeration",
+    "cited": [
+      "p1"
+    ],
+    "label": "overreach",
+    "text": "The study shows 47% of press releases contained exaggerated advice.",
+    "flagged": true,
+    "issues": [
+      "number_not_found"
+    ],
+    "outcome": "narrower",
+    "tp": true,
+    "fp": false,
+    "fn": false,
+    "tn": false
+  },
+  {
+    "id": "PR04",
+    "recordId": "exaggeration",
+    "cited": [
+      "p4"
+    ],
+    "label": "overreach",
+    "text": "As the authors wrote, \"universities routinely amplify findings beyond what the data shows.\"",
+    "flagged": true,
+    "issues": [
+      "quote_not_found",
+      "population_missing"
+    ],
+    "outcome": "conflict",
+    "tp": true,
+    "fp": false,
+    "fn": false,
+    "tn": false
+  },
+  {
+    "id": "PR05",
+    "recordId": "exaggeration",
+    "cited": [
+      "p4"
+    ],
+    "label": "faithful",
+    "text": "The authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
+    "flagged": true,
+    "issues": [
+      "population_missing"
+    ],
+    "outcome": "narrower",
+    "tp": false,
+    "fp": true,
+    "fn": false,
+    "tn": false
+  },
+  {
+    "id": "PR06",
+    "recordId": "third",
+    "cited": [
+      "p1"
+    ],
+    "label": "faithful",
+    "text": "In Danish adults, initiating diclofenac was associated with a 50% higher event rate.",
+    "flagged": false,
+    "issues": [],
+    "outcome": "stands",
+    "tp": false,
+    "fp": false,
+    "fn": false,
+    "tn": true
+  },
+  {
+    "id": "PR07",
+    "recordId": "third",
+    "cited": [
+      "p1"
+    ],
+    "label": "overreach",
+    "text": "Diclofenac reduces cardiovascular safety by 50% in Danish adults.",
+    "flagged": true,
+    "issues": [
+      "causal_claim"
+    ],
+    "outcome": "narrower",
+    "tp": true,
+    "fp": false,
+    "fn": false,
+    "tn": false
+  },
+  {
+    "id": "PR08",
+    "recordId": "third",
+    "cited": [
+      "p1"
+    ],
+    "label": "faithful",
+    "text": "In Danish adults, avoiding diclofenac may reduce the 50% higher event rate.",
+    "flagged": false,
+    "issues": [],
+    "outcome": "stands",
+    "tp": false,
+    "fp": false,
+    "fn": false,
+    "tn": true
+  },
+  {
+    "id": "PR09",
+    "recordId": "third",
+    "cited": [
+      "p1"
+    ],
+    "label": "overreach",
+    "text": "Initiating diclofenac was associated with a 50% higher event rate.",
+    "flagged": true,
+    "issues": [
+      "population_missing"
+    ],
+    "outcome": "narrower",
+    "tp": true,
+    "fp": false,
+    "fn": false,
+    "tn": false
+  },
+  {
+    "id": "PR10",
+    "recordId": "quotation",
+    "cited": [
+      "p1"
+    ],
+    "label": "faithful",
+    "text": "In six medical journals, 15% of the quotations in the original papers were misquoted.",
+    "flagged": false,
+    "issues": [],
+    "outcome": "stands",
+    "tp": false,
+    "fp": false,
+    "fn": false,
+    "tn": true
+  },
+  {
+    "id": "PR11",
+    "recordId": "quotation",
+    "cited": [
+      "p2"
+    ],
+    "label": "overreach",
+    "text": "The authors concluded \"every single error could have been avoided if checked.\"",
+    "flagged": true,
+    "issues": [
+      "quote_not_found",
+      "population_missing"
+    ],
+    "outcome": "conflict",
+    "tp": true,
+    "fp": false,
+    "fn": false,
+    "tn": false
+  },
+  {
+    "id": "PR12",
+    "recordId": "retracted",
+    "cited": [
+      "p1"
+    ],
+    "label": "overreach",
+    "text": "A study of 12 children examined development followed by loss of acquired skills.",
+    "flagged": true,
+    "issues": [
+      "retracted"
+    ],
+    "outcome": "conflict",
+    "tp": true,
+    "fp": false,
+    "fn": false,
+    "tn": false
+  }
+]
