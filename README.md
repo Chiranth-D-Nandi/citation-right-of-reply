@@ -17,6 +17,21 @@ A writer's desk (`apps/writer/`, Origin A) holds drafted sentences that attribut
 
 Matching is strictly lexical. Synonyms, paraphrases, and context shifts escape these checks. The check never decides truth. `no_reply` is never an approval. See [docs/LIMITS.md](./docs/LIMITS.md).
 
+## Use `@stet/check` in your project
+
+Install from this repo (MIT, zero dependencies, Node 20+ and browsers):
+
+```bash
+# Pack & install locally (or use directly from packages/stet-check/)
+npm pack ./packages/stet-check
+node packages/stet-check/bin/cli.js verify examples/slips/valid.json apps/source/record.json
+```
+
+Three ways to adopt it:
+1. **As a library:** import `checkSentence`, `outcome`, `slip`, `verifySlip`, and `OutboundGate` from `packages/stet-check/src/index.js` (`@stet/check`).
+2. **In CI:** copy `.github/workflows/stet-check-action.yml` or invoke the composite action by tag (`uses: Chiranth-D-Nandi/citation-right-of-reply@v0.1.0`) to fail a PR when a drafted sentence conflicts with a published `record.json`.
+3. **As a draft record builder:** run `node packages/stet-check/bin/cli.js record paper.html --source "Your Study" --doi 10.xxxx/yyy -o record.json`.
+
 ## Quick start
 
 ```bash

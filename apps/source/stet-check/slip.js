@@ -48,7 +48,7 @@ export async function slip({ sentence, record, check, stance, note, when }) {
 }
 
 /** Offline third-party verification: recompute sentence digest, record digest, and re-run checks. */
-export async function verifySlip(slipObj, record) {
+export async function verifySlip(slipObj, record, { allowUnbound = false } = {}) {
   const want = await digest(norm(slipObj.target.exact));
   const digestOk = want === slipObj.target.digest;
   const check = checkSentence(slipObj.target.exact, record, slipObj["stet:passages"] || []);
@@ -56,6 +56,7 @@ export async function verifySlip(slipObj, record) {
   const wantRecDigest = await recordDigest(record);
   const expectedRecDigest = slipObj["stet:recordDigest"] || slipObj["stet:verifiedAgainst"]?.recordDigest || null;
   const recordDigestOk = expectedRecDigest ? wantRecDigest === expectedRecDigest : null;
+  const recordBoundOk = allowUnbound ? recordDigestOk !== false : recordDigestOk === true;
   return {
     digestOk,
     versionOk,
@@ -63,7 +64,7 @@ export async function verifySlip(slipObj, record) {
     stale: !versionOk,
     issues: check.issues,
     outcomeNow: outcome(check, slipObj["stet:stance"]),
-    ok: digestOk && versionOk && recordDigestOk !== false && check.issues.length === 0
+    ok: digestOk && versionOk && recordBoundOk && check.issues.length === 0
   };
 }
 

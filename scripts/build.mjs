@@ -145,7 +145,7 @@ async function main() {
     path.join(SOURCE_DIR, "runtime")
   );
 
-  console.log("4. Writing _headers for Cloudflare Pages / Netlify...");
+  console.log("4. Writing _headers for static hosting (Vercel uses vercel.json)...");
   await writeHeaders(WRITER_DIR, "stet_desk.network.json", { isSource: false });
   await writeHeaders(SOURCE_DIR, "source_desk.network.json", { isSource: true });
 

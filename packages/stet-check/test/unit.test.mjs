@@ -221,4 +221,26 @@ test("slip verification detects tampered record content under the same version",
   assert.equal(v.versionOk, true);
   assert.equal(v.recordDigestOk, false);
   assert.equal(v.ok, false);
+
+  // Stripping stet:recordDigest must ALSO fail unless allowUnbound is explicitly set (E3).
+  const unbound = { ...sl };
+  delete unbound["stet:recordDigest"];
+  delete unbound["stet:verifiedAgainst"];
+  const vUnbound = await verifySlip(unbound, tamperedRecord);
+  assert.equal(vUnbound.recordDigestOk, null);
+  assert.equal(vUnbound.ok, false);
+  const vAllowed = await verifySlip(unbound, tamperedRecord, { allowUnbound: true });
+  assert.equal(vAllowed.ok, true);
+});
+
+test("percent->count loss flags unit_unconfirmed and intransitive 'improved' does not trigger causal_claim", () => {
+  const rec = {
+    ...HALDEN,
+    passages: [{ id: "p1", text: "In 4,210 adults, 50% improved after 6 weeks.", locator: "Results" }]
+  };
+  const loss = checkSentence("In 4,210 adults, 50 adults reported symptoms after 6 weeks.", rec, ["p1"]);
+  assert.ok(loss.issues.some((i) => i.code === "unit_unconfirmed"));
+
+  const intrans = checkSentence("In 4,210 adults, 50% improved after 6 weeks.", rec, ["p1"]);
+  assert.ok(!intrans.issues.some((i) => i.code === "causal_claim"));
 });

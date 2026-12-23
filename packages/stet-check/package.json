@@ -3,7 +3,31 @@
   "version": "0.1.0",
   "description": "Deterministic lexical sentence check, one-use outbound gate, W3C Web Annotation reply slips, and staleness detection for Stet.",
   "license": "MIT",
+  "author": "Chiranth D Nandi",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chiranth-D-Nandi/citation-right-of-reply.git",
+    "directory": "packages/stet-check"
+  },
+  "homepage": "https://github.com/Chiranth-D-Nandi/citation-right-of-reply/tree/main/packages/stet-check",
+  "bugs": {
+    "url": "https://github.com/Chiranth-D-Nandi/citation-right-of-reply/issues"
+  },
+  "keywords": [
+    "provenance",
+    "w3c-web-annotation",
+    "fact-checking",
+    "agentic-web",
+    "llm",
+    "citation"
+  ],
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./src/index.js",
     "./core": "./src/core.js",

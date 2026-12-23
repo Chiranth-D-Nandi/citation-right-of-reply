@@ -34,21 +34,23 @@ function extractSentences(text, max = 6) {
 }
 
 async function cmdVerify(args) {
-  if (args.length < 2) {
+  const allowUnbound = args.includes("--allow-unbound");
+  const cleanArgs = args.filter((a) => a !== "--allow-unbound");
+  if (cleanArgs.length < 2) {
     usage();
     process.exitCode = 1;
     return;
   }
-  const recordPath = resolve(args[args.length - 1]);
-  const slipPaths = args.slice(0, -1).map((p) => resolve(p));
+  const recordPath = resolve(cleanArgs[cleanArgs.length - 1]);
+  const slipPaths = cleanArgs.slice(0, -1).map((p) => resolve(p));
   const record = JSON.parse(await readFile(recordPath, "utf8"));
 
   let allOk = true;
   for (const slipPath of slipPaths) {
     const slipObj = JSON.parse(await readFile(slipPath, "utf8"));
-    const result = await verifySlip(slipObj, record);
+    const result = await verifySlip(slipObj, record, { allowUnbound });
     const status = result.ok ? "OK" : "FAIL";
-    console.log(`${status}  ${slipPath}  digestOk=${result.digestOk} versionOk=${result.versionOk} stale=${result.stale} outcomeNow=${result.outcomeNow}`);
+    console.log(`${status}  ${slipPath}  digestOk=${result.digestOk} recordDigestOk=${result.recordDigestOk} versionOk=${result.versionOk} stale=${result.stale} outcomeNow=${result.outcomeNow}`);
     if (result.issues.length) {
       for (const issue of result.issues) {
         console.log(`      issue: ${issue.code} — ${issue.detail}`);

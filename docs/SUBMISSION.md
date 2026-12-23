@@ -16,6 +16,8 @@ Problem area: trust, discovery, and provenance — the challenge's second build 
 
 ## Try it
 
+No key is needed: with no key the page runs in demo mode and says so, replaying a recorded reply from the same record while running the real deterministic checks; paste a free Groq key in the panel below to see the source's agent answer live.
+
 Open `https://citation-right-of-reply-writer.vercel.app/`, click **Ask the source** on the first sentence, approve the consent card — it names the origin, the purpose, and the exact sentence, and it allows one send. The source's desk is a second origin and also opens on its own at `https://citation-right-of-reply-source.vercel.app/`. Press **Attempt replay (must block)** to watch the gate refuse. Click **Simulate a correction** on the source's desk (or run `node scripts/simulate-correction.mjs`) to trigger **Correction Watch**.
 
 ## Description

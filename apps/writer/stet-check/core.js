@@ -13,10 +13,11 @@ export const numbers = (s) => [
   ...norm(s).split(/[^a-z]+/).filter((w) => w in WORDS).map((w) => WORDS[w])
 ];
 
-const CAUSAL = /\b(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|makes?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|works?|worked|effect(ive)?|driv(e|es|en)|drove)\b/i;
+const CAUSAL = /\b(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|makes?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|works?|worked|effect(ive)?|driv(e|es|en)|drove)\b|\bimproved?\s+(?!after\b|in\b|within\b|over\b|by\b|among\b)\w+/i;
 // Exclude amplifying idioms ("not only", "not just", "not merely") from negation suppression.
 const NEGATED_CAUSAL = /\b(not(?!\s+(?:only|just|merely)\b)|no|never|cannot|can't|did not|didn't|does not|doesn't|do not|don't|failed to|no evidence(?: that)?|unable to)\s+(?:\w+\s+){0,4}(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|driv(e|es|en)|drove)\b/i;
 const HEDGE  = /\b(associated|association|linked|link between|correlat\w+|may|might|could)\b/i;
+const INVERSION = /\b(avoid\w*|without|stop\w*|instead of|not taking|discontinu\w*)\b/i;
 
 const DIR_UP = /\b(rose|risen|rise[sd]?|rising|increased?|increasing|higher|up|grew|grown|jump(ed|s)?)\b/i;
 const DIR_DOWN = /\b(fell|fallen|fall(s|ing)?|decreased?|decreasing|lower|down|dropped?|declined?|cut|reduced?)\b/i;
@@ -131,9 +132,17 @@ export function checkSentence(sentence, record, citedIds = []) {
         issues.push({ code: "unit_mismatch", detail: `${u.value} ${u.unit} (record uses ${[...allowed].join("/")})` });
       }
     }
+    // Flag percent->count unit loss (e.g. "50 adults" where the record says "50%").
+    for (const m of norm(body).matchAll(/\b(\d+(?:[.,]\d+)?)\s+(adults?|people|patients?|cases?|children|participants?|subjects?|references?|releases?)\b/g)) {
+      const val = Number(m[1].replace(",", ""));
+      const allowed = srcByValue.get(val);
+      if (allowed && allowed.has("%")) {
+        issues.push({ code: "unit_unconfirmed", detail: `${m[1]} ${m[2]} (record reports ${m[1]}%)` });
+      }
+    }
     const bodyDir = directionIn(body);
     const srcDir = directionIn(srcText);
-    if (bodyDir && srcDir && bodyDir !== srcDir) {
+    if (bodyDir && srcDir && bodyDir !== srcDir && !HEDGE.test(body) && !INVERSION.test(body)) {
       issues.push({ code: "direction_mismatch", detail: `Sentence indicates "${bodyDir}" where the cited record indicates "${srcDir}".` });
     }
   }
