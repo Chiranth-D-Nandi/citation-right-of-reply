@@ -645,6 +645,18 @@ async function main() {
     }
   });
 
+  // Copy offline CLI command button
+  $("#copy-cli-btn")?.addEventListener("click", async () => {
+    const cmd = $("#cli-cmd-text")?.textContent?.trim() || "";
+    if (!cmd) return;
+    try {
+      await navigator.clipboard.writeText(cmd);
+      showQuiet("Copied offline CLI verify command.");
+    } catch {
+      showQuiet(`Offline CLI command: ${cmd}`);
+    }
+  });
+
   // Verify panel
   $("#verify-btn")?.addEventListener("click", async () => {
     const raw = $("#verify-input")?.value || "";
