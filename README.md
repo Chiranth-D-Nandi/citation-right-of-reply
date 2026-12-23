@@ -1,6 +1,6 @@
 # Stet — a right-of-reply desk for the source of a sentence
 
-Stet is a two-origin website built for the **Open Agentic Web Challenge (Track 2: trust, discovery, provenance, and security)**.
+Stet is a two-origin website built for the **Open Agentic Web Challenge** (*problem area: trust, discovery, and provenance — the challenge's second build option, "a tool that helps agents find or trust each other"*).
 
 A writer's desk (`apps/writer/`, Origin A) holds drafted sentences that attribute claims, numbers, or quotations to a named source. A source's desk (`apps/source/`, Origin B) is an independent origin running that source's own published record. One human-approved sentence leaves the writer's page; the source answers on the record; code checks the answer; the writer decides; the reply is sealed as a portable W3C Web Annotation with a SHA-256 digest and record version.
 
@@ -20,10 +20,15 @@ Matching is strictly lexical. Synonyms, paraphrases, and context shifts escape t
 ## Quick start
 
 ```bash
-# Build both static bundles (copies unmodified runtime + bridge, compiles HOCON, syncs records)
+# 0. Clone pinned reference repo (agentic-web@a54a1e4)
+npm run setup
+
+# 1. Build both static bundles (copies unmodified runtime + bridge, compiles HOCON, syncs records)
 node scripts/build.mjs
 
-# Unit + adversarial tests (12 unit + 4 adversarial)
+# 2. Check package/app sync and run unit + adversarial tests
+npm run check:sync
+npm test --prefix packages/stet-check
 node --test tests/unit.test.mjs tests/adversarial.test.mjs
 
 # 24-case deterministic evaluation (generates docs/EVALUATION.md)

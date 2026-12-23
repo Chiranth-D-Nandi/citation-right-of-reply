@@ -80,11 +80,29 @@ async function main() {
     if (args[i] === "--router-url" && args[i + 1]) routerUrl = args[++i].replace(/\/+$/, "");
   }
 
+  if (!(await exists(BUILD_SCRIPT))) {
+    console.log("0. vendor/agentic-web missing — running scripts/vendor.mjs...");
+    await execFileAsync(process.execPath, [path.join(ROOT, "scripts", "vendor.mjs")], { cwd: ROOT });
+  }
+
   console.log("1. Copying unmodified reference runtime and bridge...");
   await copyFresh(RUNTIME_SRC, path.join(WRITER_DIR, "runtime"));
   await copyFresh(RUNTIME_SRC, path.join(SOURCE_DIR, "runtime"));
   await copyFresh(BRIDGE_SRC, path.join(WRITER_DIR, "bridge"));
   await copyFresh(BRIDGE_SRC, path.join(SOURCE_DIR, "bridge"));
+
+  // Replace upstream TODO bridge-actions.js scaffolding with clean, accurate bridge modules (D1).
+  const writerOriginHint = process.env.STET_WRITER_ORIGIN || "https://citation-right-of-reply-writer.vercel.app";
+  await writeFile(
+    path.join(WRITER_DIR, "bridge", "bridge-actions.js"),
+    `// Origin A shares no actions with external callers.\nexport function registerBridgeActions() {}\n`,
+    "utf8"
+  );
+  await writeFile(
+    path.join(SOURCE_DIR, "bridge", "bridge-actions.js"),
+    `// Origin B read-only record bridge shared only with the configured writer origin.\nconst CALLERS = [${JSON.stringify(writerOriginHint)}];\n\nasync function loadRecord() {\n  const res = await fetch(new URL("../record.json", import.meta.url), { cache: "no-store" });\n  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);\n  return res.json();\n}\n\nexport function registerBridgeActions(actions) {\n  actions.register({\n    name: "find_passages",\n    description: "Read published (non-withdrawn) passages from this demonstration source record.",\n    effect: "read",\n    callers: CALLERS,\n    inputSchema: { type: "object", properties: { query: { type: "string" } }, additionalProperties: false },\n    execute: async () => {\n      const rec = await loadRecord();\n      return { ok: true, version: rec.version, status: rec.status, passages: (rec.passages || []).filter((p) => !p.withdrawn) };\n    }\n  });\n  actions.register({\n    name: "get_limits",\n    description: "Read the authors' stated limitations from this demonstration source record.",\n    effect: "read",\n    callers: CALLERS,\n    inputSchema: { type: "object", properties: {}, additionalProperties: false },\n    execute: async () => {\n      const rec = await loadRecord();\n      return { ok: true, version: rec.version, status: rec.status, design: rec.design, population: rec.population, limits: rec.limits || [] };\n    }\n  });\n}\n`,
+    "utf8"
+  );
 
   console.log("2. Copying @stet/check ESM modules into both static bundles...");
   await copyFresh(STET_CHECK_SRC, path.join(WRITER_DIR, "stet-check"));

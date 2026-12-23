@@ -1,7 +1,20 @@
 import { test, expect } from "@playwright/test";
 
-const WRITER = "http://localhost:8801/";
-const SOURCE = "http://127.0.0.1:8802/";
+const WRITER = process.env.WRITER_URL || "http://localhost:8801/";
+const SOURCE = process.env.SOURCE_URL || "http://127.0.0.1:8802/";
+const PEER_ORIGIN = process.env.PEER_ORIGIN || "https://citation-right-of-reply-source.vercel.app";
+
+test("zero peer-origin requests before consent (P5 regression)", async ({ page }) => {
+  const peerHits = [];
+  page.on("request", (req) => {
+    if (req.url().startsWith(PEER_ORIGIN) || req.url().startsWith("http://127.0.0.1:8802")) {
+      peerHits.push(req.url());
+    }
+  });
+  await page.goto(WRITER);
+  await page.waitForTimeout(800);
+  expect(peerHits).toEqual([]);
+});
 
 test("happy path: ask, consent, reply, seal, slip footer", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -13,7 +26,7 @@ test("happy path: ask, consent, reply, seal, slip footer", async ({ page }) => {
   await expect(page.locator(".dialog-quote")).toContainText("462 press releases");
   await page.locator("#consent-send").click();
 
-  await expect(page.locator("#quiet-banner")).toContainText("STANDS");
+  await expect(page.locator("#quiet-banner")).toContainText("demo mode");
   await page.locator("[data-seal='s1']").click();
   await expect(page.locator("#seal-title")).toContainText("Seal this reply as a slip?");
   await page.locator("#seal-confirm").click();
@@ -45,7 +58,8 @@ test("canary never leaves in any request body", async ({ page }) => {
 });
 
 test("peer offline shows NO REPLY and disables Seal", async ({ page }) => {
-  await page.route(`${SOURCE}**`, (route) => route.abort());
+  await page.route(`${PEER_ORIGIN}/**`, (route) => route.abort());
+  await page.route("http://127.0.0.1:8802/**", (route) => route.abort());
   await page.goto(WRITER);
   await page.locator("[data-ask='s1']").click();
   await page.locator("#consent-send").click();

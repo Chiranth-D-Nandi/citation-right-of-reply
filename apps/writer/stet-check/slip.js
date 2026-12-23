@@ -5,7 +5,26 @@ export async function digest(text) {
   return "sha256-" + [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+/** Canonical SHA-256 digest of the record's content so tampering under the same version number is detected. */
+export async function recordDigest(record) {
+  const canonical = JSON.stringify({
+    version: String(record.version),
+    status: record.status || "",
+    passages: (record.passages || []).map((p) => ({
+      id: p.id,
+      text: norm(p.text),
+      withdrawn: Boolean(p.withdrawn)
+    })),
+    limits: (record.limits || []).map((l) => ({
+      id: l.id,
+      text: norm(l.text)
+    }))
+  });
+  return digest(canonical);
+}
+
 export async function slip({ sentence, record, check, stance, note, when }) {
+  const recDigest = await recordDigest(record);
   return {
     "@context": "http://www.w3.org/ns/anno.jsonld",
     type: "Annotation",
@@ -18,23 +37,33 @@ export async function slip({ sentence, record, check, stance, note, when }) {
     "stet:outcome": outcome(check, stance),
     "stet:issues": check.issues,
     "stet:passages": check.cited,
-    "stet:recordVersion": record.version
+    "stet:recordVersion": record.version,
+    "stet:recordDigest": recDigest,
+    "stet:verifiedAgainst": {
+      recordDigest: recDigest,
+      version: record.version,
+      retrievedAt: when
+    }
   };
 }
 
-/** Offline third-party verification: recompute the digest, re-run the check against the cited record version. */
+/** Offline third-party verification: recompute sentence digest, record digest, and re-run checks. */
 export async function verifySlip(slipObj, record) {
   const want = await digest(norm(slipObj.target.exact));
   const digestOk = want === slipObj.target.digest;
   const check = checkSentence(slipObj.target.exact, record, slipObj["stet:passages"] || []);
   const versionOk = String(record.version) === String(slipObj["stet:recordVersion"]);
+  const wantRecDigest = await recordDigest(record);
+  const expectedRecDigest = slipObj["stet:recordDigest"] || slipObj["stet:verifiedAgainst"]?.recordDigest || null;
+  const recordDigestOk = expectedRecDigest ? wantRecDigest === expectedRecDigest : null;
   return {
     digestOk,
     versionOk,
+    recordDigestOk,
     stale: !versionOk,
     issues: check.issues,
     outcomeNow: outcome(check, slipObj["stet:stance"]),
-    ok: digestOk && versionOk && check.issues.length === 0
+    ok: digestOk && versionOk && recordDigestOk !== false && check.issues.length === 0
   };
 }
 

@@ -10,9 +10,9 @@ Stet — let the source answer
 
 A right-of-reply desk that runs on the source's own website. One sentence leaves the writer's page; the source answers on the record; code checks the answer; the writer decides.
 
-## Track
+## Build option
 
-Track 2 — trust, discovery, provenance, and security
+Problem area: trust, discovery, and provenance — the challenge's second build option, "a tool that helps agents find or trust each other."
 
 ## Try it
 
@@ -24,7 +24,7 @@ In February 2026 Ars Technica retracted an article containing fabricated quotati
 
 Stet is that channel: two static websites running in the visitor's browser. A writer's desk holds drafted sentences attributing claims, numbers, or quotations to a named source. A source's desk — a second origin, running that source's own published record — answers on the record whether it stands, is narrower, disputes, or cannot say. Code checks the answer; the writer decides; the reply is sealed as a portable W3C Web Annotation with a record version and a SHA-256 digest, and re-flagged by Correction Watch when the source corrects its record or Crossref reports an update.
 
-No submitted site in the 507-site corpus we indexed exposes a right-of-reply desk (keyword scan of 548 published networks plus ~30 manifests read by hand).
+The source desk is a **demonstration record** hosted for this challenge — it is **not operated by the authors or BMJ**.
 
 **Four core components (shipped as MIT-licensed `@stet/check`):**
 1. **One-use `OutboundGate`** — breaks the lethal trifecta in code: only one human-approved sentence leaves the page, once, to one origin.
@@ -40,13 +40,13 @@ See [PRIOR-ART.md](./PRIOR-ART.md) for the full table comparing Stet to CommonTa
 
 ## Built with
 
-HTML/CSS/JS, the reference runtime (`skills/agentify-website`), data-only HOCON compiled with `build_network.mjs`, W3C Web Annotation, Otari gateway (OpenAI-compatible), Crossref REST API / Crossmark, optional Supabase with row-level security.
+HTML/CSS/JS, the unmodified reference runtime (`skills/agentify-website`), data-only HOCON compiled with `build_network.mjs`, W3C Web Annotation slips with SHA-256 sentence and record digests, Groq free tier (OpenAI-compatible direct BYOK) as the default router, Otari evaluated during development (self-hosted on Render, hit 512 MB free-tier OOM), Crossref REST API / Crossmark, optional Supabase with row-level security.
 
 ## Otari feedback
 
 - **Account email:** `chiranth.nandi@gmail.com`
-- **One problem observed:** The Otari base URL must end in `/api/v1` and a wrong suffix fails as a bare HTTP 404 on the first model call without indicating the expected path; additionally, error bodies do not consistently expose the resolved model ID or remaining per-key budget.
-- **One improvement:** Include the resolved model ID, expected endpoint hint on 404, and remaining per-key budget / reset timestamp in error headers or JSON bodies so browser-side BYOK apps can display accurate over-budget states.
+- **One problem observed:** Hosted Otari requires paid credit ($0.00 balance returns HTTP 402), a wrong base-URL suffix fails as a bare 404 without hinting at `/api/v1`, and the self-hosted open-source Otari Docker container exceeded Render's 512 MB free-tier RAM limit (`Out of memory (used over 512Mi)`) within 5 seconds of startup.
+- **One improvement:** Expose the resolved model ID, an endpoint hint on 404, and remaining per-key budget in error bodies; also document/reduce minimum RAM footprint for self-hosted deployments.
 
 ## Screenshots to attach (4)
 

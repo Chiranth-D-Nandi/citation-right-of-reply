@@ -25,7 +25,7 @@ Autonomous decisions made during the build where the specification left a choice
 6. **Headless Chrome binary**
    - Used system Google Chrome at `C:\Program Files\Google\Chrome\Application\chrome.exe` for Windows Stage-1 conformance runs, and kept `scripts/chrome-wrapper.sh` in the repository for Linux CI/portable environments.
 
-7. **Hosting & Router (Option B — zero custom domain cost)**
-   - Both static origins deploy to separate free Vercel projects (`*.vercel.app`) with explicit CORS and framing headers in `apps/writer/vercel.json` and `apps/source/vercel.json`.
-   - Router uses **Option B**: self-hosted open-source [Otari](https://github.com/mozilla-ai/otari) (`deploy/otari-render/render.yaml`) on Render free tier backed by a free-tier upstream provider key, kept warm by UptimeRobot (5-minute `/health` ping, plus 5-minute monitors on both origins' `/agent-manifest.json`).
-   - `scripts/build.mjs` supports `--router-url <url>` to point both origins at the self-hosted Otari gateway without hand-editing compiled JSON.
+7. **Hosting & Router (zero custom domain cost)**
+   - Both static origins deploy to separate free Vercel projects (`https://citation-right-of-reply-writer.vercel.app/` and `https://citation-right-of-reply-source.vercel.app/`) with explicit CORS and framing headers in `apps/writer/vercel.json` and `apps/source/vercel.json`.
+   - Self-hosted open-source Otari was deployed to Render Free (512 MB RAM) during development and hit `Out of memory (used over 512Mi)` within 5 seconds of startup; the hosted Otari key had `$0.00` balance (HTTP 402). Default router was therefore switched to **Groq directly (`https://api.groq.com/openai/v1`, model `openai/gpt-oss-20b`)**, keeping the manifest 100% OpenAI-compatible and zero-cost with zero cold start.
+   - UptimeRobot monitors both Vercel origins' `/agent-manifest.json` every 5 minutes.

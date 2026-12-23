@@ -8,5 +8,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/check-sync.mjs
+      - run: npm test --prefix packages/stet-check
       - run: node --test tests/unit.test.mjs tests/adversarial.test.mjs
       - run: node eval/run_eval.mjs

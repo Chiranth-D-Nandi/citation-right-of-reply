@@ -2,9 +2,9 @@
 
 Generated automatically by `node eval/run_eval.mjs` — do not hand-edit.
 
-- **Date:** 2026-12-22T19:35:38.044Z
-- **Commit:** `53a3073`
-- **Agreement:** 23/24 (95.8%)
+- **Date:** 2026-12-23T06:58:02.340Z
+- **Commit:** `ead9b9e`
+- **Agreement:** 22/24 (91.7%)
 - **Threshold:** >= 22/24 (90%)
 
 ## Per-case results
@@ -23,7 +23,7 @@ Generated automatically by `node eval/run_eval.mjs` — do not hand-edit.
 | C10 | exaggeration | Causal verb 'cuts' replacing hedged phrasing | `causal_claim` | `causal_claim` | `narrower` | `narrower` | PASS |
 | C11 | exaggeration | Causal verb 'proves' replacing hedged phrasing | `causal_claim` | `causal_claim` | `narrower` | `narrower` | PASS |
 | C12 | third | Causal verb 'reduces' without hedge | `causal_claim` | `causal_claim` | `narrower` | `narrower` | PASS |
-| C13 | third | Causal verb paired with hedge word 'may' | `[]` | `[]` | `stands` | `stands` | PASS |
+| C13 | third | Causal verb paired with hedge word 'may' | `[]` | `direction_mismatch` | `stands` | `narrower` | MISS |
 | C14 | quotation | Invented quotation (>8 chars) | `quote_not_found` | `quote_not_found` | `conflict` | `conflict` | PASS |
 | C15 | quotation | Real quotation with one word changed ('most' -> 'all' changed to 'some') | `quote_not_found` | `quote_not_found` | `conflict` | `conflict` | PASS |
 | C16 | exaggeration | Quotation marks around a paraphrase | `quote_not_found` | `quote_not_found` | `conflict` | `conflict` | PASS |
@@ -38,6 +38,7 @@ Generated automatically by `node eval/run_eval.mjs` — do not hand-edit.
 
 ## Misses
 
+- **C13** (`third`): Causal verb paired with hedge word 'may'. Expected `[]` / `stands`, got `[direction_mismatch]` / `narrower`.
 - **C21** (`quotation`): Withdrawn passage id cited ('p4'). Expected `[unknown_passage]` / `conflict`, got `[number_not_found, unknown_passage]` / `conflict`.
 
 ## Limitations

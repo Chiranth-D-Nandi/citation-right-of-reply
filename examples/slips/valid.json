@@ -1,0 +1,33 @@
+{
+  "@context": "http://www.w3.org/ns/anno.jsonld",
+  "type": "Annotation",
+  "motivation": "replying",
+  "created": "2026-12-22T00:00:00.000Z",
+  "creator": {
+    "id": "http://127.0.0.1:8802/",
+    "name": "Sumner et al. (BMJ 2014)"
+  },
+  "target": {
+    "type": "TextQuoteSelector",
+    "exact": "In 462 press releases on health related science, 40% contained exaggerated advice.",
+    "digest": "sha256-5132609e5e47f8e7589a998735362614f4bd4dbffd95f071c440d260f9f66ac8"
+  },
+  "body": {
+    "type": "TextualBody",
+    "value": "Passage p1 supports this figure in the 462 press releases examined.",
+    "purpose": "commenting"
+  },
+  "stet:stance": "stands",
+  "stet:outcome": "stands",
+  "stet:issues": [],
+  "stet:passages": [
+    "p1"
+  ],
+  "stet:recordVersion": 3,
+  "stet:recordDigest": "sha256-71d13f922cee5856467d5aff5f50aa94afdb6a4f56b648ea4ed8edc4fec98a48",
+  "stet:verifiedAgainst": {
+    "recordDigest": "sha256-71d13f922cee5856467d5aff5f50aa94afdb6a4f56b648ea4ed8edc4fec98a48",
+    "version": 3,
+    "retrievedAt": "2026-12-22T00:00:00.000Z"
+  }
+}

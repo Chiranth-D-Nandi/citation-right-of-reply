@@ -2,7 +2,11 @@ export const norm = (s) => String(s).toLowerCase()
   .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
   .replace(/\u2212/g, "-").replace(/\s+/g, " ").trim();
 
-const WORDS = { half: 50, twice: 2, double: 2, doubles: 2, doubled: 2 };
+const WORDS = {
+  half: 50, twice: 2, double: 2, doubles: 2, doubled: 2,
+  ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50,
+  sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100
+};
 
 export const numbers = (s) => [
   ...(norm(s).match(/\d+(?:[.,]\d+)?/g) || []).map((n) => Number(n.replace(",", ""))),
@@ -10,10 +14,22 @@ export const numbers = (s) => [
 ];
 
 const CAUSAL = /\b(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|makes?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|works?|worked|effect(ive)?|driv(e|es|en)|drove)\b/i;
-const NEGATED_CAUSAL = /\b(not|no|never|cannot|can't|did not|didn't|does not|doesn't|do not|don't|failed to|no evidence(?: that)?|unable to)\s+(?:\w+\s+){0,4}(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|driv(e|es|en)|drove)\b/i;
+// Exclude amplifying idioms ("not only", "not just", "not merely") from negation suppression.
+const NEGATED_CAUSAL = /\b(not(?!\s+(?:only|just|merely)\b)|no|never|cannot|can't|did not|didn't|does not|doesn't|do not|don't|failed to|no evidence(?: that)?|unable to)\s+(?:\w+\s+){0,4}(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|driv(e|es|en)|drove)\b/i;
 const HEDGE  = /\b(associated|association|linked|link between|correlat\w+|may|might|could)\b/i;
 
-/** Extract (value, unit) pairs for explicit time/currency units so unit swaps like "6 days" vs "6 weeks" or "€980" vs "$980" are caught. */
+const DIR_UP = /\b(rose|risen|rise[sd]?|rising|increased?|increasing|higher|up|grew|grown|jump(ed|s)?)\b/i;
+const DIR_DOWN = /\b(fell|fallen|fall(s|ing)?|decreased?|decreasing|lower|down|dropped?|declined?|cut|reduced?)\b/i;
+
+function directionIn(text) {
+  const up = DIR_UP.test(text);
+  const down = DIR_DOWN.test(text);
+  if (up && !down) return "up";
+  if (down && !up) return "down";
+  return null;
+}
+
+/** Extract (value, unit) pairs for explicit time, currency, and percentage units. */
 export function numberUnits(s) {
   const txt = norm(s);
   const out = [];
@@ -21,8 +37,13 @@ export function numberUnits(s) {
     out.push({ value: Number(m[2].replace(",", "")), unit: m[1] });
   }
   for (const m of txt.matchAll(/(\d+(?:[.,]\d+)?)\s*(days?|weeks?|months?|years?)\b/g)) {
-    const raw = m[2].replace(/s$/, "");
-    out.push({ value: Number(m[1].replace(",", "")), unit: raw });
+    out.push({ value: Number(m[1].replace(",", "")), unit: m[2].replace(/s$/, "") });
+  }
+  for (const m of txt.matchAll(/(\d+(?:[.,]\d+)?)\s*(%|percent|per cent|pp)\b/g)) {
+    out.push({ value: Number(m[1].replace(",", "")), unit: m[2] === "pp" ? "pp" : "%" });
+  }
+  for (const m of txt.matchAll(/\b(ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s+(percent|per cent)\b/g)) {
+    out.push({ value: WORDS[m[1]], unit: "%" });
   }
   return out;
 }
@@ -95,7 +116,7 @@ export function checkSentence(sentence, record, citedIds = []) {
   const body = String(sentence).replace(/["\u201c][^"\u201d]*["\u201d]/g, "");
   const have = new Set(numbers((cited.length ? cited : passages).map((p) => p.text).join(" ")));
   for (const n of numbers(body)) if (!have.has(n)) issues.push({ code: "number_not_found", detail: String(n) });
-  // Flag explicit time/currency unit swaps (e.g. "6 days" vs "6 weeks", "€980" vs "$980").
+  // Flag explicit time/currency unit swaps and direction flips against cited passages.
   const srcText = (cited.length ? cited : passages).map((p) => p.text).join(" ");
   const srcUnits = numberUnits(srcText);
   if (srcUnits.length) {
@@ -109,6 +130,11 @@ export function checkSentence(sentence, record, citedIds = []) {
       if (allowed && !allowed.has(u.unit)) {
         issues.push({ code: "unit_mismatch", detail: `${u.value} ${u.unit} (record uses ${[...allowed].join("/")})` });
       }
+    }
+    const bodyDir = directionIn(body);
+    const srcDir = directionIn(srcText);
+    if (bodyDir && srcDir && bodyDir !== srcDir) {
+      issues.push({ code: "direction_mismatch", detail: `Sentence indicates "${bodyDir}" where the cited record indicates "${srcDir}".` });
     }
   }
   if (record.design === "observational" && CAUSAL.test(body) && !HEDGE.test(body) && !NEGATED_CAUSAL.test(body))
@@ -125,6 +151,7 @@ export function outcome(check, stance) {
   if (hard.length) return "conflict";
   if (check.issues.length) return "narrower";
   if (stance === "disputes") return "disputed";
+  if (stance === "cannot_say") return "cannot_say";
   if (stance === "stands" && check.cited.length) return "stands";
   return "no_reply";
 }

@@ -717,3 +717,22 @@ textarea, input[type="text"], input[type="password"] {
     max-width: 100%;
   }
 }
+
+/* Semantic masthead heading helper (avoids inline styles) */
+h1.brand-sub {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* High-contrast overrides for vendored reference runtime UI (WCAG AA >= 4.5:1 on --paper) */
+#ns-newchat,
+.ns-arole,
+.ns-hint,
+.ns-provider,
+#agent-app .ns-hint a,
+#agent-app .ns-provider a,
+#agent-app button.ns-newchat,
+#agent-app small,
+#agent-app label {
+  color: var(--ink-2) !important;
+}

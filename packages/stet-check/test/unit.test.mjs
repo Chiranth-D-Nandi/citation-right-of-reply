@@ -114,7 +114,7 @@ test("a dispute is the source's view, kept apart from the checks", () => {
 test("no reply never becomes a pass", () => {
   const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
   const c = checkSentence(s, HALDEN, []);
-  assert.equal(outcome(c, "cannot_say"), "no_reply");
+  assert.equal(outcome(c, "cannot_say"), "cannot_say");
   assert.equal(outcome(c, "none"), "no_reply");
   assert.equal(outcome(c, "stands"), "no_reply");
   const bad = validateReply("not json at all");
@@ -184,4 +184,41 @@ test("time and currency unit swaps are flagged as unit_mismatch", () => {
   assert.ok(badTime.issues.some((i) => i.code === "unit_mismatch"));
   const badCurr = checkSentence("In 4,210 adults, the cost was €980.", rec, ["p1"]);
   assert.ok(badCurr.issues.some((i) => i.code === "unit_mismatch"));
+});
+
+test("amplifying 'not only/just/merely' is still flagged as causal_claim", () => {
+  const s1 = "The supplement not only prevents infection in 4,210 adults.";
+  assert.ok(checkSentence(s1, HALDEN, ["p1"]).issues.some((i) => i.code === "causal_claim"));
+  const s2 = "The bedtime rule not just reduces heart events in 4,210 adults.";
+  assert.ok(checkSentence(s2, HALDEN, ["p1"]).issues.some((i) => i.code === "causal_claim"));
+  const s3 = "The bedtime rule not merely lowers heart events in 4,210 adults.";
+  assert.ok(checkSentence(s3, HALDEN, ["p1"]).issues.some((i) => i.code === "causal_claim"));
+});
+
+test("direction flip against cited passage is flagged as direction_mismatch", () => {
+  const rec = {
+    ...HALDEN,
+    passages: [{ id: "p1", text: "Cost fell from $1,240 to $980 in 4,210 adults.", locator: "Results" }]
+  };
+  const flipped = checkSentence("Cost rose to $980 in 4,210 adults.", rec, ["p1"]);
+  assert.ok(flipped.issues.some((i) => i.code === "direction_mismatch"));
+  assert.equal(outcome(flipped, "stands"), "narrower");
+});
+
+test("slip verification detects tampered record content under the same version", async () => {
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const c = checkSentence(s, HALDEN, ["p1"]);
+  const sl = await slip({ sentence: s, record: HALDEN, check: c, stance: "stands", note: "Matches p1.", when: "2026-12-22T00:00:00.000Z" });
+  const tamperedRecord = {
+    ...HALDEN,
+    passages: [
+      { ...HALDEN.passages[0], text: HALDEN.passages[0].text.replace("lower rate", "higher rate") },
+      HALDEN.passages[1]
+    ]
+  };
+  const v = await verifySlip(sl, tamperedRecord);
+  assert.equal(v.digestOk, true);
+  assert.equal(v.versionOk, true);
+  assert.equal(v.recordDigestOk, false);
+  assert.equal(v.ok, false);
 });

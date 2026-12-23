@@ -1,5 +1,5 @@
 name: stet-check
-on: [pull_request]
+on: [push, pull_request]
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -7,6 +7,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "22"
       - run: npm test --prefix packages/stet-check
-      - run: node packages/stet-check/bin/cli.js verify slips/*.json apps/source/record.json
+      - run: node scripts/check-sync.mjs
+      - name: Verify valid example slip exits 0
+        run: node packages/stet-check/bin/cli.js verify examples/slips/valid.json apps/source/record.json
+      - name: Verify tampered example slip exits non-zero
+        run: |
+          if node packages/stet-check/bin/cli.js verify examples/slips/tampered.json apps/source/record.json; then
+            echo "ERROR: tampered slip unexpectedly passed"
+            exit 1
+          fi
+          echo "OK: tampered slip rejected as expected"

@@ -3,35 +3,40 @@
 - **Reference repository:** `https://github.com/cognizant-ai-labs/agentic-web.git`
 - **Reference commit:** `a54a1e499ad0f8166752795cb13210b87b4eb0e9`
 - **Node version:** `v22.18.0` (Node 20+ required)
-- **Package manager:** `npm 10.9.3`
 
-## Local Build and Run
+## Fresh Clone Build and Test
 
 ```bash
-# 1. Copy unmodified runtime + bridge, copy @stet/check ESM modules, compile both HOCON networks, write _headers, sync records/
+# 0. Clone pinned reference runtime (vendor/agentic-web @ a54a1e4)
+npm run setup
+
+# 1. Build both static bundles (copies unmodified runtime, writes clean bridge, copies @stet/check, compiles HOCON, syncs records)
 node scripts/build.mjs
 
-# 2. Run unit + adversarial tests (12 unit + 4 adversarial)
-node --test tests/unit.test.mjs tests/adversarial.test.mjs
+# 2. Check package/app copies are byte-identical
+npm run check:sync
 
-# 3. Run 24-case deterministic evaluation and regenerate docs/EVALUATION.md
+# 3. Run unit + adversarial tests
+npm test --prefix packages/stet-check
+
+# 4. Run 24-case deterministic evaluation
 node eval/run_eval.mjs
 
-# 4. Serve both origins locally (localhost:8801 and 127.0.0.1:8802)
+# 5. Serve both origins locally (localhost:8801 and 127.0.0.1:8802)
 node scripts/serve.mjs
-
-# 5. Simulate a source correction (v3 -> v4) or reset
-node scripts/simulate-correction.mjs
-node scripts/simulate-correction.mjs --retract
-node scripts/simulate-correction.mjs --reset
 ```
 
-## Production Build
+## Production Deployment (Vercel)
 
-Override the peer origin before deploying both static bundles (`apps/writer/` and `apps/source/`):
+Both origins deploy directly from GitHub as separate free Vercel static projects (using `apps/writer/vercel.json` and `apps/source/vercel.json` for CORS and framing headers):
+
+- Origin A (`apps/writer/`): `https://citation-right-of-reply-writer.vercel.app/`
+- Origin B (`apps/source/`): `https://citation-right-of-reply-source.vercel.app/`
+
+To rebuild with custom peer or router URLs:
 
 ```bash
-node scripts/build.mjs --peer-origin https://record.<your-domain>
+node scripts/build.mjs \
+  --peer-origin https://citation-right-of-reply-source.vercel.app \
+  --router-url https://api.groq.com/openai/v1
 ```
-
-Deploy `apps/writer/` to `https://stet.<your-domain>/` and `apps/source/` to `https://record.<your-domain>/` on Cloudflare Pages or Netlify so `_headers` applies CORS on public discovery files and `frame-ancestors *` on Origin B.
