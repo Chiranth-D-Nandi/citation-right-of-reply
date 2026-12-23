@@ -439,6 +439,10 @@ async function handleAsk(sentenceId) {
   }
   if (res.pending.outcome === "no_reply") {
     showError("NO REPLY: the source desk did not respond. Silence never counts as approval.");
+  } else if (res.pending.sourceMode === "live_guard") {
+    const pill = $("#mode-pill");
+    if (pill) { pill.textContent = "publisher-funded: live"; pill.classList.add("connected"); }
+    showQuiet(`Live reply from the source's desk (quotation guard): ${res.pending.stance.toUpperCase()}, outcome after checks: ${res.pending.outcome.toUpperCase()}.`);
   } else if (res.pending.sourceMode === "live") {
     const pill = $("#mode-pill");
     if (pill) { pill.textContent = "publisher-funded: live"; pill.classList.add("connected"); }

@@ -99,11 +99,12 @@ export function validateReply(raw) {
   if (typeof rawNote !== "string") {
     return { ok: false, reason: "unreadable reply" };
   }
+  const boundedNote = rawNote.length > 4000 ? rawNote.slice(0, 4000) : rawNote;
   return {
     ok: true,
     stance,
     cited: obj.cited.map((id) => id.trim()),
-    note: sanitiseNote(rawNote, 600)
+    note: sanitiseNote(boundedNote, 600)
   };
 }
 
