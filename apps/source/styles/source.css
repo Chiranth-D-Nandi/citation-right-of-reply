@@ -741,3 +741,61 @@ h1.brand-sub {
 #agent-app label {
   color: var(--ink-2) !important;
 }
+
+/* External-link icon */
+.btn { display: inline-flex; align-items: center; gap: 6px; }
+.btn .icon-ext { flex: none; opacity: 0.75; }
+.btn:hover .icon-ext { opacity: 1; }
+
+/* Bridge the vendored runtime onto the site's tokens. The runtime reads these. */
+#agent-app {
+  --ns-font: var(--sans);
+  --ns-bg: var(--paper);
+  --ns-fg: var(--ink);
+  --ns-primary: var(--accent);     /* white text sits on this: --accent is 7.4:1, safe */
+  --ns-accent: var(--accent);
+  --ns-border: var(--rule);
+  --ns-panelbg: var(--paper-2);
+  --ns-msgbg: var(--paper-2);      /* must differ from --ns-bg or bot bubbles vanish */
+  --ns-muted: var(--ink-3);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+/* Type parity with the rest of the page. */
+#agent-app h3, #agent-app .ns-settings-title { font-size: 18px; letter-spacing: 0.01em; }
+#agent-app h4, #agent-app .ns-settings-body > strong { font-size: 15px; }
+#agent-app .ns-hint, #agent-app small, #agent-app .ns-meta { font-size: 12.5px; }
+#agent-app label, #agent-app input, #agent-app select, #agent-app textarea, #agent-app button { font-family: var(--sans); font-size: 14px; }
+/* Surfaces, radii and rules match the desk. */
+#agent-app .ns-settings, #agent-app .ns-modal, #agent-app .ns-chat { border-radius: var(--radius); border-color: var(--rule); background: var(--paper); }
+#agent-app input, #agent-app select, #agent-app textarea { border: 1px solid var(--rule-2); border-radius: var(--radius); padding: 6px 8px; background: var(--paper); color: var(--ink); }
+#agent-app button { border-radius: var(--radius); }
+/* Breathing room inside the settings panel. */
+#agent-app .ns-settings-body { padding: 16px; display: grid; gap: 12px; }
+#agent-app .ns-settings-body label { margin: 0; font-weight: 400; }
+#agent-app .ns-settings-row, #agent-app .ns-settings-field { display: grid; gap: 6px; }
+
+/* Keep assistant height balanced with the record above it. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+@media (max-width: 720px) {
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 60vh; }
+}
+.assistant-section { padding: 24px 0 8px; }
+.assistant-note { max-width: 62ch; }
+
+/* Replace runtime agent emoji with institutional SVG icon (landmark). */
+#agent-app .ns-aicon {
+  font-size: 0;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233F3832' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='3' x2='21' y1='22' y2='22'/%3E%3Cline x1='6' x2='6' y1='18' y2='11'/%3E%3Cline x1='10' x2='10' y1='18' y2='11'/%3E%3Cline x1='14' x2='14' y1='18' y2='11'/%3E%3Cline x1='18' x2='18' y1='18' y2='11'/%3E%3Cpolygon points='12 2 20 7 4 7'/%3E%3C/svg%3E");
+}
