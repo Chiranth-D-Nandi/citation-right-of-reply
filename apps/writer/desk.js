@@ -63,8 +63,8 @@ const INITIAL_DRAFT = [
   {
     id: "s5",
     paragraph: "¶5",
-    text: "The authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
-    suggested: "The authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
+    text: "In their study of press releases, the authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
+    suggested: "In their study of press releases, the authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
     demoReply: {
       stance: "stands",
       cited: ["p4"],
