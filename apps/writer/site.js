@@ -439,8 +439,17 @@ async function handleAsk(sentenceId) {
   }
   if (res.pending.outcome === "no_reply") {
     showError("NO REPLY: the source desk did not respond. Silence never counts as approval.");
+  } else if (res.pending.sourceMode === "live") {
+    const pill = $("#mode-pill");
+    if (pill) { pill.textContent = "publisher-funded: live"; pill.classList.add("connected"); }
+    showQuiet(`Live reply from the source's desk: ${res.pending.stance.toUpperCase()}, outcome after checks: ${res.pending.outcome.toUpperCase()}.`);
+  } else if (res.pending.sourceMode === "budget_fallback") {
+    const pill = $("#mode-pill");
+    if (pill) { pill.textContent = "demo: recorded example"; pill.classList.remove("connected"); }
+    showQuiet(`Daily demo budget reached, so we are showing a recorded example instead: ${res.pending.stance.toUpperCase()}, outcome after checks: ${res.pending.outcome.toUpperCase()}.`);
   } else {
-    showQuiet(`Recorded example (demo mode , where the source agent was not run): ${res.pending.stance.toUpperCase()} · outcome after checks: ${res.pending.outcome.toUpperCase()}. Add a key below for a live source reply.`);
+    if (Desk.lastError) showError(Desk.lastError);
+    showQuiet(`Recorded example (demo mode, where the source agent was not run): ${res.pending.stance.toUpperCase()}, outcome after checks: ${res.pending.outcome.toUpperCase()}. Add a key below for a live source reply.`);
   }
 }
 
@@ -583,12 +592,55 @@ async function main() {
   await Desk.init();
   render();
 
+  // Quote-aware and abbreviation-aware sentence splitter for draft triage.
+  function splitSentences(text) {
+    const abbrev = /\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e|Fig|No|Vol)\./i;
+    const out = [];
+    let cur = "";
+    let inQuote = false;
+    const s = String(text || "").replace(/\r\n/g, "\n");
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      cur += ch;
+      if (ch === '"' || ch === "\u201c" || ch === "\u201d") {
+        if (ch === "\u201c") inQuote = true;
+        else if (ch === "\u201d") inQuote = false;
+        else inQuote = !inQuote;
+        // If closing quote followed an end-of-sentence mark inside the quote, end sentence here.
+        if (!inQuote && /[.!?]["\u201d]$/.test(cur)) {
+          const next = s.slice(i + 1, i + 3);
+          if (!next || /^\s/.test(next)) {
+            if (cur.trim()) out.push(cur.trim());
+            cur = "";
+          }
+        }
+        continue;
+      }
+      if (ch === "\n" && s[i + 1] === "\n") {
+        if (cur.trim()) out.push(cur.trim());
+        cur = "";
+        inQuote = false;
+        continue;
+      }
+      if (!inQuote && (ch === "." || ch === "!" || ch === "?")) {
+        const next = s[i + 1];
+        if (!next || /\s/.test(next)) {
+          if (ch === "." && abbrev.test(cur.trim().split(/\s+/).pop() || "")) continue;
+          if (cur.trim()) out.push(cur.trim());
+          cur = "";
+        }
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
   // Draft triage: split pasted article into sentences and rank by attribution signals (G1)
   $("#triage-run-btn")?.addEventListener("click", () => {
     const raw = $("#triage-input")?.value || "";
     const out = $("#triage-results");
     if (!out) return;
-    const parts = raw.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [];
+    const parts = splitSentences(raw);
     const scored = parts.map((t) => t.trim()).filter((t) => t.length >= 20).map((text) => {
       const reasons = [];
       if (/["\u201c][^"\u201d]{4,}["\u201d]/.test(text)) reasons.push("quotation");

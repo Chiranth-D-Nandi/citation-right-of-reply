@@ -259,8 +259,52 @@ class DeskStore {
       return { ok: true, pending };
     }
 
-    // Disclosed demo reply from fixture, validated strictly as untrusted data
-    const validated = validateReply(s.demoReply || {
+    // Attempt live publisher-funded reply via same-origin /api/route when no visitor key is set.
+    let sourceMode = "demo";
+    let rawReply = null;
+    try {
+      const proxyRes = await fetch("./api/route", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "openai/gpt-oss-20b",
+          max_tokens: 180,
+          temperature: 0,
+          messages: [
+            {
+              role: "system",
+              content: 'You speak only for this published study record. Reply with ONLY valid JSON: {"stance":"stands|narrower|disputes|cannot_say","cited":["p1"],"note":"at most two sentences"}.'
+            },
+            {
+              role: "user",
+              content: `Question: ${requestText}\n\nPublished passages:\n${(fetchedRecord.passages || []).filter((p) => !p.withdrawn).map((p) => `${p.id}: ${p.text}`).join("\n")}\n\nLimits:\n${(fetchedRecord.limits || []).map((l) => `${l.id}: ${l.text}`).join("\n")}`
+            }
+          ]
+        })
+      });
+      if (proxyRes.ok) {
+        const data = await proxyRes.json();
+        const content = data?.choices?.[0]?.message?.content || "";
+        const jsonMatch = content.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          const parsed = validateReply(jsonMatch[0]);
+          if (parsed.ok) {
+            rawReply = parsed;
+            sourceMode = "live";
+          }
+        }
+      } else if (proxyRes.status === 429) {
+        sourceMode = "budget_fallback";
+      } else {
+        sourceMode = "proxy_error";
+        this.lastError = `Live reply proxy returned HTTP ${proxyRes.status}. Falling back to recorded example.`;
+      }
+    } catch (err) {
+      sourceMode = "proxy_error";
+      this.lastError = `Live reply proxy unreachable (${err.message || "network error"}).`;
+    }
+
+    const validated = rawReply || validateReply(s.demoReply || {
       stance: "cannot_say",
       cited: ["p1"],
       note: "Demo mode: no scripted reply matched this sentence."
@@ -275,7 +319,8 @@ class DeskStore {
         check,
         outcome: "no_reply",
         recordVersion: fetchedRecord.version,
-        peerOffline: false
+        peerOffline: false,
+        sourceMode
       };
       this.pendingReplies.set(sentenceId, pending);
       this.emit();
@@ -291,7 +336,8 @@ class DeskStore {
       check,
       outcome: out,
       recordVersion: fetchedRecord.version,
-      peerOffline: false
+      peerOffline: false,
+      sourceMode
     };
     this.pendingReplies.set(sentenceId, pending);
     this.emit();
