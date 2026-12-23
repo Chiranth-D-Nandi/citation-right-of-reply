@@ -752,9 +752,18 @@ async function main() {
       out.textContent = `ERROR: ${res.reason}`;
       return;
     }
+    const issuedDate = (() => {
+      try { return String(JSON.parse(raw).created || "").slice(0, 10) || "unknown date"; } catch { return "unknown date"; }
+    })();
+    const temporalLine = !res.correctAtIssue
+      ? `Wrong when issued (${issuedDate})`
+      : res.supersededOn
+        ? `Correct when issued ${issuedDate} · superseded ${res.supersededOn}`
+        : `Correct when issued ${issuedDate} · current`;
     out.textContent =
       `digest: ${res.digestOk ? "ok" : "MISMATCH"}\n` +
       `version: ${res.versionOk ? `current (v${res.recordVersionNow})` : `STALE (slip v${res.slipVersion}, record v${res.recordVersionNow})`}\n` +
+      `temporal: ${temporalLine}\n` +
       `outcome now: ${res.outcomeNow}\n` +
       `issues now: ${res.issues.length ? res.issues.map((i) => `${i.code}: ${i.detail}`).join("; ") : "none"}`;
   });

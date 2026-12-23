@@ -1,43 +1,66 @@
 {
   "source": "Sumner et al. (BMJ 2014)",
   "home": "http://127.0.0.1:8802/",
-  "version": 3,
+  "version": 4,
   "status": "current",
   "notice": "",
   "design": "observational",
   "population": "press releases",
-  "population_words": ["press release", "press releases", "news stories", "academic"],
+  "population_words": [
+    "press release",
+    "press releases",
+    "news stories",
+    "academic"
+  ],
   "passages": [
     {
       "id": "p1",
       "text": "In 462 press releases on health related science, 40% contained exaggerated advice, 33% contained exaggerated causal claims, and 36% contained exaggerated inference to humans from animal research.",
-      "locator": "Abstract, Results"
+      "locator": "Abstract, Results",
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-22T00:00:00.000Z"
     },
     {
       "id": "p2",
       "text": "When press releases contained such exaggeration, 58%, 81%, and 86% of news stories, respectively, contained similar exaggeration, compared with exaggeration rates of 17%, 18%, and 10% in news when the press releases were not exaggerated.",
-      "locator": "Abstract, Results"
+      "locator": "Abstract, Results",
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-22T00:00:00.000Z"
     },
     {
       "id": "p3",
       "text": "Odds ratios for each category of analysis were 6.5 (95% confidence interval 3.5 to 12.4) for advice, 20.0 (7.6 to 55.1) for causal claims, and 56.0 (15.0 to 211.0) for inference to humans.",
-      "locator": "Abstract, Results"
+      "locator": "Abstract, Results",
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-22T00:00:00.000Z"
     },
     {
       "id": "p4",
       "text": "The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.",
       "locator": "Conclusions",
-      "withdrawn": false
+      "withdrawn": false,
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-22T00:00:00.000Z"
     }
   ],
   "limits": [
     {
       "id": "l1",
-      "text": "This was a retrospective observational study and cannot establish whether press releases directly caused exaggeration in news stories."
+      "text": "This was a retrospective observational study and cannot establish whether press releases directly caused exaggeration in news stories.",
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-22T00:00:00.000Z"
     },
     {
       "id": "l2",
-      "text": "The sample covered press releases issued by 20 leading UK universities in 2011 and may not generalise to all institutions or later years."
+      "text": "The sample covered press releases issued by 20 leading UK universities in 2011 and may not generalise to all institutions or later years.",
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-22T00:00:00.000Z"
     }
   ],
   "meta": {
@@ -79,6 +102,11 @@
       "version": 3,
       "date": "2026-12-22",
       "change": "initial publication of this record"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-23",
+      "change": "v4 bitemporal schema (validFrom, validTo, knownAt)"
     }
   ]
 }

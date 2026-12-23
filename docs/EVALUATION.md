@@ -2,10 +2,10 @@
 
 Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 
-- **Date:** 2026-12-23T13:32:04.405Z
-- **Commit:** `8e5fe78`
-- **Agreement:** 23/24 (95.8%)
-- **Threshold:** >= 22/24 (90%)
+- **Date:** 2026-12-23T13:43:04.435Z
+- **Commit:** `9159254`
+- **Agreement:** 25/26 (96.2%)
+- **Threshold:** >= 24/26 (90%)
 - **Asserted when abstention was required:** 0 of 24
 - **Slips verified against a withdrawn passage:** 0
 
@@ -37,6 +37,8 @@ Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 | C22 | third | Faithful sentence, source disputes | `[]` | `[]` | `disputed` | `disputed` | PASS |
 | C23 | third | Faithful sentence, no reply arrives (peer offline) | `[]` | `[]` | `no_reply` | `no_reply` | PASS |
 | C24 | retracted | Invented quotation against retracted record (two hard issues) | `quote_not_found, retracted` | `quote_not_found, retracted` | `conflict` | `conflict` | PASS |
+| C25 | quotation | Point-in-time: slip issued before synthetic p2 supersession (2026-12-22 < 2026-12-30) | `[]` | `[]` | `correctAtIssue+stale` | `correctAtIssue+stale` | PASS |
+| C26 | quotation | Point-in-time: slip issued after synthetic p2 supersession (2026-12-31 > 2026-12-30) | `[]` | `[]` | `wrongAtIssue` | `wrongAtIssue` | PASS |
 
 ## Misses
 

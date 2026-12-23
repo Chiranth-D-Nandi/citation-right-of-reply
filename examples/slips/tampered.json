@@ -17,17 +17,18 @@
     "value": "Passage p1 supports this figure in the 462 press releases examined.",
     "purpose": "commenting"
   },
+  "stet:sourceId": "doi:10.1136/bmj.g7015",
   "stet:stance": "stands",
   "stet:outcome": "stands",
   "stet:issues": [],
   "stet:passages": [
     "p1"
   ],
-  "stet:recordVersion": 3,
-  "stet:recordDigest": "sha256-71d13f922cee5856467d5aff5f50aa94afdb6a4f56b648ea4ed8edc4fec98a48",
+  "stet:recordVersion": 4,
+  "stet:recordDigest": "sha256-9e12e8c6c2a90b6a80f05d4f38d6b766cfe37ac623d29b90b9d339e1f4c18d3b",
   "stet:verifiedAgainst": {
-    "recordDigest": "sha256-71d13f922cee5856467d5aff5f50aa94afdb6a4f56b648ea4ed8edc4fec98a48",
-    "version": 3,
+    "recordDigest": "sha256-9e12e8c6c2a90b6a80f05d4f38d6b766cfe37ac623d29b90b9d339e1f4c18d3b",
+    "version": 4,
     "retrievedAt": "2026-12-22T00:00:00.000Z"
   }
 }

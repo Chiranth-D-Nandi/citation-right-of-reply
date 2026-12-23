@@ -260,3 +260,33 @@ test("slip carries canonical stet:sourceId from DOI and legacy slips without it 
   const v = await verifySlip(legacy, recWithDoi);
   assert.equal(v.ok, true);
 });
+
+test("point-in-time verifySlip handles asOf before, after, and v3 records without validTo", async () => {
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const v4Rec = {
+    ...HALDEN,
+    version: 4,
+    passages: [
+      { ...HALDEN.passages[0], validFrom: "2020-01-01", validTo: "2026-12-30", knownAt: "2026-12-22T00:00:00.000Z" },
+      { ...HALDEN.passages[1], validFrom: "2020-01-01", validTo: null, knownAt: "2026-12-22T00:00:00.000Z" }
+    ]
+  };
+  const c = checkSentence(s, v4Rec, ["p1"]);
+  const beforeSlip = await slip({ sentence: s, record: v4Rec, check: c, stance: "stands", note: "Matches p1.", when: "2026-12-22T00:00:00.000Z" });
+  const vBefore = await verifySlip(beforeSlip, v4Rec, { asOf: "2026-12-22" });
+  assert.equal(vBefore.correctAtIssue, true);
+  assert.equal(vBefore.stale, true);
+  assert.equal(vBefore.supersededOn, "2026-12-30");
+
+  const vAfter = await verifySlip(beforeSlip, v4Rec, { asOf: "2026-12-31" });
+  assert.equal(vAfter.correctAtIssue, false);
+  assert.equal(vAfter.supersededOn, "2026-12-30");
+
+  const v3Rec = { ...HALDEN, version: 3 };
+  const v3Slip = await slip({ sentence: s, record: v3Rec, check: c, stance: "stands", note: "Matches p1.", when: "2026-12-22T00:00:00.000Z" });
+  const vLegacy = await verifySlip(v3Slip, v3Rec);
+  assert.equal(vLegacy.correctAtIssue, true);
+  assert.equal(vLegacy.stale, false);
+  assert.equal(vLegacy.supersededOn, null);
+  assert.equal(vLegacy.ok, true);
+});

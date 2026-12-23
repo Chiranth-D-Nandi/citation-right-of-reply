@@ -49,8 +49,8 @@ export async function slip({ sentence, record, check, stance, note, when }) {
   };
 }
 
-/** Offline third-party verification: recompute sentence digest, record digest, and re-run checks. */
-export async function verifySlip(slipObj, record, { allowUnbound = false } = {}) {
+/** Offline third-party verification: recompute sentence digest, record digest, point-in-time validity, and re-run checks. */
+export async function verifySlip(slipObj, record, { allowUnbound = false, asOf } = {}) {
   const want = await digest(norm(slipObj.target.exact));
   const digestOk = want === slipObj.target.digest;
   const check = checkSentence(slipObj.target.exact, record, slipObj["stet:passages"] || []);
@@ -59,11 +59,33 @@ export async function verifySlip(slipObj, record, { allowUnbound = false } = {})
   const expectedRecDigest = slipObj["stet:recordDigest"] || slipObj["stet:verifiedAgainst"]?.recordDigest || null;
   const recordDigestOk = expectedRecDigest ? wantRecDigest === expectedRecDigest : null;
   const recordBoundOk = allowUnbound ? recordDigestOk !== false : recordDigestOk === true;
+
+  const asOfRaw = asOf ?? slipObj.created ?? new Date().toISOString();
+  const asOfDate = String(asOfRaw).slice(0, 10);
+  const citedIds = slipObj["stet:passages"] || [];
+  let correctAtIssue = true;
+  let supersededLater = false;
+  let supersededOn = null;
+  for (const id of citedIds) {
+    const p = (record.passages || []).find((x) => x.id === id);
+    const validTo = p?.validTo ? String(p.validTo).slice(0, 10) : null;
+    if (validTo) {
+      if (!supersededOn || validTo < supersededOn) supersededOn = validTo;
+      if (validTo <= asOfDate) {
+        correctAtIssue = false;
+      } else {
+        supersededLater = true;
+      }
+    }
+  }
+
   return {
     digestOk,
     versionOk,
     recordDigestOk,
-    stale: !versionOk,
+    stale: !versionOk || supersededLater,
+    correctAtIssue,
+    supersededOn,
     issues: check.issues,
     outcomeNow: outcome(check, slipObj["stet:stance"]),
     ok: digestOk && versionOk && recordBoundOk && check.issues.length === 0

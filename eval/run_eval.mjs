@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkSentence, outcome, verifySlip } from "../packages/stet-check/src/index.js";
+import { checkSentence, outcome, slip as buildSlip, verifySlip } from "../packages/stet-check/src/index.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -58,7 +58,32 @@ async function main() {
     rows.push({ ...tc, expectCodes, actualCodes, actualOutcome, ok });
   }
 
-  const pct = ((matches / cases.length) * 100).toFixed(1);
+  // Point-in-time evaluation cases (C25, C26) against quotation record v4 (synthetic p2 validTo: 2026-12-30)
+  const qRec = records.get("quotation");
+  const qSent = "In the worst cases the authors concluded \"almost all errors could have been avoided if the original articles had been checked.\"";
+  const qCheck = checkSentence(qSent, qRec, ["p2"]);
+  const qSlip = await buildSlip({
+    sentence: qSent,
+    record: qRec,
+    check: qCheck,
+    stance: "stands",
+    note: "Matches passage p2.",
+    when: "2026-12-22T00:00:00.000Z"
+  });
+  const c25Res = await verifySlip(qSlip, qRec, { asOf: "2026-12-22" });
+  const c25Ok = c25Res.correctAtIssue === true && c25Res.stale === true && c25Res.supersededOn === "2026-12-30";
+  if (c25Ok) matches++;
+  else misses.push({ id: "C25", recordId: "quotation", description: "Slip issued before p2 supersession", expectCodes: [], actualCodes: c25Res.issues.map((i) => i.code), expectOutcome: "correctAtIssue+stale", actualOutcome: `${c25Res.correctAtIssue}/${c25Res.stale}` });
+  rows.push({ id: "C25", recordId: "quotation", description: "Point-in-time: slip issued before synthetic p2 supersession (2026-12-22 < 2026-12-30)", expectCodes: [], actualCodes: [], expect: { outcome: "correctAtIssue+stale" }, actualOutcome: c25Ok ? "correctAtIssue+stale" : `${c25Res.correctAtIssue}/${c25Res.stale}`, ok: c25Ok });
+
+  const c26Res = await verifySlip(qSlip, qRec, { asOf: "2026-12-31" });
+  const c26Ok = c26Res.correctAtIssue === false && c26Res.supersededOn === "2026-12-30";
+  if (c26Ok) matches++;
+  else misses.push({ id: "C26", recordId: "quotation", description: "Slip issued after p2 supersession", expectCodes: [], actualCodes: c26Res.issues.map((i) => i.code), expectOutcome: "wrongAtIssue", actualOutcome: `${c26Res.correctAtIssue}` });
+  rows.push({ id: "C26", recordId: "quotation", description: "Point-in-time: slip issued after synthetic p2 supersession (2026-12-31 > 2026-12-30)", expectCodes: [], actualCodes: [], expect: { outcome: "wrongAtIssue" }, actualOutcome: c26Ok ? "wrongAtIssue" : `${c26Res.correctAtIssue}`, ok: c26Ok });
+
+  const totalCases = rows.length;
+  const pct = ((matches / totalCases) * 100).toFixed(1);
 
   // Negative metric 1: asserted when abstention (no_reply or cannot_say) was required
   const abstentionOutcomes = new Set(["no_reply", "cannot_say"]);
@@ -91,7 +116,7 @@ async function main() {
       `${r.id.padEnd(4)} ${r.recordId.padEnd(13)} ${tag.padEnd(7)} [${r.expectCodes.join(",")}] ${r.expect.outcome} -> [${r.actualCodes.join(",")}] ${r.actualOutcome}`
     );
   }
-  console.log(`\nagreement: ${matches}/${cases.length} (${pct}%)`);
+  console.log(`\nagreement: ${matches}/${totalCases} (${pct}%)`);
   console.log(`Asserted when abstention was required: ${assertedWhenAbstain} of ${cases.length}`);
   console.log(`Slips verified against a withdrawn passage: ${withdrawnVerifiedOk}`);
 
@@ -111,8 +136,8 @@ async function main() {
     "",
     `- **Date:** ${date}`,
     `- **Commit:** \`${commit}\``,
-    `- **Agreement:** ${matches}/${cases.length} (${pct}%)`,
-    `- **Threshold:** >= 22/24 (90%)`,
+    `- **Agreement:** ${matches}/${totalCases} (${pct}%)`,
+    `- **Threshold:** >= 24/26 (90%)`,
     `- **Asserted when abstention was required:** ${assertedWhenAbstain} of ${cases.length}`,
     `- **Slips verified against a withdrawn passage:** ${withdrawnVerifiedOk}`,
     "",
