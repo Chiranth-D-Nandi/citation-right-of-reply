@@ -40,6 +40,7 @@
     <div class="btn-row">
       <button type="button" class="primary" id="run-verify">Verify offline</button>
     </div>
+    <p id="point-in-time" class="para-id hidden" style="margin-top:12px;" aria-live="polite"></p>
     <pre id="out" class="verify-result hidden" aria-live="polite"></pre>
   </main>
 
@@ -48,13 +49,26 @@
     const $ = (s) => document.querySelector(s);
     $("#run-verify").addEventListener("click", async () => {
       const out = $("#out");
+      const pit = $("#point-in-time");
       out.classList.remove("hidden");
       try {
         const slipObj = JSON.parse($("#slip-json").value);
         const recObj = JSON.parse($("#record-json").value);
         const res = await verifySlip(slipObj, recObj);
+        const issued = String(slipObj.created || "").slice(0, 10) || "unknown date";
+        if (pit) {
+          pit.classList.remove("hidden");
+          if (!res.correctAtIssue) {
+            pit.textContent = `Wrong when issued (${issued})`;
+          } else if (res.supersededOn) {
+            pit.textContent = `Correct when issued ${issued} · superseded ${res.supersededOn}`;
+          } else {
+            pit.textContent = `Correct when issued ${issued} · current`;
+          }
+        }
         out.textContent = JSON.stringify(res, null, 2);
       } catch (err) {
+        if (pit) pit.classList.add("hidden");
         out.textContent = "ERROR: " + (err.message || err);
       }
     });

@@ -34,7 +34,7 @@ The source desk is a **demonstration record** hosted for this challenge : it is 
 3. **Portable W3C Web Annotation reply slip** : SHA-256 digest of the normalised sentence, `stet:recordVersion`, offline verifier (`verifySlip` + `stet-check verify`).
 4. **Correction Watch** : flags stale slips when the source updates `record.json` or Crossref/Crossmark reports a correction/retraction.
 
-Install from npm (`https://www.npmjs.com/package/@chiranth_nandi/stet-check`, HTTP `200`):
+Install from npm (`https://www.npmjs.com/package/@chiranth_nandi/stet-check`, HTTP `200`; `0.2.1` remains published and installable while `0.2.2` adds `stet:sourceId`):
 
 ```text
 npm i @chiranth_nandi/stet-check
@@ -48,6 +48,9 @@ Usage:
 ```
 
 **Advisory only: one sentence, after drafting; the source has no veto; the writer can publish against a slip; the lexical check never decides truth.**
+
+- **Evaluation:** `25/26 (96.2%)` deterministic and point-in-time evaluation (sole miss: `C21`; `0 of 24` asserted when abstention required; `0` slips verified against a withdrawn passage). See [EVALUATION.md](./EVALUATION.md).
+- **Conformance:** Stage-1 `Result: PASS` on both live origins (with `P2` real-model check verified on `2026-12-23`). See [CONFORMANCE.md](./CONFORMANCE.md).
 
 ## Prior art
 

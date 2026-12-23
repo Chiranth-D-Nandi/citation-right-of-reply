@@ -8,7 +8,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+      - run: npm run setup
+      - run: node scripts/build.mjs
       - run: node scripts/check-sync.mjs
       - run: npm test --prefix packages/stet-check
       - run: node --test tests/unit.test.mjs tests/adversarial.test.mjs
       - run: node eval/run_eval.mjs
+      - run: node --test tests/readme.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          node scripts/serve.mjs &
+          SERVER_PID=$!
+          sleep 2
+          npx playwright test tests/ --reporter=line
+          STATUS=$?
+          kill $SERVER_PID || true
+          exit $STATUS
