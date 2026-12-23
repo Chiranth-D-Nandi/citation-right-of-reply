@@ -87,7 +87,8 @@ export default async function handler(req, res) {
     const fallbackKey = process.env.STET_ROUTER_KEY_FALLBACK;
     if (fallbackKey && (upstreamRes.status === 429 || upstreamRes.status >= 500)) {
       try {
-        const fbBody = { ...bodyObj, model: FALLBACK_MODEL };
+        const { reasoning_effort, ...fbBase } = bodyObj;
+        const fbBody = { ...fbBase, model: FALLBACK_MODEL };
         const fbRes = await fetch(FALLBACK_UPSTREAM, {
           method: "POST",
           headers: {
