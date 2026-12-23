@@ -44,7 +44,7 @@ The deterministic checker decides the verdict; the model only writes the note.
 
 | Criterion | Proof in this repo |
 | --- | --- |
-| Technological Implementation (25%) | Conformance PASS on both origins ([docs/CONFORMANCE.md](./docs/CONFORMANCE.md)), zero-dependency `@stet/check` (`packages/stet-check/src/index.js`), 46 unit tests (`npm test` and `npm test --prefix packages/stet-check`), and 16 browser end-to-end tests (`npx playwright test tests/`). [measured] |
+| Technological Implementation (25%) | Conformance PASS on both origins ([docs/CONFORMANCE.md](./docs/CONFORMANCE.md)), zero-dependency `@chiranth_nandi/stet-check` (`packages/stet-check/src/index.js`), 46 unit tests (`npm test` and `npm test --prefix packages/stet-check`), and 16 browser end-to-end tests (`npx playwright test tests/`). [measured] |
 | Design (25%) | Two-origin consent card ([apps/writer/site.js](./apps/writer/site.js)), one-use `OutboundGate` ([packages/stet-check/src/core.js](./packages/stet-check/src/core.js)), and three visible reply states (live, provider-limited, recorded example) on the [live writer](https://citation-right-of-reply-writer.vercel.app/). [live] |
 | Potential Impact (25%) | Directory novelty scan ([research/novelty-scan/report.json](./research/novelty-scan/report.json)), GitHub Action adoption path ([.github/workflows/stet-check-action.yml](./.github/workflows/stet-check-action.yml)), and offline CLI verifier ([packages/stet-check/bin/cli.js](./packages/stet-check/bin/cli.js)). [doc] |
 | Quality of the Idea (25%) | Prior art comparison ([docs/PRIOR-ART.md](./docs/PRIOR-ART.md)) and the single-sentence right-of-reply model described in [docs/DECISIONS.md](./docs/DECISIONS.md). [doc] |
@@ -114,14 +114,14 @@ No key required.
 A keyless visitor still gets a live reply through the publisher-funded proxy, subject to an hourly demo budget.
 Every command above runs in CI on push.
 
-## Use @stet/check in your project
+## Use @chiranth_nandi/stet-check in your project
 
 Three ways to adopt it:
 1. **As a library:** import `checkSentence`, `outcome`, `slip`, `verifySlip`, and `OutboundGate` from `packages/stet-check/src/index.js`.
 2. **In CI:** copy `.github/workflows/stet-check-action.yml` or invoke the composite action by tag (`uses: Chiranth-D-Nandi/citation-right-of-reply@v0.1.0`) to fail a PR when a drafted sentence conflicts with a published `record.json`.
 3. **As a draft record builder:** run `node packages/stet-check/bin/cli.js record paper.html --source "Your Study" --doi 10.xxxx/yyy -o record.json`.
 
-`@chiranth_nandi/stet-check` is MIT-licensed and published on npm (`npm i @chiranth_nandi/stet-check`). Source lives in this repository at `packages/stet-check/`.
+@chiranth_nandi/stet-check is MIT-licensed and published on npm. Install it with npm i @chiranth_nandi/stet-check; the CLI is npx stet-check.
 
 ## Limits
 

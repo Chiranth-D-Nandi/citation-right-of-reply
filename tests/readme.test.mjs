@@ -20,7 +20,7 @@ test("section order matches required sequence", () => {
     "## Where each criterion is proved",
     "## Results",
     "## What this cannot do",
-    "## Use @stet/check in your project",
+    "## Use @chiranth_nandi/stet-check in your project",
     "## License"
   ];
   let prev = -1;
@@ -107,7 +107,9 @@ test("forbidden strings are absent", () => {
     "coming soon",
     "will be added",
     "used by",
+    "downloads",
     "npm install @stet/check",
+    "@stet/check",
     "\u2014",
     "Ask the Sender",
     "Knot Verified",
@@ -120,6 +122,8 @@ test("forbidden strings are absent", () => {
   for (const f of forbidden) {
     assert.ok(!lower.includes(f.toLowerCase()), `forbidden string found: ${f}`);
   }
+  assert.ok(readme.includes("@chiranth_nandi/stet-check"), "missing published package name @chiranth_nandi/stet-check");
+  assert.ok(readme.includes("npm i @chiranth_nandi/stet-check"), "missing install command npm i @chiranth_nandi/stet-check");
 });
 
 test("no YouTube URL or future video promise", () => {
