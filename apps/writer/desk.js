@@ -374,6 +374,14 @@ class DeskStore {
       return { ok: true, pending };
     }
 
+    // Floor against empty/one-character model notes.
+    const cleanNote = sanitiseNote(finalReply.note, 600);
+    const alnumCount = (cleanNote.match(/[a-z0-9]/gi) || []).length;
+    finalReply = {
+      ...finalReply,
+      note: alnumCount < 8 ? "The source replied on the record without adding a note." : cleanNote
+    };
+
     const check = checkSentence(s.text, fetchedRecord, finalReply.cited);
     const out = outcome(check, finalReply.stance);
     const pending = {

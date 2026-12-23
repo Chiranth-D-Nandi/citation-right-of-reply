@@ -237,6 +237,15 @@ function render() {
         </div>
       ` : "";
 
+      const replyLabels = {
+        live: "Reply from the source desk, live (publisher-funded)",
+        live_guard: "Reply from the source desk, live (quotation guard applied)",
+        budget_fallback: "Recorded example, the demo budget for this hour is spent",
+        proxy_error: "Recorded example reply (demo mode, where the source agent was not run)",
+        demo: "Recorded example reply (demo mode, where the source agent was not run)"
+      };
+      const replyLabel = replyLabels[pending?.sourceMode || "demo"] || replyLabels.demo;
+
       return `
         <article class="sentence-card ${isSelected ? "selected" : ""}" data-select="${esc(s.id)}" tabindex="0">
           <div class="sentence-meta">
@@ -247,7 +256,7 @@ function render() {
           <p class="sentence-prose">${esc(s.text)}</p>
           ${noteText ? `
             <div class="reply-box">
-              <div class="meta-label">Recorded example reply (demo mode , where the source agent was not run)</div>
+              <div class="meta-label">${esc(replyLabel)}</div>
               <p class="reply-note">${esc(noteText)}</p>
               ${s.hostile ? `<p class="para-id" style="margin-top:6px;"><strong>Instruction-like text in the reply was kept as text and not followed.</strong> Note truncated to 2 sentences / 600 characters; control characters stripped.</p>` : ""}
             </div>

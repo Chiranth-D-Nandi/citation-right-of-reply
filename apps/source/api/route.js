@@ -46,7 +46,7 @@ export default async function handler(req, res) {
   const rawUa = String(req.headers["user-agent"] || "unknown");
   const bucketKey = createHash("sha256").update(`${rawIp}\n${rawUa}`).digest("hex").slice(0, 16);
   if (!checkBudget(bucketKey)) {
-    return res.status(429).json({ error: { code: "stet_demo_budget", message: "Daily demo budget reached , so we are showing a recorded example instead." } });
+    return res.status(429).json({ error: { code: "stet_demo_budget", message: "Daily demo budget reached, so we are showing a recorded example instead." } });
   }
 
   let bodyObj;
