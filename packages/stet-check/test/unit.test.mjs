@@ -244,3 +244,19 @@ test("percent->count loss flags unit_unconfirmed and intransitive 'improved' doe
   const intrans = checkSentence("In 4,210 adults, 50% improved after 6 weeks.", rec, ["p1"]);
   assert.ok(!intrans.issues.some((i) => i.code === "causal_claim"));
 });
+
+test("slip carries canonical stet:sourceId from DOI and legacy slips without it still verify", async () => {
+  const recWithDoi = { ...HALDEN, meta: { doi: "10.1136/bmj.g7015" } };
+  const s = "A regular bedtime was associated with a 19% lower rate of heart events.";
+  const c = checkSentence(s, recWithDoi, ["p1"]);
+  const sl = await slip({ sentence: s, record: recWithDoi, check: c, stance: "stands", note: "Matches p1.", when: "2026-12-23T00:00:00.000Z" });
+  assert.equal(sl["stet:sourceId"], "doi:10.1136/bmj.g7015");
+
+  const slNoDoi = await slip({ sentence: s, record: HALDEN, check: c, stance: "stands", note: "Matches p1.", when: "2026-12-23T00:00:00.000Z" });
+  assert.equal(slNoDoi["stet:sourceId"], HALDEN.source);
+
+  const legacy = { ...sl };
+  delete legacy["stet:sourceId"];
+  const v = await verifySlip(legacy, recWithDoi);
+  assert.equal(v.ok, true);
+});

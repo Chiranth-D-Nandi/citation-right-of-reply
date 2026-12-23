@@ -259,6 +259,7 @@ function render() {
             <div class="reply-box">
               <div class="meta-label">${esc(replyLabel)}</div>
               <p class="reply-note">${esc(noteText)}</p>
+              ${citedList?.length ? `<p class="para-id reply-citations" style="margin:6px 0 0;">Cited passages: ${citedList.map((id) => `<a href="#passage-${esc(id)}" data-passage-link="${esc(id)}" aria-label="Jump to passage ${esc(id)}">${esc(id)}</a>`).join(", ")}</p>` : ""}
               ${s.hostile ? `<p class="para-id" style="margin-top:6px;"><strong>Instruction-like text in the reply was kept as text and not followed.</strong> Note truncated to 2 sentences / 600 characters; control characters stripped.</p>` : ""}
             </div>
           ` : ""}
@@ -275,14 +276,27 @@ function render() {
 
     listEl.querySelectorAll("[data-select]").forEach((el) => {
       el.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
+        if (e.target.closest("button, a")) return;
         Desk.select(el.getAttribute("data-select"));
       });
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
-          if (e.target.closest("button")) return;
+          if (e.target.closest("button, a")) return;
           e.preventDefault();
           Desk.select(el.getAttribute("data-select"));
+        }
+      });
+    });
+
+    listEl.querySelectorAll("[data-passage-link]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const pid = link.getAttribute("data-passage-link");
+        const target = document.getElementById(`passage-${pid}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          target.focus();
         }
       });
     });
@@ -384,7 +398,7 @@ function render() {
       <div class="meta-label">Published passages (verbatim)</div>
       <ul class="passage-list">
         ${(rec?.passages || []).map((p) => `
-          <li class="passage-item ${activeCited.has(p.id) ? "cited" : ""} ${p.withdrawn ? "withdrawn" : ""}">
+          <li id="passage-${esc(p.id)}" tabindex="-1" class="passage-item ${activeCited.has(p.id) ? "cited" : ""} ${p.withdrawn ? "withdrawn" : ""}">
             <span class="passage-id">${esc(p.id)}</span>
             “${esc(p.text)}”
             <span class="para-id">(${esc(p.locator || "source")}${p.withdrawn ? ", withdrawn" : ""})</span>

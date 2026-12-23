@@ -1,8 +1,8 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkSentence, outcome } from "../packages/stet-check/src/index.js";
+import { checkSentence, outcome, verifySlip } from "../packages/stet-check/src/index.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -59,6 +59,30 @@ async function main() {
   }
 
   const pct = ((matches / cases.length) * 100).toFixed(1);
+
+  // Negative metric 1: asserted when abstention (no_reply or cannot_say) was required
+  const abstentionOutcomes = new Set(["no_reply", "cannot_say"]);
+  const assertedWhenAbstain = rows.filter(
+    (r) => abstentionOutcomes.has(r.expect.outcome) && !abstentionOutcomes.has(r.actualOutcome)
+  ).length;
+
+  // Negative metric 2: fixture slips verified ok against a record with a cited passage withdrawn
+  let withdrawnVerifiedOk = 0;
+  const slipsDir = path.join(ROOT, "examples", "slips");
+  const slipFiles = (await readdir(slipsDir)).filter((f) => f.endsWith(".json"));
+  const defaultRec = records.get("exaggeration");
+  for (const file of slipFiles) {
+    const sl = JSON.parse(await readFile(path.join(slipsDir, file), "utf8"));
+    const citedSet = new Set(sl["stet:passages"] || []);
+    if (!citedSet.size || !defaultRec) continue;
+    const withdrawnRec = {
+      ...defaultRec,
+      passages: defaultRec.passages.map((p) => (citedSet.has(p.id) ? { ...p, withdrawn: true } : p))
+    };
+    const res = await verifySlip(sl, withdrawnRec);
+    if (res.ok) withdrawnVerifiedOk++;
+  }
+
   console.log("ID   RECORD        RESULT  EXPECTED -> ACTUAL");
   console.log("---  ------------  ------  --------------------------------");
   for (const r of rows) {
@@ -68,6 +92,8 @@ async function main() {
     );
   }
   console.log(`\nagreement: ${matches}/${cases.length} (${pct}%)`);
+  console.log(`Asserted when abstention was required: ${assertedWhenAbstain} of ${cases.length}`);
+  console.log(`Slips verified against a withdrawn passage: ${withdrawnVerifiedOk}`);
 
   if (misses.length) {
     console.log("\nMisses:");
@@ -87,6 +113,8 @@ async function main() {
     `- **Commit:** \`${commit}\``,
     `- **Agreement:** ${matches}/${cases.length} (${pct}%)`,
     `- **Threshold:** >= 22/24 (90%)`,
+    `- **Asserted when abstention was required:** ${assertedWhenAbstain} of ${cases.length}`,
+    `- **Slips verified against a withdrawn passage:** ${withdrawnVerifiedOk}`,
     "",
     "## Per-case results",
     "",

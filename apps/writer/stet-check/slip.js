@@ -25,6 +25,7 @@ export async function recordDigest(record) {
 
 export async function slip({ sentence, record, check, stance, note, when }) {
   const recDigest = await recordDigest(record);
+  const sourceId = record?.meta?.doi ? `doi:${record.meta.doi}` : String(record?.source || "");
   return {
     "@context": "http://www.w3.org/ns/anno.jsonld",
     type: "Annotation",
@@ -33,6 +34,7 @@ export async function slip({ sentence, record, check, stance, note, when }) {
     creator: { id: record.home, name: record.source },
     target: { type: "TextQuoteSelector", exact: sentence, digest: await digest(norm(sentence)) },
     body: { type: "TextualBody", value: note, purpose: "commenting" },
+    "stet:sourceId": sourceId,
     "stet:stance": stance,
     "stet:outcome": outcome(check, stance),
     "stet:issues": check.issues,

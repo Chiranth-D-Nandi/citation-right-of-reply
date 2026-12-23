@@ -48,6 +48,10 @@ test("eval traceability matches docs/EVALUATION.md", () => {
   assert.ok(match, "could not parse Agreement from docs/EVALUATION.md");
   assert.ok(readme.includes(match[1]), `missing agreement ${match[1]} in README`);
   assert.ok(readme.includes("C21"), "missing C21 miss in README");
+  assert.ok(/\*\*Asserted when abstention was required:\*\*\s*0 of 24/.test(evalDoc), "missing abstention negative metric in docs/EVALUATION.md");
+  assert.ok(/\*\*Slips verified against a withdrawn passage:\*\*\s*0/.test(evalDoc), "missing withdrawn passage negative metric in docs/EVALUATION.md");
+  assert.ok(readme.includes("0 of 24 asserted when abstention required"), "missing abstention negative metric in README");
+  assert.ok(readme.includes("0 slips verified against withdrawn passage"), "missing withdrawn passage negative metric in README");
 });
 
 test("conformance traceability matches docs/CONFORMANCE.md", () => {

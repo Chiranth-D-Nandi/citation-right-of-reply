@@ -2,10 +2,12 @@
 
 Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 
-- **Date:** 2026-12-23T13:29:39.017Z
-- **Commit:** `860f51a`
+- **Date:** 2026-12-23T13:32:04.405Z
+- **Commit:** `8e5fe78`
 - **Agreement:** 23/24 (95.8%)
 - **Threshold:** >= 22/24 (90%)
+- **Asserted when abstention was required:** 0 of 24
+- **Slips verified against a withdrawn passage:** 0
 
 ## Per-case results
 
