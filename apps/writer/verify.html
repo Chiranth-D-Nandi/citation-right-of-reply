@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stet — Offline Reply Slip Verifier</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles/desk.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 120 48" role="img" aria-label="Stet">
+          <text x="0" y="32" font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="34" letter-spacing="1" fill="currentColor">stet</text>
+          <path d="M4 40 H116" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+        </svg>
+        <h1 class="brand-sub">Offline Slip Verifier</h1>
+      </a>
+      <div class="header-actions">
+        <a class="btn ghost" href="./">← Back to Writer's Desk</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:20px 0 36px;">
+    <p class="assistant-note">
+      Runs 100% in your browser with zero server, zero API key, and zero network calls. Paste a W3C Web Annotation slip JSON and the <code>record.json</code> it cites.
+    </p>
+    <div class="desk-grid">
+      <section>
+        <label for="slip-json" class="meta-label">Reply Slip JSON</label>
+        <textarea id="slip-json" rows="10" placeholder='Paste slip JSON here...'></textarea>
+      </section>
+      <section>
+        <label for="record-json" class="meta-label">Published record.json</label>
+        <textarea id="record-json" rows="10" placeholder='Paste record.json here...'></textarea>
+      </section>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="primary" id="run-verify">Verify offline</button>
+    </div>
+    <pre id="out" class="verify-result hidden" aria-live="polite"></pre>
+  </main>
+
+  <script type="module">
+    import { verifySlip } from "./stet-check/index.js";
+    const $ = (s) => document.querySelector(s);
+    $("#run-verify").addEventListener("click", async () => {
+      const out = $("#out");
+      out.classList.remove("hidden");
+      try {
+        const slipObj = JSON.parse($("#slip-json").value);
+        const recObj = JSON.parse($("#record-json").value);
+        const res = await verifySlip(slipObj, recObj);
+        out.textContent = JSON.stringify(res, null, 2);
+      } catch (err) {
+        out.textContent = "ERROR: " + (err.message || err);
+      }
+    });
+  </script>
+</body>
+</html>

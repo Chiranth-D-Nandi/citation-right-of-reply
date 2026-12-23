@@ -35,7 +35,8 @@ function extractSentences(text, max = 6) {
 
 async function cmdVerify(args) {
   const allowUnbound = args.includes("--allow-unbound");
-  const cleanArgs = args.filter((a) => a !== "--allow-unbound");
+  const allowDraft = args.includes("--allow-draft");
+  const cleanArgs = args.filter((a) => a !== "--allow-unbound" && a !== "--allow-draft");
   if (cleanArgs.length < 2) {
     usage();
     process.exitCode = 1;
@@ -44,6 +45,12 @@ async function cmdVerify(args) {
   const recordPath = resolve(cleanArgs[cleanArgs.length - 1]);
   const slipPaths = cleanArgs.slice(0, -1).map((p) => resolve(p));
   const record = JSON.parse(await readFile(recordPath, "utf8"));
+
+  if (record.meta?.status === "draft" && !allowDraft) {
+    console.error("FAIL: record is marked meta.status='draft' and has unverified passages. Verify verbatim against the source first, or pass --allow-draft.");
+    process.exitCode = 1;
+    return;
+  }
 
   let allOk = true;
   for (const slipPath of slipPaths) {
@@ -129,6 +136,8 @@ async function cmdRecord(args) {
       { id: "l2", text: "TODO: copy a second limitation statement verbatim." }
     ],
     meta: {
+      status: "draft",
+      passagesVerifiedBy: [],
       doi,
       title,
       container,

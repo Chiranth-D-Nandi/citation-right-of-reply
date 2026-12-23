@@ -7,3 +7,4 @@ tmp/
 playwright-report/
 test-results/
 audit-logs/
+data/
