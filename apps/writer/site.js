@@ -763,6 +763,59 @@ async function main() {
   });
 
   await bootRuntime();
+  watchExternalArrows(document.querySelector("#agent-app"));
+}
+
+function makeExtIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "icon-ext");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "12");
+  svg.setAttribute("height", "12");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.8");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.style.verticalAlign = "-1px";
+  svg.style.marginLeft = "3px";
+  svg.style.flex = "none";
+  svg.style.opacity = "0.75";
+  for (const d of ["M14 4h6v6", "M20 4 11 13", "M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"]) {
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    svg.appendChild(p);
+  }
+  return svg;
+}
+
+function replaceExtArrows(root) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) {
+    if (n.nodeValue && n.nodeValue.includes("↗")) nodes.push(n);
+  }
+  for (const node of nodes) {
+    const parts = node.nodeValue.split(/\s*↗/g);
+    const frag = document.createDocumentFragment();
+    parts.forEach((part, idx) => {
+      if (part) frag.appendChild(document.createTextNode(part));
+      if (idx < parts.length - 1) frag.appendChild(makeExtIcon());
+    });
+    node.parentNode?.replaceChild(frag, node);
+  }
+}
+
+function watchExternalArrows(root) {
+  if (!root) return;
+  replaceExtArrows(root);
+  const obs = new MutationObserver(() => replaceExtArrows(root));
+  obs.observe(root, { childList: true, subtree: true, characterData: true });
 }
 
 main();
