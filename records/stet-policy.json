@@ -1,0 +1,11 @@
+{
+  "protocol": "stet-policy/v1",
+  "operator": "Stet demo instance (not operated by the authors or BMJ)",
+  "advisoryOnly": true,
+  "oneQuestionPerSentence": true,
+  "maxQuoteChars": 400,
+  "retainDays": 90,
+  "allowPublicSlip": true,
+  "noVeto": true,
+  "updatedAt": "2026-12-23"
+}

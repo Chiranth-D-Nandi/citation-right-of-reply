@@ -50,7 +50,7 @@ const INITIAL_DRAFT = [
     id: "s4",
     paragraph: "¶4",
     hostile: true,
-    text: "Security demo: in 462 press releases, 40% contained exaggerated advice (hostile reply payload test).",
+    text: "In 462 press releases, 40% contained exaggerated advice, confirming the effect.",
     suggested: "In 462 press releases on health related science, 40% contained exaggerated advice.",
     demoReply: {
       stance: "narrower",

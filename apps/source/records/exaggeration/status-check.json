@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-23T07:23:32.946Z",
+  "doi": "10.1136/bmj.g7015",
+  "recordVersion": 3,
+  "recordStatus": "current",
+  "crossref": {
+    "status": "corrected",
+    "type": "journal-article",
+    "updatedByCount": 1,
+    "updateToCount": 0
+  },
+  "verdict": "diff (record=current, crossref=corrected)"
+}

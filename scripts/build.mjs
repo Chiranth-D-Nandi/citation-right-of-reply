@@ -155,9 +155,14 @@ async function main() {
     const recordsDest = path.join(SOURCE_DIR, "records");
     await copyFresh(path.join(ROOT, "records"), recordsDest);
     await cp(defaultRecord, path.join(SOURCE_DIR, "record.json"));
-    // Also copy records into writer bundle for offline demo mode fallback
+    // Also copy records + stet-policy.json into writer bundle for offline demo & pre-consent policy display
     await copyFresh(path.join(ROOT, "records"), path.join(WRITER_DIR, "records"));
-    console.log("   Synced records/ and apps/source/record.json");
+    const policySrc = path.join(ROOT, "records", "stet-policy.json");
+    if (await exists(policySrc)) {
+      await mkdir(path.join(SOURCE_DIR, ".well-known"), { recursive: true });
+      await cp(policySrc, path.join(SOURCE_DIR, ".well-known", "stet-policy.json"));
+    }
+    console.log("   Synced records/, stet-policy.json, and apps/source/record.json");
   } else {
     console.log("   (records/ not created yet — skipping record sync)");
   }

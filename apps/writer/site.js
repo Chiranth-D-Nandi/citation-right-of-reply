@@ -58,7 +58,9 @@ function showQuiet(msg) {
 async function loadPolicyLine() {
   try {
     const res = await fetch("./records/stet-policy.json", { cache: "no-store" });
-    if (!res.ok) return "";
+    if (!res.ok) {
+      return `Warning: source terms could not be loaded (HTTP ${res.status}).`;
+    }
     const p = await res.json();
     const parts = [];
     if (p.oneQuestionPerSentence) parts.push("one question per sentence");
@@ -66,9 +68,10 @@ async function loadPolicyLine() {
     if (p.retainDays) parts.push(`retains ≤${p.retainDays} days`);
     if (p.allowPublicSlip) parts.push("allows public slip");
     if (p.noVeto) parts.push("no veto");
-    return parts.length ? `Source terms (stet-policy.json): ${parts.join(" · ")}.` : "";
-  } catch {
-    return "";
+    const stamp = `${p.updatedAt ? `as published ${p.updatedAt}` : "undated"}${p.protocol ? `, ${p.protocol}` : ""}`;
+    return parts.length ? `Source terms (${stamp}): ${parts.join(" · ")}.` : `Source terms (${stamp}).`;
+  } catch (err) {
+    return `Warning: source terms unavailable (${err.message || "fetch error"}).`;
   }
 }
 
