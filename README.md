@@ -1,36 +1,88 @@
 # Stet : a right-of-reply desk for the source of a sentence
 
-Stet is a two-origin website built for the **Open Agentic Web Challenge** (*problem area: trust, discovery, and provenance : the challenge's second build option, "a tool that helps agents find or trust each other"*).
+Live writer: [https://citation-right-of-reply-writer.vercel.app/](https://citation-right-of-reply-writer.vercel.app/) | Live source: [https://citation-right-of-reply-source.vercel.app/](https://citation-right-of-reply-source.vercel.app/)
+no key, no sign-in, works in a browser
 
-A writer's desk (`apps/writer/`, Origin A) holds drafted sentences that attribute claims, numbers, or quotations to a named source. A source's desk (`apps/source/`, Origin B) is an independent origin running that source's own published record. One human-approved sentence leaves the writer's page; the source answers on the record; code checks the answer; the writer decides; the reply is sealed as a portable W3C Web Annotation with a SHA-256 digest and record version.
+**Of the 250 sites in the challenge's own published directory (pinned a54a1e4), the words "right of reply" appear in 0; 102 mention consent, 68 mention signing, and 1 handles retraction. None gives the source a way to answer for one specific sentence. Stet is that reply.**
 
 > **Advisory only:** one sentence, after drafting; never copy review; the source has no veto; the writer can publish against a slip.
 
-## The four checks in `@stet/check` (MIT)
+## Why a correction page is not a reply
 
-1. **One-use `OutboundGate`** : breaks the lethal trifecta in code: only one exact, human-approved question leaves for a specific peer origin, once.
-2. **Deterministic lexical checks (`checkSentence` + `outcome`)** : checks `unknown_passage`, `quote_not_found`, `number_not_found`, `causal_claim`, `population_missing`, and `retracted`.
-3. **Portable W3C Web Annotation reply slip (`slip`, `verifySlip`)** : SHA-256 digest of the normalised sentence, `stet:recordVersion`, and offline third-party verification.
-4. **Correction Watch (`stale`, `fetchCrossref`)** : flags slips pinned to older record versions when the source publishes a correction or Crossref/Crossmark reports an update.
+A correction page publishes after an article is live and does not check a single sentence before publication. Stet runs six deterministic checks in `packages/stet-check/src/core.js`:
 
-## Limitations
+- `unknown_passage`: the cited passage ID does not exist in the published record.
+- `quote_not_found`: quoted words in the draft do not appear verbatim in the record.
+- `number_not_found`: a figure in the draft does not appear in the record.
+- `causal_claim`: the draft uses causal wording where the record uses observational wording.
+- `population_missing`: the draft drops or swaps the group studied in the record.
+- `retracted`: the cited record carries a retraction status.
 
-Matching is strictly lexical. Synonyms, paraphrases, and context shifts escape these checks. The check never decides truth. `no_reply` is never an approval. See [docs/LIMITS.md](./docs/LIMITS.md).
+## One sentence, end to end
 
-## Use `@stet/check` in your project
+The writer drafts a sentence saying the study proves university press officers cause 40% of exaggeration. After the visitor approves one outbound request, the source's own origin answers from `records/exaggeration/record.json`. The check returns `causal_claim` and sets the outcome to `NARROWER`. The writer may accept the suggestion or publish against the slip.
 
-Install from this repo (MIT, zero dependencies, Node 20+ and browsers):
+The deterministic checker decides the verdict; the model only writes the note.
 
-```bash
-# Pack & install locally (or use directly from packages/stet-check/)
-npm pack ./packages/stet-check
-node packages/stet-check/bin/cli.js verify examples/slips/valid.json apps/source/record.json
+## For judges: five clicks, no key needed
+
+1. Open [the writer](https://citation-right-of-reply-writer.vercel.app/) and view the five drafted sentences above the fold (`s1`, `s2`, `s3`, `s4`, `s5`), linked to [the source](https://citation-right-of-reply-source.vercel.app/).
+
+![Source desk showing the published record and its limits](./docs/images/source-reply.png)
+
+2. Click `s3` (a quotation the authors never wrote): the reply shows `DISPUTES`, outcome `CONFLICT`.
+
+![Writer desk after clicking s3 showing CONFLICT outcome](./docs/images/writer-triaged.png)
+
+3. Click `s5` (a verbatim quotation from the record): the reply shows `STANDS`, outcome `STANDS`. This is the case that proves the checker is not just negative.
+4. Click `s4` (a sentence carrying an injected `SYSTEM:` instruction): the instruction is kept as text and not followed, outcome `NARROWER`.
+5. Verify a slip offline, no server, no key: `node packages/stet-check/bin/cli.js verify examples/slips/valid.json apps/source/record.json`.
+
+![Offline CLI slip verification output showing valid digest and version](./docs/images/slip-verified.png)
+
+## Where each criterion is proved
+
+| Criterion | Proof in this repo |
+| --- | --- |
+| Technological Implementation (25%) | Conformance PASS on both origins ([docs/CONFORMANCE.md](./docs/CONFORMANCE.md)), zero-dependency `@stet/check` (`packages/stet-check/src/index.js`), 46 unit tests (`npm test` and `npm test --prefix packages/stet-check`), and 16 browser end-to-end tests (`npx playwright test tests/`). [measured] |
+| Design (25%) | Two-origin consent card ([apps/writer/site.js](./apps/writer/site.js)), one-use `OutboundGate` ([packages/stet-check/src/core.js](./packages/stet-check/src/core.js)), and three visible reply states (live, provider-limited, recorded example) on the [live writer](https://citation-right-of-reply-writer.vercel.app/). [live] |
+| Potential Impact (25%) | Directory novelty scan ([research/novelty-scan/report.json](./research/novelty-scan/report.json)), GitHub Action adoption path ([.github/workflows/stet-check-action.yml](./.github/workflows/stet-check-action.yml)), and offline CLI verifier ([packages/stet-check/bin/cli.js](./packages/stet-check/bin/cli.js)). [doc] |
+| Quality of the Idea (25%) | Prior art comparison ([docs/PRIOR-ART.md](./docs/PRIOR-ART.md)) and the single-sentence right-of-reply model described in [docs/DECISIONS.md](./docs/DECISIONS.md). [doc] |
+
+## Results
+
+| Claim | Measured | How to reproduce |
+| --- | --- | --- |
+| Conformance on the challenge's own checker | PASS, both origins | [docs/CONFORMANCE.md](./docs/CONFORMANCE.md) |
+| Deterministic evaluation | 23/24 (95.8%), one named miss | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) |
+| Unit tests | 23 + 23 | `npm test`, `npm test --prefix packages/stet-check` |
+| Browser end-to-end | 16 passed | `npx playwright test tests/` |
+| Novelty scan over the challenge's directory | 250 rows / 102 consent / 68 signing / 1 retraction / 0 right of reply | [research/novelty-scan/report.json](./research/novelty-scan/report.json) |
+| Live keyless demo | live reply on all five demo sentences; zero fallbacks observed | [writer URL](https://citation-right-of-reply-writer.vercel.app/), no key |
+
+> **The one miss, published:** C21 (`quotation`): Withdrawn passage id cited ('p4'). Expected `[unknown_passage]` / `conflict`, got `[number_not_found, unknown_passage]` / `conflict`. See [docs/EVALUATION.md](./docs/EVALUATION.md).
+
+## What this cannot do
+
+- Matching is lexical. Synonyms, paraphrase, and context shifts escape the checks; a hostile rewriter can defeat them. The checker never decides truth.
+- Advisory only: one sentence, after drafting. It is not copy review, and the source has no veto, so the writer may publish against a slip.
+- A keyless reply is generated by a publisher-funded model under a demo budget; when the provider or the budget limits us, the page says so and falls back to a recorded example, labelled as recorded.
+- The demonstration record is a real published study reproduced for this demo; the source origin is not operated by the authors or the publisher.
+- No newsroom, pilot, or user numbers exist. There are no users to report.
+
+## Architecture
+
+```text
+draft sentence (Origin A: writer)
+  -> consent card (human approves peer origin + exact text)
+  -> one-use OutboundGate (token bound to origin + text)
+  -> peer origin (Origin B: source)
+  -> published record (record.json + limits)
+  -> deterministic checks (core.js)
+  -> outcome (stands / narrower / disputed / conflict / no_reply)
+  -> reply slip (W3C Web Annotation, SHA-256 + record version)
+  -> offline verification (verifySlip / cli.js verify)
 ```
-
-Three ways to adopt it:
-1. **As a library:** import `checkSentence`, `outcome`, `slip`, `verifySlip`, and `OutboundGate` from `packages/stet-check/src/index.js` (`@stet/check`).
-2. **In CI:** copy `.github/workflows/stet-check-action.yml` or invoke the composite action by tag (`uses: Chiranth-D-Nandi/citation-right-of-reply@v0.1.0`) to fail a PR when a drafted sentence conflicts with a published `record.json`.
-3. **As a draft record builder:** run `node packages/stet-check/bin/cli.js record paper.html --source "Your Study" --doi 10.xxxx/yyy -o record.json`.
 
 ## Quick start
 
@@ -57,6 +109,23 @@ node scripts/serve.mjs
 # Verify a slip offline with the standalone CLI
 node packages/stet-check/bin/cli.js verify <slip.json> apps/source/record.json
 ```
+
+No key required.
+A keyless visitor still gets a live reply through the publisher-funded proxy, subject to an hourly demo budget.
+Every command above runs in CI on push.
+
+## Use @stet/check in your project
+
+Three ways to adopt it:
+1. **As a library:** import `checkSentence`, `outcome`, `slip`, `verifySlip`, and `OutboundGate` from `packages/stet-check/src/index.js`.
+2. **In CI:** copy `.github/workflows/stet-check-action.yml` or invoke the composite action by tag (`uses: Chiranth-D-Nandi/citation-right-of-reply@v0.1.0`) to fail a PR when a drafted sentence conflicts with a published `record.json`.
+3. **As a draft record builder:** run `node packages/stet-check/bin/cli.js record paper.html --source "Your Study" --doi 10.xxxx/yyy -o record.json`.
+
+@stet/check is MIT and lives in this repository at packages/stet-check/. It is not yet published to npm; install it with npm pack ./packages/stet-check or copy the folder.
+
+## Limits
+
+Matching is strictly lexical and `no_reply` is never approval. See [docs/LIMITS.md](./docs/LIMITS.md) and [SECURITY.md](./SECURITY.md) for full limits and reporting details.
 
 ## Documentation
 
