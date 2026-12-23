@@ -40,7 +40,7 @@ export function numberUnits(s) {
   for (const m of txt.matchAll(/(\d+(?:[.,]\d+)?)\s*(days?|weeks?|months?|years?)\b/g)) {
     out.push({ value: Number(m[1].replace(",", "")), unit: m[2].replace(/s$/, "") });
   }
-  for (const m of txt.matchAll(/(\d+(?:[.,]\d+)?)\s*(%|percent|per cent|pp)\b/g)) {
+  for (const m of txt.matchAll(/(\d+(?:[.,]\d+)?)\s*(%|percent|per cent|pp)(?![a-z])/g)) {
     out.push({ value: Number(m[1].replace(",", "")), unit: m[2] === "pp" ? "pp" : "%" });
   }
   for (const m of txt.matchAll(/\b(ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s+(percent|per cent)\b/g)) {

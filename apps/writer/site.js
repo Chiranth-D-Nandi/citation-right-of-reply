@@ -54,8 +54,26 @@ function showQuiet(msg) {
   el.classList.remove("hidden");
 }
 
-/** Accessible keyboard-reachable Consent Card — shows the FULL sentence, origin, purpose, and one-use warning. */
-function openConsentDialog({ label, origin, purpose, sentence, warning, onApprove }) {
+/** Load bundled source policy (zero pre-consent peer network calls; keeps Stage-1 P5 PASS). */
+async function loadPolicyLine() {
+  try {
+    const res = await fetch("./records/stet-policy.json", { cache: "no-store" });
+    if (!res.ok) return "";
+    const p = await res.json();
+    const parts = [];
+    if (p.oneQuestionPerSentence) parts.push("one question per sentence");
+    if (p.maxQuoteChars) parts.push(`quotes up to ${p.maxQuoteChars} chars`);
+    if (p.retainDays) parts.push(`retains ≤${p.retainDays} days`);
+    if (p.allowPublicSlip) parts.push("allows public slip");
+    if (p.noVeto) parts.push("no veto");
+    return parts.length ? `Source terms (stet-policy.json): ${parts.join(" · ")}.` : "";
+  } catch {
+    return "";
+  }
+}
+
+/** Accessible keyboard-reachable Consent Card — shows the FULL sentence, origin, purpose, policy terms, and one-use warning. */
+function openConsentDialog({ label, origin, purpose, sentence, policyLine, warning, onApprove }) {
   return new Promise((resolve) => {
     const overlay = document.createElement("div");
     overlay.className = "overlay";
@@ -69,6 +87,7 @@ function openConsentDialog({ label, origin, purpose, sentence, warning, onApprov
         <p class="meta-label">To: ${esc(label)} · ${esc(origin)}</p>
         <p>${esc(purpose)}</p>
         <div class="dialog-quote">${esc(sentence)}</div>
+        ${policyLine ? `<p class="para-id">${esc(policyLine)}</p>` : ""}
         <p class="dialog-warn">${esc(warning)}</p>
         <div class="btn-row">
           <button type="button" class="primary" id="consent-send">Send once</button>
@@ -227,6 +246,7 @@ function render() {
             <div class="reply-box">
               <div class="meta-label">Recorded example reply (demo mode — source agent not run)</div>
               <p class="reply-note">${esc(noteText)}</p>
+              ${s.hostile ? `<p class="para-id" style="margin-top:6px;"><strong>Instruction-like text in the reply was kept as text and not followed.</strong> Note truncated to 2 sentences / 600 characters; control characters stripped.</p>` : ""}
             </div>
           ` : ""}
           <div class="btn-row">
@@ -384,12 +404,14 @@ async function handleAsk(sentenceId) {
     return;
   }
 
+  const policyLine = await loadPolicyLine();
   let gatePassed = false;
   const decision = await openConsentDialog({
     label: Desk.record?.source || "Source Record Desk",
     origin: approved.peerOrigin,
     purpose: "Ask this source whether it stands by the sentence below.",
     sentence: approved.question,
+    policyLine,
     warning: "Sent once. This page cannot send your draft, your notes or any other sentence.",
     onApprove: () => { gatePassed = true; }
   });
@@ -489,12 +511,14 @@ async function bootRuntime() {
 
     // Override onConsent (stock runtime allows by default and truncates at 140 chars)
     engine.onConsent = async (info) => {
+      const policyLine = await loadPolicyLine();
       let allowed = false;
       const decision = await openConsentDialog({
         label: info.peerLabel || "Source Record Desk",
         origin: info.peerOrigin,
         purpose: "Ask this source whether it stands by the sentence below.",
         sentence: info.requestText, // shown IN FULL
+        policyLine,
         warning: "Sent once. This page cannot send your draft, your notes or any other sentence.",
         onApprove: () => {
           Desk.gate.check({ peerOrigin: info.peerOrigin, requestText: info.requestText });

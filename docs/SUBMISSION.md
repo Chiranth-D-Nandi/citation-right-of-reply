@@ -28,7 +28,7 @@ Stet is that channel: two static websites running in the visitor's browser. A wr
 
 The source desk is a **demonstration record** hosted for this challenge — it is **not operated by the authors or BMJ**.
 
-**Four core components (shipped as MIT-licensed `@stet/check`):**
+**Four core components (MIT-licensed `@stet/check`, in `packages/stet-check/`):**
 1. **One-use `OutboundGate`** — breaks the lethal trifecta in code: only one human-approved sentence leaves the page, once, to one origin.
 2. **Deterministic lexical checks** — `unknown_passage`, `quote_not_found`, `number_not_found`, `causal_claim`, `population_missing`, and `retracted`.
 3. **Portable W3C Web Annotation reply slip** — SHA-256 digest of the normalised sentence, `stet:recordVersion`, offline verifier (`verifySlip` + `stet-check verify`).
