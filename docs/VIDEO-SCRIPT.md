@@ -1,5 +1,7 @@
 # Video Script (1:50)
 
+> Shooting copy: see [VIDEO-FINAL.md](./VIDEO-FINAL.md) for the current 110-second beat sheet, checklist, YouTube metadata, and thumbnail spec.
+
 Human voice only. No synthetic narration, no AI avatar, no unlicensed music. Captions on. Upload unlisted first, verify runtime is under 2:00, then publish.
 
 | Time | Shot | Voiceover |
