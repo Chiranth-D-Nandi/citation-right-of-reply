@@ -208,8 +208,30 @@ function render() {
         handleAsk(Desk.selectedId);
       });
     } else {
-      watchEl.classList.add("hidden");
-      watchEl.innerHTML = "";
+      const superseded = (Desk.record?.passages || []).filter((p) => Boolean(p.validTo));
+      const supersededMap = new Map(superseded.map((p) => [p.id, String(p.validTo).slice(0, 10)]));
+      const affected = supersededMap.size
+        ? Desk.sentences.map((s) => {
+            const cited = Desk.pendingReplies.get(s.id)?.cited || Desk.latestSlipFor(s.text)?.["stet:passages"] || s.demoReply?.cited || [];
+            const dates = cited.map((id) => supersededMap.get(id)).filter(Boolean).sort();
+            return dates.length ? { id: s.id, date: dates[0] } : null;
+          }).filter(Boolean)
+        : [];
+      if (affected.length > 0) {
+        const earliest = affected.map((a) => a.date).sort()[0];
+        const links = affected.map((a) => `<a href="#sentence-${esc(a.id)}" data-jump-sentence="${esc(a.id)}">${esc(a.id)}</a>`).join(", ");
+        watchEl.innerHTML = `<div><strong>Correction Propagation:</strong> ${affected.length} drafted sentence${affected.length === 1 ? "" : "s"} rest on a passage superseded ${esc(earliest)} (${links}).</div>`;
+        watchEl.classList.remove("hidden");
+        watchEl.querySelectorAll("[data-jump-sentence]").forEach((a) => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            Desk.select(a.getAttribute("data-jump-sentence"));
+          });
+        });
+      } else {
+        watchEl.classList.add("hidden");
+        watchEl.innerHTML = "";
+      }
     }
   }
 

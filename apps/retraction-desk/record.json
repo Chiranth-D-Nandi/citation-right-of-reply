@@ -1,0 +1,70 @@
+{
+  "source": "Crossref Retraction Desk (10.1038/s41586-020-2801-z)",
+  "home": "https://citation-right-of-reply-source.vercel.app/",
+  "version": 4,
+  "status": "retracted",
+  "notice": "Retracted per Crossref updated-by (notice 10.1038/s41586-022-05294-9, 2022-09-26). Data: Crossref / Retraction Watch (CC0). Retrieved 2026-12-23T18:17:16.995Z.",
+  "design": "observational",
+  "population": "published article",
+  "population_words": [
+    "article",
+    "paper",
+    "study",
+    "superconductivity"
+  ],
+  "passages": [
+    {
+      "id": "p1",
+      "text": "Crossref updated-by reports retraction of \"RETRACTED ARTICLE: Room-temperature superconductivity in a carbonaceous sulfur hydride\" (10.1038/s41586-020-2801-z) on 2022-09-26 (notice DOI: 10.1038/s41586-022-05294-9, sources: retraction-watch, publisher).",
+      "locator": "Crossref updated-by (10.1038/s41586-022-05294-9)",
+      "validFrom": "2022-09-26",
+      "validTo": null,
+      "knownAt": "2026-12-23T18:17:16.995Z"
+    },
+    {
+      "id": "p2",
+      "text": "Expressions of concern recorded in Crossref updated-by on 2021-08-30, 2022-02-15.",
+      "locator": "Crossref updated-by (expression_of_concern)",
+      "validFrom": "2021-08-30",
+      "validTo": null,
+      "knownAt": "2026-12-23T18:17:16.995Z"
+    }
+  ],
+  "limits": [
+    {
+      "id": "l1",
+      "text": "Crossref and Retraction Watch data are CC0; coverage lags publication and papers without DOIs are not represented.",
+      "validFrom": "2026-12-23",
+      "validTo": null,
+      "knownAt": "2026-12-23T18:17:16.995Z"
+    },
+    {
+      "id": "l2",
+      "text": "A paper under investigation but not yet formally retracted answers not retracted in this dataset.",
+      "validFrom": "2026-12-23",
+      "validTo": null,
+      "knownAt": "2026-12-23T18:17:16.995Z"
+    }
+  ],
+  "meta": {
+    "doi": "10.1038/s41586-020-2801-z",
+    "title": "RETRACTED ARTICLE: Room-temperature superconductivity in a carbonaceous sulfur hydride",
+    "container": "Nature",
+    "published": "2022-09-26",
+    "url": "https://doi.org/10.1038/s41586-020-2801-z",
+    "licence": "CC0 (Crossref / Retraction Watch; citation requested)",
+    "retrievedAt": "2026-12-23T18:17:16.995Z",
+    "counts": {
+      "retractions": 2,
+      "expressionsOfConcern": 2,
+      "corrections": 2
+    }
+  },
+  "changelog": [
+    {
+      "version": 4,
+      "date": "2026-12-23",
+      "change": "Fetched from Crossref REST API updated-by (polite pool) on 2026-12-23T18:17:16.995Z"
+    }
+  ]
+}

@@ -48,3 +48,10 @@ Note: a SHA-256 digest proves **integrity** (the sentence matches the slip), not
 
 - The `quotation` record (`records/quotation/record.json`) includes a synthetic `validTo: "2026-12-30"` date on passage `p2` solely to demonstrate point-in-time verification; no real supersession is asserted for the published paper.
 - Point-in-time evaluation is only as good as the `validFrom` and `validTo` dates recorded by hand from the publication and its corrections.
+
+## Retraction desk coverage limits (Origin C)
+
+- Data comes from Crossref's REST API `updated-by` field and the Retraction Watch database (CC0; citation requested).
+- The database lags publication; corrections and expressions of concern are less complete than retractions.
+- Papers without DOIs are invisible.
+- A paper under investigation but not yet formally retracted will answer `not retracted`.

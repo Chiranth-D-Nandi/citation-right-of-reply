@@ -1,0 +1,64 @@
+name: canary
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check live origins return HTTP 200
+        run: |
+          set -e
+          W=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-writer.vercel.app/)
+          S=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-source.vercel.app/)
+          echo "writer=$W source=$S"
+          test "$W" = "200"
+          test "$S" = "200"
+
+      - name: Check keyless /api/route returns HTTP 200 completion
+        run: |
+          set -e
+          RES=$(curl -s -w "\n%{http_code}" -X POST https://citation-right-of-reply-writer.vercel.app/api/route \
+            -H "Content-Type: application/json" \
+            -d '{"model":"openai/gpt-oss-20b","max_tokens":120,"reasoning_effort":"low","messages":[{"role":"user","content":"Reply with JSON: {\"ok\":true}"}]}')
+          CODE=$(echo "$RES" | tail -n1)
+          echo "proxy_status=$CODE"
+          echo "$RES" | head -n -1 | grep -q '"choices"'
+          test "$CODE" = "200"
+
+      - name: Check published npm CLI from clean directory
+        run: |
+          set -e
+          TMP=$(mktemp -d)
+          cd "$TMP"
+          npx -y @chiranth_nandi/stet-check --help | grep -q "stet-check verify"
+
+      - name: Run Stet protocol conformance on both live origins
+        run: |
+          set -e
+          node scripts/stet-conformance.mjs https://citation-right-of-reply-writer.vercel.app --role=writer
+          node scripts/stet-conformance.mjs https://citation-right-of-reply-source.vercel.app --role=source
+
+      - name: Open issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Canary failure (${new Date().toISOString().slice(0, 10)})`,
+              body: `Nightly canary workflow failed. Inspect run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            });

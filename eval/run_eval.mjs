@@ -82,6 +82,31 @@ async function main() {
   else misses.push({ id: "C26", recordId: "quotation", description: "Slip issued after p2 supersession", expectCodes: [], actualCodes: c26Res.issues.map((i) => i.code), expectOutcome: "wrongAtIssue", actualOutcome: `${c26Res.correctAtIssue}` });
   rows.push({ id: "C26", recordId: "quotation", description: "Point-in-time: slip issued after synthetic p2 supersession (2026-12-31 > 2026-12-30)", expectCodes: [], actualCodes: [], expect: { outcome: "wrongAtIssue" }, actualOutcome: c26Ok ? "wrongAtIssue" : `${c26Res.correctAtIssue}`, ok: c26Ok });
 
+  // Retraction desk evaluation cases (C27-C29) against real Crossref updated-by fixture
+  const rdRec = JSON.parse(await readFile(path.join(ROOT, "records", "retraction-desk", "record.json"), "utf8"));
+  const c27Check = checkSentence("A published article on superconductivity reported room-temperature results.", rdRec, ["p1"]);
+  const c27Out = outcome(c27Check, "stands");
+  const c27Codes = [...new Set(c27Check.issues.map((i) => i.code))].sort();
+  const c27Ok = c27Codes.includes("retracted") && c27Out === "conflict";
+  if (c27Ok) matches++;
+  else misses.push({ id: "C27", recordId: "retraction-desk", description: "Real retracted DOI (10.1038/s41586-020-2801-z) yields retracted/conflict", expectCodes: ["retracted"], actualCodes: c27Codes, expectOutcome: "conflict", actualOutcome: c27Out });
+  rows.push({ id: "C27", recordId: "retraction-desk", description: "Retraction desk: real retracted DOI (10.1038/s41586-020-2801-z)", expectCodes: ["retracted"], actualCodes: c27Codes, expect: { outcome: "conflict" }, actualOutcome: c27Out, ok: c27Ok });
+
+  const notRetractedRec = { ...rdRec, status: "current", passages: [{ ...rdRec.passages[0], text: "A published article reported valid observational findings." }] };
+  const c28Check = checkSentence("A published article reported valid observational findings.", notRetractedRec, ["p1"]);
+  const c28Out = outcome(c28Check, "stands");
+  const c28Codes = [...new Set(c28Check.issues.map((i) => i.code))].sort();
+  const c28Ok = c28Codes.length === 0 && c28Out === "stands";
+  if (c28Ok) matches++;
+  else misses.push({ id: "C28", recordId: "retraction-desk", description: "Non-retracted record answers stands", expectCodes: [], actualCodes: c28Codes, expectOutcome: "stands", actualOutcome: c28Out });
+  rows.push({ id: "C28", recordId: "retraction-desk", description: "Retraction desk: non-retracted record in dataset", expectCodes: [], actualCodes: c28Codes, expect: { outcome: "stands" }, actualOutcome: c28Out, ok: c28Ok });
+
+  const c29Out = outcome({ issues: [], cited: [] }, "no_reply");
+  const c29Ok = c29Out === "no_reply";
+  if (c29Ok) matches++;
+  else misses.push({ id: "C29", recordId: "retraction-desk", description: "Unknown/offline DOI never becomes stands", expectCodes: [], actualCodes: [], expectOutcome: "no_reply", actualOutcome: c29Out });
+  rows.push({ id: "C29", recordId: "retraction-desk", description: "Retraction desk: unknown/offline DOI yields no_reply", expectCodes: [], actualCodes: [], expect: { outcome: "no_reply" }, actualOutcome: c29Out, ok: c29Ok });
+
   const totalCases = rows.length;
   const pct = ((matches / totalCases) * 100).toFixed(1);
 

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stet Retraction Desk : Origin C</title>
+  <meta name="description" content="Real-data Crossref updated-by retraction desk for Stet. CC0 data from Crossref / Retraction Watch.">
+  <style>
+    :root { --paper:#FBF8F1; --paper-2:#F4EFE4; --ink:#14110F; --ink-2:#3F3832; --ink-3:#5B534C; --rule:#D9D2C3; --accent:#8C2F1E; --conflict:#7A1B12; --conflict-bg:#FBEDEA; --ok:#1F5B3A; --serif:Georgia,serif; --sans:ui-sans-serif,system-ui,sans-serif; --mono:ui-monospace,Consolas,monospace; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 var(--sans); padding:24px; }
+    .wrap { max-width:900px; margin:0 auto; }
+    header { border-bottom:1px solid var(--rule); padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+    h1 { font:600 18px/1.2 var(--sans); margin:0; }
+    .badge { font:600 11px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border:1px solid var(--conflict); background:var(--conflict-bg); color:var(--conflict); border-radius:2px; }
+    .badge.ok { border-color:var(--ok); color:var(--ok); background:var(--paper-2); }
+    .card { border:1px solid var(--rule); background:var(--paper-2); border-radius:3px; padding:16px; margin:16px 0; }
+    .row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+    input { flex:1 1 260px; font:13px var(--mono); padding:8px 10px; border:1px solid var(--rule); border-radius:3px; background:var(--paper); color:var(--ink); }
+    button { font:500 14px var(--sans); padding:8px 14px; border-radius:3px; border:1px solid var(--accent); background:var(--accent); color:var(--paper); cursor:pointer; }
+    pre { font:12.5px/1.5 var(--mono); background:var(--paper); border:1px solid var(--rule); padding:12px; overflow:auto; }
+    .note { font-size:13px; color:var(--ink-3); }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Stet Retraction Desk · Origin C (Crossref real data)</h1>
+      <a href="./record.json" target="_blank" rel="noopener">record.json</a>
+    </header>
+    <p class="note">
+      Queries Crossref's REST API (<code>updated-by</code>, not <code>update-to</code>). Data: Crossref / Retraction Watch (CC0; citation requested).
+      We do not claim to detect retractions (Zotero has flagged retractions since 2019). This origin provides a source desk that answers for one specific sentence and returns a verifiable reply slip.
+    </p>
+    <div class="card">
+      <label for="doi-input"><strong>Check a DOI live via Crossref <code>updated-by</code></strong></label>
+      <div class="row">
+        <input id="doi-input" type="text" value="10.1038/s41586-020-2801-z" />
+        <button id="check-btn" type="button">Check DOI</button>
+      </div>
+      <div id="status" style="margin-top:12px;"></div>
+      <pre id="out"></pre>
+    </div>
+    <p class="note">Coverage limits: database lags publication, corrections and expressions of concern are less complete than retractions, papers without DOIs are invisible, and papers under investigation answer <em>not retracted</em>.</p>
+  </div>
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    async function loadFixture() {
+      const res = await fetch("./record.json");
+      const rec = await res.json();
+      $("#status").innerHTML = `<span class="badge ${rec.status === "retracted" ? "" : "ok"}">${rec.status.toUpperCase()}</span> <strong>${rec.meta.doi}</strong>`;
+      $("#out").textContent = JSON.stringify(rec, null, 2);
+    }
+    $("#check-btn").addEventListener("click", async () => {
+      const doi = $("#doi-input").value.trim();
+      if (!doi) return;
+      $("#status").textContent = "Querying Crossref...";
+      try {
+        const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+        if (!res.ok) {
+          $("#status").innerHTML = `<span class="badge ok">UNKNOWN</span> HTTP ${res.status}`;
+          $("#out").textContent = "";
+          return;
+        }
+        const msg = (await res.json()).message;
+        const retractions = (msg["updated-by"] || []).filter((u) => String(u.type).toLowerCase() === "retraction");
+        const isRetracted = retractions.length > 0;
+        $("#status").innerHTML = `<span class="badge ${isRetracted ? "" : "ok"}">${isRetracted ? "RETRACTED" : "NOT RETRACTED"}</span> <strong>${msg.DOI}</strong>`;
+        $("#out").textContent = JSON.stringify({ DOI: msg.DOI, title: msg.title, retracted: isRetracted, retractions }, null, 2);
+      } catch (err) {
+        $("#status").innerHTML = `<span class="badge ok">UNKNOWN</span> ${err.message}`;
+      }
+    });
+    loadFixture();
+  </script>
+</body>
+</html>

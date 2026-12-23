@@ -2,11 +2,11 @@
 
 Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 
-- **Date:** 2026-12-23T13:58:50.595Z
-- **Commit:** `0860b8c`
-- **Agreement:** 25/26 (96.2%)
+- **Date:** 2026-12-23T18:18:44.444Z
+- **Commit:** `f1115e4`
+- **Agreement:** 28/29 (96.6%)
 - **Threshold:** >= 24/26 (90%)
-- **Asserted when abstention was required:** 0 of 26
+- **Asserted when abstention was required:** 0 of 29
 - **Slips verified against a withdrawn passage:** 0
 
 ## Per-case results
@@ -39,6 +39,9 @@ Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 | C24 | retracted | Invented quotation against retracted record (two hard issues) | `quote_not_found, retracted` | `quote_not_found, retracted` | `conflict` | `conflict` | PASS |
 | C25 | quotation | Point-in-time: slip issued before synthetic p2 supersession (2026-12-22 < 2026-12-30) | `[]` | `[]` | `correctAtIssue+stale` | `correctAtIssue+stale` | PASS |
 | C26 | quotation | Point-in-time: slip issued after synthetic p2 supersession (2026-12-31 > 2026-12-30) | `[]` | `[]` | `wrongAtIssue` | `wrongAtIssue` | PASS |
+| C27 | retraction-desk | Retraction desk: real retracted DOI (10.1038/s41586-020-2801-z) | `retracted` | `retracted` | `conflict` | `conflict` | PASS |
+| C28 | retraction-desk | Retraction desk: non-retracted record in dataset | `[]` | `[]` | `stands` | `stands` | PASS |
+| C29 | retraction-desk | Retraction desk: unknown/offline DOI yields no_reply | `[]` | `[]` | `no_reply` | `no_reply` | PASS |
 
 ## Misses
 
