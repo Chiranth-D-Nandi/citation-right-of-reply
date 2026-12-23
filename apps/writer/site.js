@@ -241,6 +241,7 @@ function render() {
         live: "Reply from the source desk, live (publisher-funded)",
         live_guard: "Reply from the source desk, live (quotation guard applied)",
         budget_fallback: "Recorded example, the demo budget for this hour is spent",
+        provider_limited: "Model provider rate-limited this request, showing a recorded example",
         proxy_error: "Recorded example reply (demo mode, where the source agent was not run)",
         demo: "Recorded example reply (demo mode, where the source agent was not run)"
       };
@@ -456,6 +457,10 @@ async function handleAsk(sentenceId) {
     const pill = $("#mode-pill");
     if (pill) { pill.textContent = "publisher-funded: live"; pill.classList.add("connected"); }
     showQuiet(`Live reply from the source's desk: ${res.pending.stance.toUpperCase()}, outcome after checks: ${res.pending.outcome.toUpperCase()}.`);
+  } else if (res.pending.sourceMode === "provider_limited") {
+    const pill = $("#mode-pill");
+    if (pill) { pill.textContent = "demo: recorded example"; pill.classList.remove("connected"); }
+    showQuiet(`Model provider rate-limited this request, showing a recorded example: ${res.pending.stance.toUpperCase()}, outcome after checks: ${res.pending.outcome.toUpperCase()}.`);
   } else if (res.pending.sourceMode === "budget_fallback") {
     const pill = $("#mode-pill");
     if (pill) { pill.textContent = "demo: recorded example"; pill.classList.remove("connected"); }

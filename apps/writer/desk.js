@@ -313,11 +313,25 @@ class DeskStore {
           }
           if (attempt === 0) continue; // retry once on empty/unparseable content
         } else if (proxyRes.status === 429) {
-          sourceMode = "budget_fallback";
+          let errCode = "stet_demo_budget";
+          try {
+            const errJson = await proxyRes.json();
+            if (errJson?.error?.code) errCode = errJson.error.code;
+          } catch { /* keep default */ }
+          sourceMode = errCode === "stet_demo_budget" ? "budget_fallback" : "provider_limited";
           break;
         } else {
-          sourceMode = "proxy_error";
-          this.lastError = `Live reply proxy returned HTTP ${proxyRes.status}. Falling back to recorded example.`;
+          let errCode = "";
+          try {
+            const errJson = await proxyRes.json();
+            errCode = errJson?.error?.code || "";
+          } catch { /* ignore */ }
+          if (errCode === "stet_upstream_limit" || errCode === "stet_upstream_error") {
+            sourceMode = "provider_limited";
+          } else {
+            sourceMode = "proxy_error";
+            this.lastError = `Live reply proxy returned HTTP ${proxyRes.status}. Falling back to recorded example.`;
+          }
           break;
         }
       }

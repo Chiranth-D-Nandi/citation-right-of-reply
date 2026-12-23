@@ -52,3 +52,8 @@ Result (source): PASS (10/10 checks passed)
 
 - **Origin A (`https://citation-right-of-reply-writer.vercel.app/`):** `Result: PASS` (`S1, S2, M1–M5, L1, N1–N12, F1, R1, P1, P2, P3, P4, P5, P6 PASS` : verified with `CONFORMANCE_GROQ_API_KEY`; 0 WARN, 0 FAIL).
 - **Origin B (`https://citation-right-of-reply-source.vercel.app/`):** `Result: PASS` (`S1, S2, M1–M5, L1, N1–N12, F1, R1, P1, P2, P3, P5, P6 PASS`; `INFO P4` : no irreversible actions on Origin B).
+
+### 3. Latest `P2` Real-Model Verification (`2026-12-23`)
+
+- Origin A (`https://citation-right-of-reply-writer.vercel.app/`): `PASS    P2 page.model: A real model accepts the page's request (§3, §6)`
+- Origin B (`https://citation-right-of-reply-source.vercel.app/`): `PASS    P2 page.model: A real model accepts the page's request (§3, §6)`
