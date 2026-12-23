@@ -28,11 +28,24 @@ Stet is that channel: two static websites running in the visitor's browser. A wr
 
 The source desk is a **demonstration record** hosted for this challenge : it is **not operated by the authors or BMJ**.
 
-**Four core components (MIT-licensed `@stet/check`, in `packages/stet-check/`):**
+**Four core components (MIT-licensed `@chiranth_nandi/stet-check`, in `packages/stet-check/`, published on npm):**
 1. **One-use `OutboundGate`** : breaks the lethal trifecta in code: only one human-approved sentence leaves the page, once, to one origin.
 2. **Deterministic lexical checks** : `unknown_passage`, `quote_not_found`, `number_not_found`, `causal_claim`, `population_missing`, and `retracted`.
 3. **Portable W3C Web Annotation reply slip** : SHA-256 digest of the normalised sentence, `stet:recordVersion`, offline verifier (`verifySlip` + `stet-check verify`).
 4. **Correction Watch** : flags stale slips when the source updates `record.json` or Crossref/Crossmark reports a correction/retraction.
+
+Install from npm (`https://www.npmjs.com/package/@chiranth_nandi/stet-check`, HTTP `200`):
+
+```text
+npm i @chiranth_nandi/stet-check
+added 1 package, and audited 2 packages in 4s
+
+found 0 vulnerabilities
+npx stet-check --help
+Usage:
+  stet-check verify <slip.json> [<slip2.json> ...] <record.json>
+  stet-check record <paper.pdf|press.html> --source "<Name>" [--doi <doi>] [-o record.json]
+```
 
 **Advisory only: one sentence, after drafting; the source has no veto; the writer can publish against a slip; the lexical check never decides truth.**
 

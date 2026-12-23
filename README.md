@@ -121,7 +121,7 @@ Three ways to adopt it:
 2. **In CI:** copy `.github/workflows/stet-check-action.yml` or invoke the composite action by tag (`uses: Chiranth-D-Nandi/citation-right-of-reply@v0.1.0`) to fail a PR when a drafted sentence conflicts with a published `record.json`.
 3. **As a draft record builder:** run `node packages/stet-check/bin/cli.js record paper.html --source "Your Study" --doi 10.xxxx/yyy -o record.json`.
 
-@stet/check is MIT and lives in this repository at packages/stet-check/. It is not yet published to npm; install it with npm pack ./packages/stet-check or copy the folder.
+`@chiranth_nandi/stet-check` is MIT-licensed and published on npm (`npm i @chiranth_nandi/stet-check`). Source lives in this repository at `packages/stet-check/`.
 
 ## Limits
 
