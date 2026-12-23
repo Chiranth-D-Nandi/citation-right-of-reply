@@ -49,6 +49,9 @@ Usage:
 
 **Advisory only: one sentence, after drafting; the source has no veto; the writer can publish against a slip; the lexical check never decides truth.**
 
+- **Evaluation:** `25/26 (96.2%)` deterministic and point-in-time evaluation (sole miss: `C21`; `0 of 24` asserted when abstention required; `0` slips verified against a withdrawn passage). See [EVALUATION.md](./EVALUATION.md).
+- **Conformance:** Stage-1 `Result: PASS` on both live origins (with `P2` real-model check verified on `2026-12-23`). See [CONFORMANCE.md](./CONFORMANCE.md).
+
 ## Prior art
 
 See [PRIOR-ART.md](./PRIOR-ART.md) for the full table comparing Stet to CommonTable, Ask the Sender (PR #286), Brief Desk, Memory Court, Agent Customs, Plainly, RSL 1.0 / IETF AIPREF / Web Bot Auth, and `jdzhrch/source-agent-benchmark`.
