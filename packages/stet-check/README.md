@@ -1,6 +1,6 @@
 # @stet/check
 
-MIT-licensed, zero-dependency deterministic checks for **Stet** — a right-of-reply desk for the source of a sentence.
+MIT-licensed, zero-dependency deterministic checks for **Stet** : a right-of-reply desk for the source of a sentence.
 
 Runs unchanged in Node 20+ and in modern browsers (ESM).
 
@@ -8,12 +8,12 @@ Runs unchanged in Node 20+ and in modern browsers (ESM).
 
 - **One-use `OutboundGate`**: enforces that only a single, human-approved question (`Reply on the record. Sentence: "..."`) leaves for a specific peer origin, and deletes the approval after one use.
 - **Four deterministic lexical checks (`checkSentence` + `outcome`)**:
-  1. `unknown_passage` — the reply cites a passage id not in the published (non-withdrawn) record.
-  2. `quote_not_found` — a quoted phrase (≥ 8 chars) does not appear verbatim (normalised) in the published passages.
-  3. `number_not_found` — a number (or word number like `half`, `twice`, `double`) outside quotes is missing from the cited passages (or all published passages when none are cited).
-  4. `causal_claim` — an observational record paired with causal language without a hedge word (`associated`, `linked`, `may`, `might`, `could`, etc.).
-  5. `population_missing` — a non-`"people"` study population omitted from the sentence.
-  6. `retracted` — record status is `"retracted"`.
+  1. `unknown_passage` : the reply cites a passage id not in the published (non-withdrawn) record.
+  2. `quote_not_found` : a quoted phrase (≥ 8 chars) does not appear verbatim (normalised) in the published passages.
+  3. `number_not_found` : a number (or word number like `half`, `twice`, `double`) outside quotes is missing from the cited passages (or all published passages when none are cited).
+  4. `causal_claim` : an observational record paired with causal language without a hedge word (`associated`, `linked`, `may`, `might`, `could`, etc.).
+  5. `population_missing` : a non-`"people"` study population omitted from the sentence.
+  6. `retracted` : record status is `"retracted"`.
 - **Portable W3C Web Annotation reply slips (`slip`, `digest`, `verifySlip`, `stale`)**: SHA-256 digest of the normalised sentence, `stet:recordVersion`, and offline verification.
 - **Crossref/Crossmark helper (`fetchCrossref`, `statusFromCrossref`)**: detects corrections and retractions via `https://api.crossref.org/works/<doi>`.
 - **CLI (`stet-check`)**:

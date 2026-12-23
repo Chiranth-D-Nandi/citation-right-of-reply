@@ -74,7 +74,7 @@
   {
     "id": "C09",
     "recordId": "third",
-    "description": "Unit dropped (50% -> 50) — number still present",
+    "description": "Unit dropped (50% -> 50) : number still present",
     "sentence": "In Danish adults, initiating diclofenac was associated with a 50 point higher event rate.",
     "cited": ["p1"],
     "stance": "stands",

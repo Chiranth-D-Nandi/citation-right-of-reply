@@ -5,7 +5,7 @@ Updated `2026-12-23` from live Vercel deployments and local test runs.
 ## Live Deployed Origins
 
 - **Origin A (Writer's Desk):** `https://citation-right-of-reply-writer.vercel.app/`
-- **Origin B (Source's Desk — demonstration record, not operated by authors or BMJ):** `https://citation-right-of-reply-source.vercel.app/`
+- **Origin B (Source's Desk : demonstration record, not operated by authors or BMJ):** `https://citation-right-of-reply-source.vercel.app/`
 - **Default router:** `https://api.groq.com/openai/v1` (model `openai/gpt-oss-20b`, OpenAI-compatible BYOK)
 - **GitHub:** `https://github.com/Chiranth-D-Nandi/citation-right-of-reply`
 - **Reference repo:** `https://github.com/cognizant-ai-labs/agentic-web.git` at commit `a54a1e499ad0f8166752795cb13210b87b4eb0e9`
@@ -24,12 +24,12 @@ Updated `2026-12-23` from live Vercel deployments and local test runs.
 
 ## Local Verification Commands
 
-- `npm run setup` — verifies/clones `vendor/agentic-web` at `a54a1e499ad0f8166752795cb13210b87b4eb0e9`
-- `npm run check:sync` — confirms `packages/stet-check/src/*` matches `apps/writer/stet-check/*` and `apps/source/stet-check/*`
-- `npm test --prefix packages/stet-check` — unit + adversarial tests (including `recordDigest`, `cannot_say`, `unit_mismatch`, `direction_mismatch`, and `not only/just/merely` checks)
-- `node eval/run_eval.mjs` — `23/24 (95.8%)` agreement (honest miss `C21`: citing withdrawn passage `p4` flags both `unknown_passage` and `number_not_found`, outcome `conflict`)
-- `node packages/stet-check/bin/cli.js verify examples/slips/valid.json apps/source/record.json` — exit `0`
-- `node packages/stet-check/bin/cli.js verify examples/slips/tampered.json apps/source/record.json` — exit `1`
+- `npm run setup` : verifies/clones `vendor/agentic-web` at `a54a1e499ad0f8166752795cb13210b87b4eb0e9`
+- `npm run check:sync` : confirms `packages/stet-check/src/*` matches `apps/writer/stet-check/*` and `apps/source/stet-check/*`
+- `npm test --prefix packages/stet-check` : unit + adversarial tests (including `recordDigest`, `cannot_say`, `unit_mismatch`, `direction_mismatch`, and `not only/just/merely` checks)
+- `node eval/run_eval.mjs` : `23/24 (95.8%)` agreement (honest miss `C21`: citing withdrawn passage `p4` flags both `unknown_passage` and `number_not_found`, outcome `conflict`)
+- `node packages/stet-check/bin/cli.js verify examples/slips/valid.json apps/source/record.json` : exit `0`
+- `node packages/stet-check/bin/cli.js verify examples/slips/tampered.json apps/source/record.json` : exit `1`
 
 ## Remaining Human / Optional Items
 

@@ -1,8 +1,8 @@
 # Stet Protocol Specification (v1)
 
-This document specifies the wire formats and conformance requirements for **Stet** — a right-of-reply protocol between a writer's origin (Origin A) and a source's origin (Origin B).
+This document specifies the wire formats and conformance requirements for **Stet** : a right-of-reply protocol between a writer's origin (Origin A) and a source's origin (Origin B).
 
-## 1. `stet-link/v1` — Outbound question format
+## 1. `stet-link/v1` : Outbound question format
 
 Only a single human-approved attributed sentence may leave Origin A for a specific Origin B:
 
@@ -13,7 +13,7 @@ Reply on the record. Sentence: "<trimmed sentence>"
 - Approval is bound to `(peerOrigin, exactRequestText)` and **consumed on first use** (`OutboundGate`).
 - Replays, appended text, instruction injections, and mismatched origins MUST throw before any network request.
 
-## 2. `stet-reply/v1` — Untrusted source reply schema
+## 2. `stet-reply/v1` : Untrusted source reply schema
 
 Every reply from Origin B is validated strictly as untrusted data:
 
@@ -28,9 +28,9 @@ Every reply from Origin B is validated strictly as untrusted data:
 - `stance`: required enum in `{"stands","narrower","disputes","cannot_say"}`. Anything else MUST be rejected as `no_reply` (`"unreadable reply"`).
 - `cited`: required array of 0–20 non-empty strings (each ≤ 64 chars). Resolved against the published (non-withdrawn) passages of the record.
 - `note`: optional string ≤ 600 chars, ASCII control characters stripped, truncated to at most two sentences.
-- A silent, offline, or unreadable peer MUST yield `no_reply` — never `stands`.
+- A silent, offline, or unreadable peer MUST yield `no_reply` : never `stands`.
 
-## 3. `stet-slip/v1` — Portable W3C Web Annotation reply slip
+## 3. `stet-slip/v1` : Portable W3C Web Annotation reply slip
 
 ```json
 {
@@ -62,7 +62,7 @@ Every reply from Origin B is validated strictly as untrusted data:
 - `verifySlip(slip, record)` recomputes both `target.digest` (normalised sentence) and `stet:recordDigest` (canonical `{version, status, passages, limits}`).
 - `ok` MUST require `digestOk === true && versionOk === true && recordDigestOk === true && issues.length === 0` (unless an explicit `--allow-unbound` flag is passed for legacy slips).
 
-## 4. `stet-policy/v1` — Published source consent terms
+## 4. `stet-policy/v1` : Published source consent terms
 
 Served at `/.well-known/stet-policy.json` with `Access-Control-Allow-Origin: *`:
 

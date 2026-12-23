@@ -1,4 +1,4 @@
-# STET — Performance & Bundle Audit
+# STET : Performance & Bundle Audit
 
 Measured on `2026-12-22` (local Windows environment, Node `v22.18.0`, Chrome `159.0.8154.113`).
 

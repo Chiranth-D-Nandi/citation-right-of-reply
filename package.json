@@ -2,7 +2,7 @@
   "name": "stet",
   "version": "0.1.0",
   "private": true,
-  "description": "Stet — a right-of-reply desk for the source of a sentence.",
+  "description": "Stet : a right-of-reply desk for the source of a sentence.",
   "license": "MIT",
   "type": "module",
   "workspaces": [

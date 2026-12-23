@@ -60,7 +60,7 @@ async function cmdVerify(args) {
     console.log(`${status}  ${slipPath}  digestOk=${result.digestOk} recordDigestOk=${result.recordDigestOk} versionOk=${result.versionOk} stale=${result.stale} outcomeNow=${result.outcomeNow}`);
     if (result.issues.length) {
       for (const issue of result.issues) {
-        console.log(`      issue: ${issue.code} — ${issue.detail}`);
+        console.log(`      issue: ${issue.code} : ${issue.detail}`);
       }
     }
     if (!result.ok) allOk = false;

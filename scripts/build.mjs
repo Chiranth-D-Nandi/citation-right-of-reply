@@ -81,7 +81,7 @@ async function main() {
   }
 
   if (!(await exists(BUILD_SCRIPT))) {
-    console.log("0. vendor/agentic-web missing — running scripts/vendor.mjs...");
+    console.log("0. vendor/agentic-web missing : running scripts/vendor.mjs...");
     await execFileAsync(process.execPath, [path.join(ROOT, "scripts", "vendor.mjs")], { cwd: ROOT });
   }
 
@@ -166,7 +166,7 @@ async function main() {
     }
     console.log("   Synced records/, stet-policy.json, and apps/source/record.json");
   } else {
-    console.log("   (records/ not created yet — skipping record sync)");
+    console.log("   (records/ not created yet : skipping record sync)");
   }
 
   console.log("BUILD OK");

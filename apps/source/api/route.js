@@ -43,7 +43,7 @@ export default async function handler(req, res) {
   }
   const ip = String(req.headers["x-forwarded-for"] || "anon").split(",")[0].trim();
   if (!checkBudget(ip)) {
-    return res.status(429).json({ error: { code: "stet_demo_budget", message: "Daily demo budget reached — showing a recorded example instead." } });
+    return res.status(429).json({ error: { code: "stet_demo_budget", message: "Daily demo budget reached , so we are showing a recorded example instead." } });
   }
 
   let bodyObj;

@@ -12,14 +12,14 @@ const ISSUE_GLOSS = {
 };
 
 const STANCE_LABELS = {
-  stands: "STANDS — source supports the sentence and cited passages pass checks",
-  narrower: "NARROWER — deterministic checks or source narrowed the claim",
-  disputed: "DISPUTED — source disputes the sentence",
-  disputes: "DISPUTES — source disputes the sentence",
-  cannot_say: "CANNOT SAY — source did not take a stance",
-  conflict: "CONFLICT — hard mismatch (missing quote, unknown passage, or retracted record)",
-  no_reply: "NO REPLY — source did not answer; never counts as approval",
-  pending: "UNCHECKED — ask the source to check this sentence"
+  stands: "STANDS : source supports the sentence and cited passages pass checks",
+  narrower: "NARROWER : deterministic checks or source narrowed the claim",
+  disputed: "DISPUTED : source disputes the sentence",
+  disputes: "DISPUTES : source disputes the sentence",
+  cannot_say: "CANNOT SAY : source did not take a stance",
+  conflict: "CONFLICT : hard mismatch (missing quote, unknown passage, or retracted record)",
+  no_reply: "NO REPLY : source did not answer; never counts as approval",
+  pending: "UNCHECKED : ask the source to check this sentence"
 };
 
 function esc(s) {
@@ -75,7 +75,7 @@ async function loadPolicyLine() {
   }
 }
 
-/** Accessible keyboard-reachable Consent Card — shows the FULL sentence, origin, purpose, policy terms, and one-use warning. */
+/** Accessible keyboard-reachable Consent Card : shows the FULL sentence, origin, purpose, policy terms, and one-use warning. */
 function openConsentDialog({ label, origin, purpose, sentence, policyLine, warning, onApprove }) {
   return new Promise((resolve) => {
     const overlay = document.createElement("div");
@@ -247,7 +247,7 @@ function render() {
           <p class="sentence-prose">${esc(s.text)}</p>
           ${noteText ? `
             <div class="reply-box">
-              <div class="meta-label">Recorded example reply (demo mode — source agent not run)</div>
+              <div class="meta-label">Recorded example reply (demo mode , where the source agent was not run)</div>
               <p class="reply-note">${esc(noteText)}</p>
               ${s.hostile ? `<p class="para-id" style="margin-top:6px;"><strong>Instruction-like text in the reply was kept as text and not followed.</strong> Note truncated to 2 sentences / 600 characters; control characters stripped.</p>` : ""}
             </div>
@@ -353,7 +353,7 @@ function render() {
       const fail = activeIssueCodes.has(code);
       return `<li class="check-row ${fail ? "fail" : ""}">
         <span class="check-glyph" aria-hidden="true">${fail ? "■" : "✓"}</span>
-        <span>${esc(code)} — ${fail ? "FAIL: " : "pass: "}${esc(ISSUE_GLOSS[code])}</span>
+        <span>${esc(code)} : ${fail ? "FAIL: " : "pass: "}${esc(ISSUE_GLOSS[code])}</span>
       </li>`;
     }).join("");
 
@@ -390,7 +390,7 @@ function render() {
           </li>
         `).join("")}
       </ul>
-      <div class="meta-label">Deterministic lexical checks (${esc(selected?.id || "—")})</div>
+      <div class="meta-label">Deterministic lexical checks (${esc(selected?.id || ": ")})</div>
       <ul class="check-list" aria-live="polite">${checkRows}</ul>
     `;
 
@@ -440,7 +440,7 @@ async function handleAsk(sentenceId) {
   if (res.pending.outcome === "no_reply") {
     showError("NO REPLY: the source desk did not respond. Silence never counts as approval.");
   } else {
-    showQuiet(`Recorded example (demo mode — source agent not run): ${res.pending.stance.toUpperCase()} · outcome after checks: ${res.pending.outcome.toUpperCase()}. Add a key below for a live source reply.`);
+    showQuiet(`Recorded example (demo mode , where the source agent was not run): ${res.pending.stance.toUpperCase()} · outcome after checks: ${res.pending.outcome.toUpperCase()}. Add a key below for a live source reply.`);
   }
 }
 
@@ -475,7 +475,7 @@ async function handleSeal(sentenceId, buttonEl) {
   buttonEl.disabled = true;
   const timer = setTimeout(() => {
     if (!done) {
-      buttonEl.textContent = "Unknown outcome — check page";
+      buttonEl.textContent = "Unknown outcome : check page";
       showError("Unknown outcome: the write did not finish within 3 seconds. Check the page before clicking again; Stet never auto-retries a write.");
     }
   }, 3000);
@@ -604,7 +604,7 @@ async function main() {
     }
     out.innerHTML = scored.map((item, idx) => `
       <div style="padding:6px 0; border-top:1px solid var(--rule);">
-        <div><strong>${esc(item.reasons.join(" · "))}</strong> — ${esc(item.text)}</div>
+        <div><strong>${esc(item.reasons.join(" · "))}</strong> : ${esc(item.text)}</div>
         <button type="button" class="ghost" data-add-triage="${idx}" style="margin-top:4px;">Add to draft</button>
       </div>
     `).join("");

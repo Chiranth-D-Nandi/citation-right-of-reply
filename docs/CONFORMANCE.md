@@ -3,7 +3,7 @@
 ## Live Origins
 
 - **Writer (Origin A):** `https://citation-right-of-reply-writer.vercel.app/`
-- **Source (Origin B — demonstration record, not operated by authors or BMJ):** `https://citation-right-of-reply-source.vercel.app/`
+- **Source (Origin B : demonstration record, not operated by authors or BMJ):** `https://citation-right-of-reply-source.vercel.app/`
 
 ## Profile Note
 
@@ -50,5 +50,5 @@ Result (source): PASS (10/10 checks passed)
 
 ### 2. Official Open Agentic Web Stage-1 Checker (`conformance/check_site.mjs`)
 
-- **Origin A (`https://citation-right-of-reply-writer.vercel.app/`):** `Result: PASS` (`S1, S2, M1–M5, L1, N1–N12, F1, R1, P1, P2, P3, P4, P5, P6 PASS` — verified with `CONFORMANCE_GROQ_API_KEY`; 0 WARN, 0 FAIL).
-- **Origin B (`https://citation-right-of-reply-source.vercel.app/`):** `Result: PASS` (`S1, S2, M1–M5, L1, N1–N12, F1, R1, P1, P2, P3, P5, P6 PASS`; `INFO P4` — no irreversible actions on Origin B).
+- **Origin A (`https://citation-right-of-reply-writer.vercel.app/`):** `Result: PASS` (`S1, S2, M1–M5, L1, N1–N12, F1, R1, P1, P2, P3, P4, P5, P6 PASS` : verified with `CONFORMANCE_GROQ_API_KEY`; 0 WARN, 0 FAIL).
+- **Origin B (`https://citation-right-of-reply-source.vercel.app/`):** `Result: PASS` (`S1, S2, M1–M5, L1, N1–N12, F1, R1, P1, P2, P3, P5, P6 PASS`; `INFO P4` : no irreversible actions on Origin B).

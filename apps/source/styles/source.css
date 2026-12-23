@@ -214,7 +214,7 @@ a {
   gap: 8px;
 }
 
-/* Sentence blocks — reserve min-height to eliminate CLS (0.384 -> 0) while draft renders */
+/* Sentence blocks : reserve min-height to eliminate CLS (0.384 -> 0) while draft renders */
 .sentence-list {
   display: flex;
   flex-direction: column;
@@ -283,7 +283,7 @@ a {
   color: var(--ink-2);
 }
 
-/* Stance badges — word first, never colour alone */
+/* Stance badges : word first, never colour alone */
 .badge {
   display: inline-block;
   font-family: var(--sans);

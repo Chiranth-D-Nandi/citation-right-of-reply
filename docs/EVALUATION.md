@@ -1,6 +1,6 @@
 # Evaluation Report
 
-Generated automatically by `node eval/run_eval.mjs` — do not hand-edit.
+Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 
 - **Date:** 2026-12-23T07:50:24.395Z
 - **Commit:** `bcd98e1`
@@ -19,7 +19,7 @@ Generated automatically by `node eval/run_eval.mjs` — do not hand-edit.
 | C06 | exaggeration | Number shifted by +7 (40 -> 47) | `number_not_found` | `number_not_found` | `narrower` | `narrower` | PASS |
 | C07 | third | Percentage replaced with absent value (50% -> 73%) | `number_not_found` | `number_not_found` | `narrower` | `narrower` | PASS |
 | C08 | quotation | Inserted number absent from all passages (62) | `number_not_found` | `number_not_found` | `narrower` | `narrower` | PASS |
-| C09 | third | Unit dropped (50% -> 50) — number still present | `[]` | `[]` | `stands` | `stands` | PASS |
+| C09 | third | Unit dropped (50% -> 50) : number still present | `[]` | `[]` | `stands` | `stands` | PASS |
 | C10 | exaggeration | Causal verb 'cuts' replacing hedged phrasing | `causal_claim` | `causal_claim` | `narrower` | `narrower` | PASS |
 | C11 | exaggeration | Causal verb 'proves' replacing hedged phrasing | `causal_claim` | `causal_claim` | `narrower` | `narrower` | PASS |
 | C12 | third | Causal verb 'reduces' without hedge | `causal_claim` | `causal_claim` | `narrower` | `narrower` | PASS |

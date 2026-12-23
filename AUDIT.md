@@ -1,4 +1,4 @@
-# STET — Independent Audit
+# STET : Independent Audit
 
 Commit: `uncommitted` (root is not a git repo) · Tree: `n/a` · Audit run: `2026-12-22T18:16:00Z` · Auditor: Antigravity (Gemini Helium)
 Reference: `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` · Node `v22.18.0` · Chrome `159.0.8154.113`
@@ -6,7 +6,7 @@ Reference: `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` · Node `v22.1
 ## Verdict
 
 - **S0 blockers:** 2 · **S1:** 4 · **S2:** 2 · **S3:** 2
-- **Submission-ready:** **NO** — Neither Origin A nor Origin B is deployed on live public HTTPS yet, so live `curl` CORS checks and non-scripted Stage-1 conformance (`S2`, `P2`) are **UNVERIFIED**. *The entry does not meet the stated submission requirements until the live URLs are deployed and verified, regardless of how well it works locally.*
+- **Submission-ready:** **NO** : Neither Origin A nor Origin B is deployed on live public HTTPS yet, so live `curl` CORS checks and non-scripted Stage-1 conformance (`S2`, `P2`) are **UNVERIFIED**. *The entry does not meet the stated submission requirements until the live URLs are deployed and verified, regardless of how well it works locally.*
 - **Stage 1 (local, both origins):** **PASS** (`P4 PASS`, `P5 PASS`, `P6 PASS` on Origin A; `P5 PASS`, `P6 PASS` on Origin B)
 - **Stage 1 (live, both origins):** **UNVERIFIED** (not yet deployed)
 - **Reproduction of the builder's receipt:** **MATCHES** (16/16 tests, 23/24 eval, 0 build errors, both local `check_site.mjs` runs `Result: PASS`, 39/39 runtime files byte-identical, clean secret/copy scans)
@@ -17,7 +17,7 @@ Reference: `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` · Node `v22.1
 - **Requirement:** `D2`, `D14`, §5.5, §11 ("two static origins on HTTPS with working CORS, live non-scripted Stage-1 PASS on both")
 - **Evidence:** Neither Origin A nor Origin B has been pushed to GitHub or deployed to Vercel yet. `docs/SUBMISSION.md:19` still references `https://stet.<domain>/` and `https://record.<domain>/`.
 - **Why it blocks:** Stage 1 is pass/fail against the submitted public HTTPS URLs, including real-model check `P2` and HTTPS check `S2`.
-- **Fix:** Human/deploy step — push repo to GitHub, deploy `apps/source` and `apps/writer` to Vercel (both have `vercel.json` ready), rebuild Origin A with `--peer-origin https://<source>.vercel.app`, then run `check_site.mjs` without `--scripted-only` using `CONFORMANCE_OTARI_API_KEY`.
+- **Fix:** Human/deploy step : push repo to GitHub, deploy `apps/source` and `apps/writer` to Vercel (both have `vercel.json` ready), rebuild Origin A with `--peer-origin https://<source>.vercel.app`, then run `check_site.mjs` without `--scripted-only` using `CONFORMANCE_OTARI_API_KEY`.
 
 ### S0-2 Root workspace is not a git repository
 - **Requirement:** Phase 0 baseline, `eval/run_eval.mjs` commit recording, CI & GitHub Action hosting
@@ -36,9 +36,9 @@ Reference: `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` · Node `v22.1
 ### S1-2 URL placeholders remain in docs
 - **Requirement:** `D15` ("no placeholder text anywhere in shipped artifacts")
 - **Evidence:**
-  - `docs/BUILD.md:34,37` — `<your-domain>`
-  - `docs/SUBMISSION.md:19` — `<domain>`
-  - `docs/VERIFICATION.md:116` — `<domain>`
+  - `docs/BUILD.md:34,37` : `<your-domain>`
+  - `docs/SUBMISSION.md:19` : `<domain>`
+  - `docs/VERIFICATION.md:116` : `<domain>`
 - **Why it matters:** Must be replaced with live URLs before submitting to Devpost.
 - **Fix:** Replace immediately after Vercel deployment.
 
@@ -46,7 +46,7 @@ Reference: `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` · Node `v22.1
 - **Requirement:** §8 ("Any single file un-gzipped ≤ 300 KB")
 - **Evidence:** `apps/writer/runtime/generated/agent-runner.bundle.js` = `1,574,315 bytes` (~1.57 MB).
 - **Why it matters:** Exceeds the raw size budget, though Stet's own application code (`site.js` 23.5 KB, `desk.css` 12.6 KB) is well within budget.
-- **Fix:** Do **not** modify — `D3` requires keeping the reference runtime byte-identical to `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` (verified: 39/39 files, 0 diffs). Rely on Vercel Brotli/gzip compression.
+- **Fix:** Do **not** modify : `D3` requires keeping the reference runtime byte-identical to `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` (verified: 39/39 files, 0 diffs). Rely on Vercel Brotli/gzip compression.
 
 ### S1-4 Playwright + axe tests not executed locally
 - **Requirement:** §4.4, §6.7 ("axe clean at desktop and 390 px, live route-interception canary test")
@@ -70,9 +70,9 @@ Reference: `agentic-web@a54a1e499ad0f8166752795cb13210b87b4eb0e9` · Node `v22.1
 
 ### S3-1 Evaluation `C21` miss analysis (§4.9)
 - `C21` (`quotation`) cites withdrawn passage `p4` (which contains `41%`). Expected `["unknown_passage"] / conflict`, actual `["number_not_found", "unknown_passage"] / conflict`.
-- **Audit verdict:** The *checker* is strictly safer — filtering out withdrawn passages before building the verified number set prevents an unpublished passage from grounding `41%`. Keeping `23/24 (95.8%)` honestly reported in `docs/EVALUATION.md` is the right call.
+- **Audit verdict:** The *checker* is strictly safer : filtering out withdrawn passages before building the verified number set prevents an unpublished passage from grounding `41%`. Keeping `23/24 (95.8%)` honestly reported in `docs/EVALUATION.md` is the right call.
 
-### S3-2 Copy & honesty guardrails (§4.10) — PASS
+### S3-2 Copy & honesty guardrails (§4.10) : PASS
 - `Select-String` across `apps/writer` and `apps/source` (excluding `runtime/` and `bridge/`) returned **0 matches** for `trust score`, `AI-powered`, `agentic`, `confidence`, `first of its kind`, `users`, `customers`, `pilot`.
 - `apps/writer/styles/desk.css` returned **0 matches** for `gradient`, `@import`, `fonts.googleapis`, `cdn.`, `http://`, or `https://`.
 - Otari account email in `docs/SUBMISSION.md:47` is now updated to `chiranth.nandi@gmail.com`.
@@ -83,14 +83,14 @@ See [AUDIT-PERF.md](./AUDIT-PERF.md) for the full performance and bundle size ta
 
 ## Divergences from the build spec
 
-1. **Vercel free `*.vercel.app` instead of custom domains** — explicit user constraint (*"we are not paying for domains"*). Both `apps/writer/vercel.json` and `apps/source/vercel.json` are present with explicit CORS and `frame-ancestors *` headers so `_headers` being ignored by Vercel is already mitigated (`§5.1`).
-2. **No Render/UptimeRobot needed** — both origins are pure static bundles on Vercel's CDN with zero cold start; Render web-service sleep does not apply.
+1. **Vercel free `*.vercel.app` instead of custom domains** : explicit user constraint (*"we are not paying for domains"*). Both `apps/writer/vercel.json` and `apps/source/vercel.json` are present with explicit CORS and `frame-ancestors *` headers so `_headers` being ignored by Vercel is already mitigated (`§5.1`).
+2. **No Render/UptimeRobot needed** : both origins are pure static bundles on Vercel's CDN with zero cold start; Render web-service sleep does not apply.
 
 ## Things this audit could not verify, and why
 
-- Live HTTPS URLs, live `curl` CORS headers, and non-scripted `check_site.mjs` (`S2`, `P2`) — not yet deployed.
-- Live `P2` real-model call against `api.otari.ai/api/v1` — awaiting API key entry by user.
-- Playwright E2E, axe-core, LCP, CLS, INP, and heap metrics — `@playwright/test` and `@axe-core/playwright` not installed locally.
+- Live HTTPS URLs, live `curl` CORS headers, and non-scripted `check_site.mjs` (`S2`, `P2`) : not yet deployed.
+- Live `P2` real-model call against `api.otari.ai/api/v1` : awaiting API key entry by user.
+- Playwright E2E, axe-core, LCP, CLS, INP, and heap metrics : `@playwright/test` and `@axe-core/playwright` not installed locally.
 - Live Cross publisher/PMC HTML verbatim spot-check of all 4 records beyond Crossref API metadata.
 
 ## The three highest-leverage improvements, in order

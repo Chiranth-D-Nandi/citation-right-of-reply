@@ -1,4 +1,4 @@
-// Optional shared slip store adapter — called from site actions and UI only,
+// Optional shared slip store adapter : called from site actions and UI only,
 // never from agent-manifest.json, *.network.json, links.json, or agent-mcp.json.
 import { SUPABASE, enabled } from "../config/optional-supabase.js";
 

@@ -81,7 +81,7 @@ async function main() {
   const mdLines = [
     "# Evaluation Report",
     "",
-    `Generated automatically by \`node eval/run_eval.mjs\` — do not hand-edit.`,
+    `Generated automatically by \`node eval/run_eval.mjs\` : do not hand-edit.`,
     "",
     `- **Date:** ${date}`,
     `- **Commit:** \`${commit}\``,
