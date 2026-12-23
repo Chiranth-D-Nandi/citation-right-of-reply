@@ -1,0 +1,6 @@
+vendor/** linguist-vendored
+apps/*/runtime/** linguist-vendored
+apps/*/bridge/** linguist-vendored
+apps/*/stet-check/** linguist-generated
+docs/** linguist-documentation
+research/** linguist-documentation

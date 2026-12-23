@@ -55,7 +55,7 @@ The deterministic checker decides the verdict; the model only writes the note.
 | --- | --- | --- |
 | Conformance on the challenge's own checker | PASS, both origins | [docs/CONFORMANCE.md](./docs/CONFORMANCE.md) |
 | Deterministic evaluation | 25/26 (96.2%), one named miss | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) |
-| Negative safety metrics | 0 of 24 asserted when abstention required; 0 slips verified against withdrawn passage | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) [measured] |
+| Negative safety metrics | 0 of 26 asserted when abstention required; 0 slips verified against withdrawn passage | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) [measured] |
 | Unit tests | 23 + 23 | `npm test`, `npm test --prefix packages/stet-check` |
 | Browser end-to-end | 16 passed | `npx playwright test tests/` |
 | Novelty scan over the challenge's directory | 250 rows / 102 consent / 68 signing / 1 retraction / 0 right of reply | [research/novelty-scan/report.json](./research/novelty-scan/report.json) |
@@ -113,7 +113,7 @@ node packages/stet-check/bin/cli.js verify <slip.json> apps/source/record.json
 
 No key required.
 A keyless visitor still gets a live reply through the publisher-funded proxy, subject to an hourly demo budget.
-Every command above runs in CI on push.
+Every build and test command above runs in CI on push.
 
 ## Use @chiranth_nandi/stet-check in your project
 

@@ -117,7 +117,7 @@ async function main() {
     );
   }
   console.log(`\nagreement: ${matches}/${totalCases} (${pct}%)`);
-  console.log(`Asserted when abstention was required: ${assertedWhenAbstain} of ${cases.length}`);
+  console.log(`Asserted when abstention was required: ${assertedWhenAbstain} of ${totalCases}`);
   console.log(`Slips verified against a withdrawn passage: ${withdrawnVerifiedOk}`);
 
   if (misses.length) {
@@ -138,7 +138,7 @@ async function main() {
     `- **Commit:** \`${commit}\``,
     `- **Agreement:** ${matches}/${totalCases} (${pct}%)`,
     `- **Threshold:** >= 24/26 (90%)`,
-    `- **Asserted when abstention was required:** ${assertedWhenAbstain} of ${cases.length}`,
+    `- **Asserted when abstention was required:** ${assertedWhenAbstain} of ${totalCases}`,
     `- **Slips verified against a withdrawn passage:** ${withdrawnVerifiedOk}`,
     "",
     "## Per-case results",
