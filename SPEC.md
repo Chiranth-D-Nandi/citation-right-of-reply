@@ -87,6 +87,14 @@ Served at `/.well-known/stet-policy.json` with `Access-Control-Allow-Origin: *`:
 3. **Tier 3 (planned):** Ed25519 signature verified against `/.well-known/stet-key.json`.
 4. **Tier 4 (planned):** Named human approval at the source.
 
-## 6. Conformance check
+## 6. Origin roles & Conformance check
 
-Run `node scripts/stet-conformance.mjs <source-origin-url>` to verify a source desk implements `agent-manifest.json`, `record.json`, `/.well-known/stet-policy.json`, CORS headers, and framing headers.
+Stet defines two origin roles:
+- **`--role=source` (Origin B):** MUST publish `agent-manifest.json`, `record.json`, and `/.well-known/stet-policy.json` with `Access-Control-Allow-Origin: *`, and MUST be framable (no `X-Frame-Options: DENY`).
+- **`--role=writer` (Origin A):** MUST publish `agent-manifest.json`, `links.json`, `site-actions.js`, and `/.well-known/stet-policy.json` with `Access-Control-Allow-Origin: *`.
+
+Run:
+```bash
+node scripts/stet-conformance.mjs <source-origin-url> --role=source
+node scripts/stet-conformance.mjs <writer-origin-url> --role=writer
+```

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stet — Right-of-reply desk for the source of a sentence</title>
+  <meta name="description" content="A two-origin right-of-reply desk: one drafted sentence leaves the writer's page, the source answers on its own origin, code checks the answer, and the writer decides.">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./styles/desk.css">
   <script type="module" src="./site.js"></script>
@@ -52,6 +53,16 @@
         </h2>
 
         <div id="sentence-list" class="sentence-list"></div>
+
+        <details class="draft-tools" id="triage-panel">
+          <summary style="cursor:pointer; font-weight:600; font-size:13px;">Triage a pasted article (find sentences that speak for a source)</summary>
+          <label for="triage-input" style="margin-top:8px;">Paste draft prose below</label>
+          <textarea id="triage-input" rows="3" placeholder="Paste an article excerpt to rank sentences with quotes, numbers, causal claims, or attribution..."></textarea>
+          <div class="btn-row">
+            <button type="button" id="triage-run-btn">Rank sentences</button>
+          </div>
+          <div id="triage-results" class="para-id" style="margin-top:8px;" aria-live="polite"></div>
+        </details>
 
         <div class="draft-tools">
           <label for="private-notes">Private editor notes (stays on this page; never sent to the source)</label>

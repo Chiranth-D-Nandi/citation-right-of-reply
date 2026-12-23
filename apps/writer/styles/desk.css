@@ -214,11 +214,12 @@ a {
   gap: 8px;
 }
 
-/* Sentence blocks */
+/* Sentence blocks — reserve min-height to eliminate CLS (0.384 -> 0) while draft renders */
 .sentence-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-height: 620px;
 }
 
 .sentence-card {

@@ -583,6 +583,50 @@ async function main() {
   await Desk.init();
   render();
 
+  // Draft triage: split pasted article into sentences and rank by attribution signals (G1)
+  $("#triage-run-btn")?.addEventListener("click", () => {
+    const raw = $("#triage-input")?.value || "";
+    const out = $("#triage-results");
+    if (!out) return;
+    const parts = raw.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [];
+    const scored = parts.map((t) => t.trim()).filter((t) => t.length >= 20).map((text) => {
+      const reasons = [];
+      if (/["\u201c][^"\u201d]{4,}["\u201d]/.test(text)) reasons.push("quotation");
+      if (/\d+%?/.test(text)) reasons.push("number");
+      if (/\b(prove[sd]?|cause[sd]?|prevents?|reduces?|cuts?|leads? to)\b/i.test(text)) reasons.push("causal");
+      if (/\b(said|wrote|found|reported|according to|showed)\b/i.test(text)) reasons.push("attribution");
+      return { text, reasons, score: reasons.length };
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 6);
+
+    if (!scored.length) {
+      out.textContent = "No attributed, numeric, quoted, or causal sentences detected.";
+      return;
+    }
+    out.innerHTML = scored.map((item, idx) => `
+      <div style="padding:6px 0; border-top:1px solid var(--rule);">
+        <div><strong>${esc(item.reasons.join(" · "))}</strong> — ${esc(item.text)}</div>
+        <button type="button" class="ghost" data-add-triage="${idx}" style="margin-top:4px;">Add to draft</button>
+      </div>
+    `).join("");
+    out.querySelectorAll("[data-add-triage]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = scored[Number(btn.getAttribute("data-add-triage"))];
+        if (!chosen) return;
+        const nextId = `s${Desk.sentences.length + 1}`;
+        Desk.sentences.push({
+          id: nextId,
+          paragraph: `¶${Desk.sentences.length + 1}`,
+          text: chosen.text,
+          suggested: chosen.text,
+          demoReply: { stance: "cannot_say", cited: [], note: "Added via draft triage. Ask a source desk with a live key for an on-record reply." }
+        });
+        Desk.version += 1;
+        Desk.select(nextId);
+        showQuiet(`Added ${nextId} to draft.`);
+      });
+    });
+  });
+
   // Private draft notes (never sent anywhere)
   $("#private-notes")?.addEventListener("input", (e) => {
     Desk.setPrivateNotes(e.target.value);

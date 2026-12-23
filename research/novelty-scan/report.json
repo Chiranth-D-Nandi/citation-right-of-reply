@@ -1,0 +1,13 @@
+{
+  "scannedAt": "2026-12-23T07:31:15.061Z",
+  "sourceFile": "vendor/agentic-web/docs/agentic_websites.md",
+  "pinnedCommit": "a54a1e499ad0f8166752795cb13210b87b4eb0e9",
+  "tableRows": 250,
+  "distinctUrls": 250,
+  "keywordCounts": {
+    "consent": 102,
+    "ecdsaOrSha256": 68,
+    "retraction": 1,
+    "rightOfReply": 0
+  }
+}

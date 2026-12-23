@@ -12,3 +12,4 @@ Stet acknowledges prior work in provenance, verification, and agentic web protoc
 | Plainly | Agents read documents without seeing details | Minimises a document; Stet minimises to one human-approved sentence and makes the approval one-use. |
 | RSL 1.0 / IETF AIPREF / Web Bot Auth | Machine-readable content-use preferences and licensing | Preferences are policy stated in advance; slips are specific cited answers to a sentence, after the fact. |
 | `jdzhrch/source-agent-benchmark` | Measures outlet agents answering source questions (published: 23/24 vs 17/24 correct) | Cited as motivation: it measures the problem; Stet ships the two-origin product. |
+| CiteGuard Desk | Writer-side citation integrity, live OpenAlex/Crossref retraction flags, egress guard, ECDSA hash-chained receipts | CiteGuard audits your references against databases; Stet asks the source itself to answer for one sentence — database truth vs authorial voice. |

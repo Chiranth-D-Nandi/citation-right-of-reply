@@ -161,6 +161,8 @@ async function main() {
     if (await exists(policySrc)) {
       await mkdir(path.join(SOURCE_DIR, ".well-known"), { recursive: true });
       await cp(policySrc, path.join(SOURCE_DIR, ".well-known", "stet-policy.json"));
+      await mkdir(path.join(WRITER_DIR, ".well-known"), { recursive: true });
+      await cp(policySrc, path.join(WRITER_DIR, ".well-known", "stet-policy.json"));
     }
     console.log("   Synced records/, stet-policy.json, and apps/source/record.json");
   } else {
