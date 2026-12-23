@@ -290,3 +290,22 @@ test("point-in-time verifySlip handles asOf before, after, and v3 records withou
   assert.equal(vLegacy.supersededOn, null);
   assert.equal(vLegacy.ok, true);
 });
+
+test("verbatim quotation of 15+ chars carries population and skips population_missing", () => {
+  const rec = {
+    ...HALDEN,
+    population: "UK adults",
+    population_words: ["uk adults"],
+    passages: [
+      { id: "p4", text: "The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.", locator: "Conclusions" }
+    ]
+  };
+  const verbatim = "The authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"";
+  const r1 = checkSentence(verbatim, rec, ["p4"]);
+  assert.ok(!r1.issues.some((i) => i.code === "population_missing"));
+  assert.equal(outcome(r1, "stands"), "stands");
+
+  const paraphrase = "The authors said exaggeration was much higher when university announcements were overstated.";
+  const r2 = checkSentence(paraphrase, rec, ["p4"]);
+  assert.ok(r2.issues.some((i) => i.code === "population_missing"));
+});

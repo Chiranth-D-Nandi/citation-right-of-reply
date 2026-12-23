@@ -78,15 +78,13 @@
     ],
     "label": "faithful",
     "text": "The authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
-    "flagged": true,
-    "issues": [
-      "population_missing"
-    ],
-    "outcome": "narrower",
+    "flagged": false,
+    "issues": [],
+    "outcome": "stands",
     "tp": false,
-    "fp": true,
+    "fp": false,
     "fn": false,
-    "tn": false
+    "tn": true
   },
   {
     "id": "PR06",

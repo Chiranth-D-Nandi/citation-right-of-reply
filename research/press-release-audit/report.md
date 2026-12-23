@@ -7,13 +7,13 @@ Note: This is a small, self-contained, reproducible fixture sample built against
 ## Summary
 
 - **Pairs evaluated:** 12 (7 labelled overreach, 5 labelled faithful)
-- **Flagged by deterministic checker:** 8/12 (66.7%)
-- **Confusion matrix:** TP=7, FP=1, FN=0, TN=4
-- **False positives per 100 pairs:** 8.3
+- **Flagged by deterministic checker:** 7/12 (58.3%)
+- **Confusion matrix:** TP=7, FP=0, FN=0, TN=5
+- **False positives per 100 pairs:** 0.0
 
 ## False positives
 
-- **PR05** (`exaggeration`): `The authors wrote, "The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated."` -> flagged `[population_missing]`
+0 false positives on this 12-pair sample. Lexical checks still miss paraphrases and synonyms (see `docs/LIMITS.md`).
 
 ## False negatives
 
@@ -27,7 +27,7 @@ Note: This is a small, self-contained, reproducible fixture sample built against
 | PR02 | exaggeration | overreach | yes | `causal_claim` | `narrower` |
 | PR03 | exaggeration | overreach | yes | `number_not_found` | `narrower` |
 | PR04 | exaggeration | overreach | yes | `quote_not_found, population_missing` | `conflict` |
-| PR05 | exaggeration | faithful | yes | `population_missing` | `narrower` |
+| PR05 | exaggeration | faithful | no | `[]` | `stands` |
 | PR06 | third | faithful | no | `[]` | `stands` |
 | PR07 | third | overreach | yes | `causal_claim` | `narrower` |
 | PR08 | third | faithful | no | `[]` | `stands` |

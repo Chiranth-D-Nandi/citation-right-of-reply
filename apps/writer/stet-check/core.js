@@ -149,7 +149,11 @@ export function checkSentence(sentence, record, citedIds = []) {
   }
   if (record.design === "observational" && CAUSAL.test(body) && !HEDGE.test(body) && !NEGATED_CAUSAL.test(body))
     issues.push({ code: "causal_claim", detail: "The study is observational; the sentence says one thing causes the other." });
-  if (record.population !== "people" && !norm(body).includes(norm(record.population)) && !(record.population_words || []).some((w) => norm(body).includes(w)))
+  const hasVerbatimQuote = quoted(sentence).some((q) => {
+    const nq = norm(q);
+    return nq.length >= 15 && cited.some((p) => norm(p.text).includes(nq));
+  });
+  if (record.population !== "people" && !hasVerbatimQuote && !norm(body).includes(norm(record.population)) && !(record.population_words || []).some((w) => norm(body).includes(w)))
     issues.push({ code: "population_missing", detail: `The study was in ${record.population}, and the sentence does not say so.` });
   if (record.status === "retracted") issues.push({ code: "retracted", detail: record.notice || "" });
   return { issues, cited: cited.map((p) => p.id), recordVersion: record.version, status: record.status };

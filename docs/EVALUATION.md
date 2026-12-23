@@ -2,8 +2,8 @@
 
 Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 
-- **Date:** 2026-12-23T18:21:59.441Z
-- **Commit:** `99b2711`
+- **Date:** 2026-12-23T18:28:49.103Z
+- **Commit:** `9dddc10`
 - **Agreement:** 28/29 (96.6%)
 - **Threshold:** >= 24/26 (90%)
 - **Asserted when abstention was required:** 0 of 29
