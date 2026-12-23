@@ -262,42 +262,51 @@ class DeskStore {
     // Attempt live publisher-funded reply via same-origin /api/route when no visitor key is set.
     let sourceMode = "demo";
     let rawReply = null;
-    try {
-      const proxyRes = await fetch("./api/route", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "openai/gpt-oss-20b",
-          max_tokens: 180,
-          temperature: 0,
-          messages: [
-            {
-              role: "system",
-              content: 'You speak only for this published study record. Reply with ONLY valid JSON: {"stance":"stands|narrower|disputes|cannot_say","cited":["p1"],"note":"at most two sentences"}.'
-            },
-            {
-              role: "user",
-              content: `Question: ${requestText}\n\nPublished passages:\n${(fetchedRecord.passages || []).filter((p) => !p.withdrawn).map((p) => `${p.id}: ${p.text}`).join("\n")}\n\nLimits:\n${(fetchedRecord.limits || []).map((l) => `${l.id}: ${l.text}`).join("\n")}`
-            }
-          ]
-        })
-      });
-      if (proxyRes.ok) {
-        const data = await proxyRes.json();
-        const content = data?.choices?.[0]?.message?.content || "";
-        const jsonMatch = content.match(/\{[\s\S]*\}/);
-        if (jsonMatch) {
-          const parsed = validateReply(jsonMatch[0]);
-          if (parsed.ok) {
-            rawReply = parsed;
-            sourceMode = "live";
-          }
+    const reqBody = JSON.stringify({
+      model: "openai/gpt-oss-20b",
+      max_tokens: 500,
+      temperature: 0,
+      reasoning_effort: "low",
+      response_format: { type: "json_object" },
+      messages: [
+        {
+          role: "system",
+          content: 'You speak only for this published study record. Reply with ONLY valid JSON: {"stance":"stands|narrower|disputes|cannot_say","cited":["p1"],"note":"at most two sentences"}.'
+        },
+        {
+          role: "user",
+          content: `Question: ${requestText}\n\nPublished passages:\n${(fetchedRecord.passages || []).filter((p) => !p.withdrawn).map((p) => `${p.id}: ${p.text}`).join("\n")}\n\nLimits:\n${(fetchedRecord.limits || []).map((l) => `${l.id}: ${l.text}`).join("\n")}`
         }
-      } else if (proxyRes.status === 429) {
-        sourceMode = "budget_fallback";
-      } else {
-        sourceMode = "proxy_error";
-        this.lastError = `Live reply proxy returned HTTP ${proxyRes.status}. Falling back to recorded example.`;
+      ]
+    });
+    try {
+      for (let attempt = 0; attempt < 2 && !rawReply; attempt++) {
+        const proxyRes = await fetch("./api/route", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: reqBody
+        });
+        if (proxyRes.ok) {
+          const data = await proxyRes.json();
+          const content = data?.choices?.[0]?.message?.content || "";
+          const jsonMatch = content.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            const parsed = validateReply(jsonMatch[0]);
+            if (parsed.ok) {
+              rawReply = parsed;
+              sourceMode = "live";
+              break;
+            }
+          }
+          if (attempt === 0) continue; // retry once on empty/unparseable content
+        } else if (proxyRes.status === 429) {
+          sourceMode = "budget_fallback";
+          break;
+        } else {
+          sourceMode = "proxy_error";
+          this.lastError = `Live reply proxy returned HTTP ${proxyRes.status}. Falling back to recorded example.`;
+          break;
+        }
       }
     } catch (err) {
       sourceMode = "proxy_error";

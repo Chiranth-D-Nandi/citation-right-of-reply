@@ -96,7 +96,7 @@ export function validateReply(raw) {
     return { ok: false, reason: "unreadable reply" };
   }
   const rawNote = obj.note === undefined || obj.note === null ? "" : obj.note;
-  if (typeof rawNote !== "string" || rawNote.length > 600) {
+  if (typeof rawNote !== "string") {
     return { ok: false, reason: "unreadable reply" };
   }
   return {

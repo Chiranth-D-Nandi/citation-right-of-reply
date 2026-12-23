@@ -1,10 +1,11 @@
 // Optional publisher-funded OpenAI-compatible proxy for keyless demo runs.
 // Reads STET_ROUTER_KEY from Vercel environment variables only; never logs keys, prompts, or IPs.
 // Rate limits are in-memory per serverless instance and therefore approximate.
+import { createHash } from "node:crypto";
 const UPSTREAM = "https://api.groq.com/openai/v1/chat/completions";
 const MAX_BODY_BYTES = 32 * 1024;
-const MAX_TOKENS_CAP = 400;
-const PER_IP_PER_HOUR = 20;
+const MAX_TOKENS_CAP = 900;
+const PER_IP_PER_HOUR = 60;
 
 const ipBuckets = new Map();
 let dailyDay = new Date().toISOString().slice(0, 10);
@@ -41,8 +42,10 @@ export default async function handler(req, res) {
   if (!key) {
     return res.status(503).json({ error: { code: "stet_demo_unconfigured", message: "Publisher-funded key not configured; use BYOK or demo mode." } });
   }
-  const ip = String(req.headers["x-forwarded-for"] || "anon").split(",")[0].trim();
-  if (!checkBudget(ip)) {
+  const rawIp = String(req.headers["x-forwarded-for"] || "anon").split(",")[0].trim();
+  const rawUa = String(req.headers["user-agent"] || "unknown");
+  const bucketKey = createHash("sha256").update(`${rawIp}\n${rawUa}`).digest("hex").slice(0, 16);
+  if (!checkBudget(bucketKey)) {
     return res.status(429).json({ error: { code: "stet_demo_budget", message: "Daily demo budget reached , so we are showing a recorded example instead." } });
   }
 
