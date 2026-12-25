@@ -1,0 +1,20 @@
+{
+  "name": "@chiranth_nandi/outbound-gate",
+  "version": "0.1.0",
+  "description": "One-use, allowlist-enforced, canary-safe outbound HTTP gate for cross-origin agent calls.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

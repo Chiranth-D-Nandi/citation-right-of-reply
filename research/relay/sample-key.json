@@ -1,0 +1,14 @@
+{
+  "alg": "Ed25519",
+  "keyId": "stet-demo-ed25519-1",
+  "jwk": {
+    "key_ops": [
+      "verify"
+    ],
+    "ext": true,
+    "crv": "Ed25519",
+    "x": "jLhvY-ujpxk2vfkUo_Nowq2Vkp2l9rDO_18TXzksBXs",
+    "kty": "OKP",
+    "alg": "Ed25519"
+  }
+}

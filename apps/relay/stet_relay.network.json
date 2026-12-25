@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "description": "Reprint desk for testing Stet reply propagation across origins.",
+    "sample_queries": [
+      "Has a source reply been propagated to this reprint?",
+      "Which source URL does this reprint quote?"
+    ]
+  },
+  "llm_config": { "model_name": "openai/gpt-oss-20b" },
+  "max_steps": 8,
+  "cruse": { "version": 1 },
+  "link_labels": {
+    "https://citation-right-of-reply-source.vercel.app/source_desk": "Source Record Desk"
+  },
+  "tools": [
+    {
+      "name": "stet_relay_assistant",
+      "function": {
+        "description": "Reports the reprinted sentence and whether a source reply is published in this bundle.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string" } },
+          "required": ["request"]
+        }
+      }
+    },
+    {
+      "name": "website_read_reprint",
+      "function": {
+        "description": "Reads the reprinted sentence and its cited source URL.",
+        "parameters": { "type": "object", "properties": {} }
+      }
+    }
+  ]
+}

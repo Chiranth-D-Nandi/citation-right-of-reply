@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stet Reprint Desk : Origin C</title>
+  <style>
+    :root { --paper:#FBF8F1; --paper-2:#F4EFE4; --ink:#14110F; --ink-2:#3F3832; --ink-3:#5B534C; --rule:#D9D2C3; --accent:#7A1B12; --serif:"Iowan Old Style",Georgia,serif; --sans:ui-sans-serif,Inter,Arial,sans-serif; --mono:ui-monospace,Consolas,monospace; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans); padding:24px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    header { border-bottom:1px solid var(--rule); padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+    h1 { font:600 18px/1.2 var(--sans); margin:0; color:var(--accent); }
+    .banner { border:1px solid var(--accent); background:#FBEDEA; color:var(--accent); padding:10px 14px; border-radius:3px; font-size:14px; margin-bottom:16px; }
+    blockquote { margin:16px 0; padding:12px 16px; border-left:3px solid var(--accent); background:var(--paper-2); font:19px/1.55 var(--serif); }
+    .meta { font:12.5px/1.5 var(--mono); color:var(--ink-3); }
+    .reply { border-top:1px solid var(--rule); margin-top:20px; padding-top:16px; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Stet Reprint Desk · Origin C</h1>
+      <span class="meta"><a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./links.json">links.json</a></span>
+    </header>
+    <div class="banner" role="note">
+      A reprint used only to test propagation. Not a newsroom.
+    </div>
+    <blockquote id="quoted-sentence">
+      In 462 press releases on health related science, 40% contained exaggerated advice.
+    </blockquote>
+    <p class="meta">
+      Source cited: <a id="source-url" href="https://doi.org/10.1136/bmj.g7015">https://doi.org/10.1136/bmj.g7015</a>
+    </p>
+    <section class="reply" aria-live="polite">
+      <div class="meta">PUBLISHED SOURCE REPLY</div>
+      <div id="relay-status" style="margin-top:6px;">No propagated reply published in this bundle yet.</div>
+    </section>
+  </div>
+  <script type="module">
+    const statusEl = document.querySelector("#relay-status");
+    try {
+      const res = await fetch("./receipt.json");
+      if (res.ok) {
+        const data = await res.json();
+        statusEl.textContent = `Reply propagated (${data.outcome}) at ${data.at}: ${data.detail || data.replyHash}`;
+      }
+    } catch {
+      // Static bundle without receipt stays explicit.
+    }
+  </script>
+</body>
+</html>

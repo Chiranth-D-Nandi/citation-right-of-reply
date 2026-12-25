@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One page that quotes the record",
+  "type": "object",
+  "required": ["origin","url","needlesMatched","fetchedAt"],
+  "properties": {
+    "origin": { "type": "string", "format": "uri" },
+    "url":    { "type": "string", "format": "uri" },
+    "needlesMatched": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "excerptHash": { "type": "string" },
+    "hasCorrectionNotice": { "type": "boolean" },
+    "status": { "type": "integer" },
+    "fetchedAt": { "type": "string", "format": "date-time" }
+  }
+}

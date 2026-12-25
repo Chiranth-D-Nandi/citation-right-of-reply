@@ -1,0 +1,17 @@
+{
+  "name": "@chiranth_nandi/relay-scan",
+  "version": "0.1.0",
+  "description": "Scan published HTML pages for verbatim quotations and DOIs matching a Stet record.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

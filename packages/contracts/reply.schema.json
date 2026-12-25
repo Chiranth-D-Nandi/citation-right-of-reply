@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stet reply slip",
+  "type": "object",
+  "required": ["schema","recordId","passageId","sentenceHash","stance","body","sourceOrigin","createdAt","signature"],
+  "properties": {
+    "schema":       { "const": "stet.reply/1" },
+    "recordId":     { "type": "string" },
+    "passageId":    { "type": "string", "pattern": "^p[0-9]{1,3}$" },
+    "sentenceHash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "stance":       { "enum": ["agree","disagree","clarify"] },
+    "body":         { "type": "string", "minLength": 10, "maxLength": 1200 },
+    "sourceOrigin": { "type": "string", "format": "uri" },
+    "createdAt":    { "type": "string", "format": "date-time" },
+    "supersedes":   { "type": ["string","null"] },
+    "signature":    { "type": "object", "required": ["alg","keyId","sig"], "properties": {
+        "alg":   { "const": "Ed25519" },
+        "keyId": { "type": "string" },
+        "sig":   { "type": "string", "pattern": "^[A-Za-z0-9_-]{40,}$" } } }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "brand": "Stet Reprint Desk",
+  "networks": [
+    {
+      "name": "stet_relay",
+      "front_man": "stet_relay_assistant",
+      "hocon": "./stet_relay.network.json",
+      "description": "A reprint used only to test reply propagation across origins. Not a newsroom.",
+      "tags": ["agentified-website", "right-of-reply", "relay"],
+      "sample_queries": [
+        "Has a source reply been propagated to this reprint?",
+        "Which source URL does this reprint quote?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [
+    "https://citation-right-of-reply-source.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Accepts verified reply lookups from the allowlisted source origin only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "stet_relay",
+    "front_man": "stet_relay_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#7a1b12" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "stet_relay",
+        "front_man": "stet_relay_assistant",
+        "aliases": ["stet_relay", "stet_relay_assistant"],
+        "url": "stet_relay"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["read_reprint", "deliver_reply"]
+  }
+}

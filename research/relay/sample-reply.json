@@ -1,0 +1,16 @@
+{
+  "schema": "stet.reply/1",
+  "recordId": "sumner-bmj-2014",
+  "passageId": "p1",
+  "sentenceHash": "sha256:5132609e5e47f8e7589a998735362614f4bd4dbffd95f071c440d260f9f66ac8",
+  "stance": "clarify",
+  "body": "Passage p1 reports 40% exaggerated advice in an observational sample of 462 UK university press releases.",
+  "sourceOrigin": "https://citation-right-of-reply-source.vercel.app",
+  "createdAt": "2026-12-25T16:12:39.613Z",
+  "supersedes": null,
+  "signature": {
+    "alg": "Ed25519",
+    "keyId": "stet-demo-ed25519-1",
+    "sig": "OZ8h2aAmqS0RDBrjzHxXngFd1NxIgRRtiEAyjtW1YfwgbDINPTExNsaTEGmBiRd_rkB2nP3hjoxK5UxfmW5VDg"
+  }
+}

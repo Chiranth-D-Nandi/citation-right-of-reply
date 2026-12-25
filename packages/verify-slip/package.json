@@ -1,0 +1,17 @@
+{
+  "name": "@chiranth_nandi/verify-slip",
+  "version": "0.1.0",
+  "description": "Standalone CLI verifier for Ed25519-signed Stet reply slips (stet.reply/1).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "verify-slip": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

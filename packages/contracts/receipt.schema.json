@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delivery receipt",
+  "type": "object",
+  "required": ["schema","replyHash","origin","outcome","at"],
+  "properties": {
+    "schema":       { "const": "stet.receipt/1" },
+    "replyHash":    { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "origin":       { "type": "string", "format": "uri" },
+    "outcome":      { "enum": ["updated","refused","no_answer"] },
+    "detail":       { "type": "string", "maxLength": 240 },
+    "at":           { "type": "string", "format": "date-time" },
+    "responseHash": { "type": "string" }
+  }
+}
