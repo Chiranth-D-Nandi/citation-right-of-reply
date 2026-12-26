@@ -881,6 +881,47 @@ async function main() {
   await bootRuntime();
   watchExternalArrows(document.querySelector("#agent-app"));
   loadRelayReach();
+  loadCitingReach();
+}
+
+function formatIsoDateLong(iso) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+async function loadCitingReach() {
+  const el = document.querySelector("#citing-reach");
+  if (!el) return;
+  try {
+    const res = await fetch("./citing-sites.json", { cache: "no-store" });
+    if (!res.ok) {
+      console.warn(`citing-sites.json unavailable: HTTP ${res.status}`);
+      return;
+    }
+    const data = await res.json();
+    const counts = data.counts || {};
+    const total = Number(counts.thirdPartyCitingPages ?? 0);
+    const showIt = Number(counts.withCorrectionNoticeNearQuote ?? 0);
+    const answerable = Number(counts.acceptsReply ?? 0);
+    const corr = data.record?.correction;
+    const corrDate = corr?.date ? formatIsoDateLong(corr.date) : "unknown date";
+    const list = Array.isArray(data.citing) ? data.citing : [];
+    const summary = `${total} page${total === 1 ? "" : "s"} quote this sentence. The paper has a published correction from ${corrDate}. ${showIt} of the ${total} show it. ${answerable} of the ${total} publish a way to answer.`;
+    const items = list.map((c) => {
+      const party = c.selfCiting ? "self-citing" : "third party";
+      const rel = esc(c.relationship || "unknown");
+      const cap = esc(c.replyCapability || "none");
+      const url = esc(c.url || "");
+      const host = esc((c.origin || c.url || "").replace(/^https?:\/\//, ""));
+      return `<li><a href="${url}" target="_blank" rel="noopener">${host}</a> · ${rel} · reply capability: <code>${cap}</code> · ${party}</li>`;
+    }).join("");
+    const corrMeta = corr?.doi ? `<p class="para-id" style="margin:6px 0 0;">Correction DOI: <code>${esc(corr.doi)}</code> (${esc(corr.source || "publisher")}, verified ${esc((corr.verifiedAt || "").slice(0, 10))}). Excludes ${Array.isArray(data.unverified) ? data.unverified.length : 0} HTTP 403 unverified and ${Array.isArray(data.noVerbatimMatch) ? data.noVerbatimMatch.length : 0} paraphrased pages.</p>` : "";
+    el.innerHTML = `<details><summary>${esc(summary)}</summary><ul>${items}</ul>${corrMeta}</details>`;
+    el.classList.remove("hidden");
+  } catch (err) {
+    console.warn("Failed to load citing-sites.json:", err);
+  }
 }
 
 async function loadRelayReach() {

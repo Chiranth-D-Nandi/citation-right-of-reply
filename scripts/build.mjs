@@ -169,6 +169,13 @@ async function main() {
     console.log("   (records/ not created yet : skipping record sync)");
   }
 
+  console.log("5b. Syncing verified citing-sites.json to writer bundle...");
+  const citingSrc = path.join(ROOT, "research", "relay", "citing-sites.json");
+  if (await exists(citingSrc)) {
+    await cp(citingSrc, path.join(WRITER_DIR, "citing-sites.json"));
+    console.log("   Synced apps/writer/citing-sites.json");
+  }
+
   console.log("BUILD OK");
 }
 

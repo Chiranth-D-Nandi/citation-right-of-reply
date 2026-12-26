@@ -1,0 +1,204 @@
+{
+  "schema": "stet.citing-scan/2",
+  "generatedAt": "2026-12-26T08:05:16.290Z",
+  "recordId": "10.1136/bmj.g7015",
+  "record": {
+    "title": "The association between exaggeration in health related science news and academic press releases: retrospective observational study",
+    "doi": "10.1136/bmj.g7015",
+    "container": "BMJ",
+    "published": "2014-12-09",
+    "correction": {
+      "doi": "10.1136/bmj.g7666",
+      "type": "correction",
+      "label": "Correction",
+      "source": "publisher",
+      "date": "2014-12-12",
+      "verifiedVia": "Crossref API works/10.1136/bmj.g7666 update-to -> 10.1136/bmj.g7015",
+      "verifiedAt": "2026-12-26T08:05:16.291Z"
+    }
+  },
+  "method": {
+    "needle": "8 consecutive words of a record passage, whitespace-normalised, NFC, case-insensitive",
+    "discovery": "web search for the record title, DOI and result sentence, then one fetch per candidate",
+    "userAgent": "stet-research/1.0 (+https://github.com/chiranth/stet)",
+    "descriptorProbe": "GET <origin>/.well-known/stet-reply.json on every origin",
+    "wroteToThirdParties": false,
+    "note": "candidates that returned 403 to an automated fetch are excluded and listed as unverified, never counted"
+  },
+  "counts": {
+    "thirdPartyCitingPages": 7,
+    "selfCitingPages": 0,
+    "acceptsReply": 0,
+    "withCorrectionNoticeNearQuote": 0,
+    "capabilityBuckets": {
+      "contact-only": 2,
+      "correction-policy": 1,
+      "comment-form": 2,
+      "none": 2
+    }
+  },
+  "unverified": [
+    {
+      "url": "https://peerj.com/articles/1364/",
+      "reason": "HTTP 403 to automated fetch; quotes the de Lacey study, not this record"
+    },
+    {
+      "url": "https://academic.oup.com/jrsssa/article/180/4/948/7068387",
+      "reason": "HTTP 403; search snippet quotes the result sentence"
+    },
+    {
+      "url": "https://www.chemistryviews.org/details/news/11272163/Room-Temperature_Superconductor_at_High_Pressures/",
+      "reason": "HTTP 403; belongs to the superconductor record, not this one"
+    }
+  ],
+  "noVerbatimMatch": [
+    {
+      "url": "https://www.theguardian.com/science/blog/2014/dec/10/science-health-news-hype-press-releases-universities",
+      "note": "paraphrases the result, no 8-word verbatim fragment"
+    },
+    {
+      "url": "https://www.vox.com/2014/12/10/7372921/health-journalism-science",
+      "note": "quotes a variant rendering of the conclusions, not a passage"
+    },
+    {
+      "url": "https://www.vox.com/2015/5/13/8591837/how-science-is-broken",
+      "note": "same"
+    },
+    {
+      "url": "https://researchtheheadlines.org/2014/12/19/lies-damned-lies-and-statistics-about-press-releases/",
+      "note": "paraphrases the numbers"
+    },
+    {
+      "url": "https://pocketbookuk.com/cancer-in-the-news-what-to-think-what-to-believe/",
+      "note": "paraphrases the numbers"
+    }
+  ],
+  "citing": [
+    {
+      "url": "https://www.eurekalert.org/news-releases/681104",
+      "origin": "https://www.eurekalert.org",
+      "recordId": "10.1136/bmj.g7015",
+      "selfCiting": false,
+      "relationship": "press-release",
+      "needlesMatched": ["p1"],
+      "matchedText": ". they found that 40% of press releases contained exaggerated advice, 33% contained exaggerated causal claims, and 36% contained exaggerated inference to humans from animal research, compared with the",
+      "statusCode": 200,
+      "fetchedAt": "2026-12-26T08:05:00.251Z",
+      "title": "Most exaggeration in health news is already present in academic press releases | EurekAlert!",
+      "publishedDate": "2014-12-09",
+      "acceptsReply": false,
+      "replyCapability": "contact-only",
+      "capabilityEvidence": "page exposes contact and feedback forms; GET /.well-known/stet-reply.json returned 404",
+      "hasCorrectionNotice": false,
+      "contentHash": "sha256:bb393de45ba265ae6e6e8d48f3c8278c"
+    },
+    {
+      "url": "https://www.sciencedaily.com/releases/2014/12/141210081011.htm",
+      "origin": "https://www.sciencedaily.com",
+      "recordId": "10.1136/bmj.g7015",
+      "selfCiting": false,
+      "relationship": "press-release-reprint",
+      "needlesMatched": ["p1"],
+      "matchedText": ". they found that 40% of press releases contained exaggerated advice, 33% contained exaggerated causal claims, and 36% contained exaggerated inference to humans from animal research, compared with the",
+      "statusCode": 200,
+      "fetchedAt": "2026-12-26T08:05:00.541Z",
+      "title": "Most exaggeration in health news is already present in academic press releases: Scientific community can improve the situation | ScienceDaily",
+      "publishedDate": "2014-12-12",
+      "acceptsReply": false,
+      "replyCapability": "contact-only",
+      "capabilityEvidence": "page exposes contact and feedback forms, no corrections vocabulary on the page; GET /.well-known/stet-reply.json returned 404",
+      "hasCorrectionNotice": false,
+      "contentHash": "sha256:57ec405530f99f4a880bf675c517f4cd"
+    },
+    {
+      "url": "https://medicalxpress.com/news/2014-12-exaggeration-health-news-academic.html",
+      "origin": "https://medicalxpress.com",
+      "recordId": "10.1136/bmj.g7015",
+      "selfCiting": false,
+      "relationship": "press-release-reprint",
+      "needlesMatched": ["p1"],
+      "matchedText": ". they found that 40% of press releases contained exaggerated advice, 33% contained exaggerated causal claims, and 36% contained exaggerated inference to humans from animal research, compared with the",
+      "statusCode": 200,
+      "fetchedAt": "2026-12-26T08:05:00.678Z",
+      "title": "Most exaggeration in health news is already present in academic press releases",
+      "publishedDate": "2014-12-12",
+      "acceptsReply": false,
+      "replyCapability": "correction-policy",
+      "capabilityEvidence": "page links a published corrections policy at https://sciencex.com/help/corrections/; GET /.well-known/stet-reply.json returned 404",
+      "hasCorrectionNotice": false,
+      "contentHash": "sha256:6a8cd2112e3bfbd9dcd5f607536bbc9b"
+    },
+    {
+      "url": "https://2020science.org/2014/12/10/scientist-seeking-publicity-accuracy-optional/",
+      "origin": "https://2020science.org",
+      "recordId": "10.1136/bmj.g7015",
+      "selfCiting": false,
+      "relationship": "independent-commentary",
+      "needlesMatched": ["p1"],
+      "matchedText": "ch. in the 462 press releases examined, 40% contained exaggerated advice, 33% contained exaggerated causal claims, and 36% exaggerated the relevance to humans of animal studies. the study also found t",
+      "statusCode": 200,
+      "fetchedAt": "2026-12-26T08:05:01.854Z",
+      "title": "Researchers should take more responsibility for exaggeration in press releases - 2020 SCIENCE ARCHIVE",
+      "publishedDate": "2014-12-10",
+      "acceptsReply": false,
+      "replyCapability": "comment-form",
+      "capabilityEvidence": "page carries a public comment form (WordPress); GET /.well-known/stet-reply.json returned 404",
+      "hasCorrectionNotice": false,
+      "contentHash": "sha256:0bbb2825757a471f3e001a57f1232e00"
+    },
+    {
+      "url": "https://www.futureofbeinghuman.com/p/researchers-should-take-more-responsibility-for-exaggeration-in-press-releases-5a4f90e080f9",
+      "origin": "https://www.futureofbeinghuman.com",
+      "recordId": "10.1136/bmj.g7015",
+      "selfCiting": false,
+      "relationship": "independent-commentary",
+      "needlesMatched": ["p1"],
+      "matchedText": "ch. in the 462 press releases examined, 40% contained exaggerated advice, 33% contained exaggerated causal claims, and 36% exaggerated the relevance to humans of animal studies. the study also found t",
+      "statusCode": 200,
+      "fetchedAt": "2026-12-26T08:05:01.933Z",
+      "title": "Researchers should take more responsibility for exaggeration in press releases",
+      "publishedDate": "2014-12-14",
+      "acceptsReply": false,
+      "replyCapability": "comment-form",
+      "capabilityEvidence": "page carries a public comment form (Substack); GET /.well-known/stet-reply.json returned 404",
+      "hasCorrectionNotice": false,
+      "contentHash": "sha256:f98deff2973fc45a2e4a047f346f18fe"
+    },
+    {
+      "url": "https://text.futureofbeinghuman.com/substack/researchers-should-take-more-responsibility-for-exaggeration-in-press-releases-5a4f90e080f9.html",
+      "origin": "https://text.futureofbeinghuman.com",
+      "recordId": "10.1136/bmj.g7015",
+      "selfCiting": false,
+      "relationship": "independent-commentary-mirror",
+      "needlesMatched": ["p1"],
+      "matchedText": "ch. in the 462 press releases examined, 40% contained exaggerated advice, 33% contained exaggerated causal claims, and 36% exaggerated the relevance to humans of animal studies. the study also found t",
+      "statusCode": 200,
+      "fetchedAt": "2026-12-26T08:05:02.258Z",
+      "title": "Researchers should take more responsibility for exaggeration in press releases — The Future of Being Human",
+      "publishedDate": "2014-12-14",
+      "acceptsReply": false,
+      "replyCapability": "none",
+      "capabilityEvidence": "not classified",
+      "hasCorrectionNotice": false,
+      "contentHash": "sha256:713f613ee3260210aa9285f1a4980ad6"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6149189/",
+      "origin": "https://pmc.ncbi.nlm.nih.gov",
+      "recordId": "10.1136/bmj.g7015",
+      "selfCiting": false,
+      "relationship": "academic-citation",
+      "needlesMatched": ["p1"],
+      "matchedText": "releases that contained exaggerations: 40% contained exaggerated advice, 33% contained exaggerated causal claims, and 36% contained exaggerated application of animal research to humans. surprisingly, ",
+      "statusCode": 200,
+      "fetchedAt": "2026-12-26T08:05:02.416Z",
+      "title": "Science communication in regenerative medicine: Implications for the role of academic society and science policy - PMC",
+      "publishedDate": "2017-12-06",
+      "acceptsReply": false,
+      "replyCapability": "none",
+      "capabilityEvidence": "no comment form, no corrections channel on the page; GET /.well-known/stet-reply.json returned 404",
+      "hasCorrectionNotice": false,
+      "contentHash": "sha256:5819a8554d2548b42efe7849eca5db19"
+    }
+  ]
+}
