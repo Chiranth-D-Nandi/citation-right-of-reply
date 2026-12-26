@@ -896,7 +896,7 @@ async function loadRelayReach() {
       return;
     }
     const updated = list.filter((e) => e.receipt?.outcome === "updated").length;
-    el.innerHTML = `<details><summary>Of the ${list.length} delivered relay record${list.length === 1 ? "" : "s"}, ${updated} updated.</summary><ul>${list.map((e) => `<li><code>${esc(e.receipt?.origin || "")}</code> · <strong>${esc(e.receipt?.outcome || "unknown")}</strong> · ${esc(e.receipt?.at || "")}</li>`).join("")}</ul></details>`;
+    el.innerHTML = `<details><summary>Of the ${list.length} page${list.length === 1 ? "" : "s"} that quoted this sentence, ${updated} updated.</summary><ul>${list.map((e) => `<li><code>${esc(e.receipt?.origin || "")}</code> · <strong>${esc(e.receipt?.outcome || "unknown")}</strong> · ${esc(e.receipt?.at || "")}</li>`).join("")}</ul></details>`;
     el.classList.remove("hidden");
   } catch {
     el.classList.add("hidden");

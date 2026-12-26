@@ -1,0 +1,79 @@
+﻿{
+  "url": "https://citation-right-of-reply-retraction.vercel.app/",
+  "check_version": "1.0.0",
+  "checked_at": "2026-12-26T07:32:41.352Z",
+  "result": "FAIL",
+  "retry": false,
+  "summary": "Result: FAIL (S1 site.url)",
+  "checks": [
+    {
+      "id": "site.url",
+      "code": "S1",
+      "title": "The URL leads to a published agent-manifest.json",
+      "spec": "§3.2, §3.3",
+      "basis": "spec",
+      "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1",
+      "status": "fail",
+      "findings": [
+        {
+          "status": "fail",
+          "message": "No agent-manifest.json found. Tried: https://citation-right-of-reply-retraction.vercel.app/agent-manifest.json (404, Vercel: NOT_FOUND). Give the folder that holds agent-manifest.json, or a network URL such as https://site.example/network_name."
+        }
+      ]
+    },
+    {
+      "id": "site.https",
+      "code": "S2",
+      "title": "The site uses HTTPS",
+      "spec": "§3.2, §3.3",
+      "basis": "spec",
+      "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s2",
+      "status": "pass",
+      "findings": [
+        {
+          "status": "pass",
+          "message": "Uses https."
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "url": "https://citation-right-of-reply-retraction.vercel.app/agent-manifest.json",
+      "requested": "https://citation-right-of-reply-retraction.vercel.app/agent-manifest.json",
+      "redirects": [],
+      "status": 404,
+      "error": null,
+      "second_client": false
+    },
+    {
+      "url": "https://citation-right-of-reply-retraction.vercel.app/",
+      "requested": "https://citation-right-of-reply-retraction.vercel.app/",
+      "redirects": [],
+      "status": 200,
+      "error": null,
+      "second_client": false
+    },
+    {
+      "url": "https://citation-right-of-reply-retraction.vercel.app/agents/agent-manifest.json",
+      "requested": "https://citation-right-of-reply-retraction.vercel.app/agents/agent-manifest.json",
+      "redirects": [],
+      "status": 404,
+      "error": null,
+      "second_client": false
+    },
+    {
+      "url": "https://citation-right-of-reply-retraction.vercel.app/agentic/agent-manifest.json",
+      "requested": "https://citation-right-of-reply-retraction.vercel.app/agentic/agent-manifest.json",
+      "redirects": [],
+      "status": 404,
+      "error": null,
+      "second_client": false
+    }
+  ],
+  "page": {
+    "ran": false,
+    "not_run": "files-only",
+    "not_run_detail": null
+  }
+}

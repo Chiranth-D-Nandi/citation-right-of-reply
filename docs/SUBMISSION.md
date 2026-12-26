@@ -75,9 +75,12 @@ HTML/CSS/JS, the unmodified reference runtime (`skills/agentify-website`), data-
 
 ## Shared with the community
 
-- **Published npm checker:** `https://www.npmjs.com/package/@chiranth_nandi/stet-check` (`0.2.3`, MIT, zero dependencies)
-- **Source origin scaffolder (source ready to publish):** `packages/create-stet-source/` (`@chiranth_nandi/create-stet-source`, MIT, zero dependencies)
+- **Live on npm (verified by `npm view`):** `https://www.npmjs.com/package/@chiranth_nandi/stet-check` (`0.2.3`, MIT, zero dependencies)
+- **Packaged and ready to publish (`npm pack --dry-run` verified):**
+  - `@chiranth_nandi/relay-scan` (`packages/relay-scan/`, `0.1.0`)
+  - `@chiranth_nandi/verify-slip` (`packages/verify-slip/`, `0.1.0`)
+  - `@chiranth_nandi/create-stet-source` (`packages/create-stet-source/`, `0.1.0`)
 - **Composite GitHub Action:** `Chiranth-D-Nandi/citation-right-of-reply` (`action.yml`, `.github/workflows/stet-check-action.yml`)
-- **Protocol specification:** `SPEC.md` and `scripts/stet-conformance.mjs`
+- **Protocol specification:** `SPEC.md` and official vendored `conformance/check_site.mjs`
 - **Upstream contribution plan:** [CONTRIBUTIONS.md](./CONTRIBUTIONS.md) (`#322`, `#63`, `#300`, `#281`, `#135`: ready for human review)
-- **Awesome-list PR / technical post:** Ready for human submission (include the documented `C21` miss and `PR05` false positive).
+- **Awesome-list PR / technical post:** Ready for human submission (include the documented `C21` miss).
