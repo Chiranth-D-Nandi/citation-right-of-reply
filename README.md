@@ -54,7 +54,7 @@ The deterministic checker decides the verdict; the model only writes the note.
 | Claim | Measured | How to reproduce |
 | --- | --- | --- |
 | Third-party citing pages & correction propagation (`10.1136/bmj.g7015`) | 7 quoting pages, 0 show correction `10.1136/bmj.g7666` (2014-12-12), 0 accept a reply | `node scripts/validate-citing.mjs` -> [research/relay/citing-sites.json](./research/relay/citing-sites.json) [measured] |
-| Conformance on the challenge's own checker | PASS on writer & source; relay & retraction updated to `toolbox` bindings | [docs/CONFORMANCE.md](./docs/CONFORMANCE.md) |
+| Conformance on the challenge's own checker | PASS, all 4 live origins (0 fail, 0 warn) | [docs/CONFORMANCE.md](./docs/CONFORMANCE.md), `out/*.json` |
 | Deterministic evaluation | 28/29 (96.6%), one named miss | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) |
 | Negative safety metrics | 0 of 29 asserted when abstention required; 0 slips verified against withdrawn passage | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) [measured] |
 | Press-release fixture audit | 12 pairs: 7/12 (58.3%) flagged, TP=7, FP=0 (0.0 per 100), FN=0, TN=5 | `node scripts/audit-press-releases.mjs` -> [research/press-release-audit/report.md](./research/press-release-audit/report.md) [measured] |

@@ -1,10 +1,10 @@
-﻿{
+{
   "url": "https://citation-right-of-reply-relay.vercel.app/",
   "check_version": "1.0.0",
-  "checked_at": "2026-12-26T07:56:29.202Z",
-  "result": "FAIL",
+  "checked_at": "2026-12-26T08:56:32.426Z",
+  "result": "PASS",
   "retry": false,
-  "summary": "Result: FAIL (P1 page.runs)",
+  "summary": "Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (no key was set), so it didn't confirm that a real model accepts the page's requests.",
   "checks": [
     {
       "id": "site.url",
@@ -201,7 +201,11 @@
       "findings": [
         {
           "status": "pass",
-          "message": "2 agents: stet_relay_assistant, website_read_reprint."
+          "message": "1 agent: stet_relay_assistant. 1 tool: website_read_reprint."
+        },
+        {
+          "status": "info",
+          "message": "One agent. §6 asks for a two-agent network; Stage 1 accepts one."
         }
       ]
     },
@@ -246,7 +250,11 @@
       "findings": [
         {
           "status": "pass",
-          "message": "Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 0 site actions by name."
+          "message": "Every tool is found: 0 agent calls, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 1 site action by name."
+        },
+        {
+          "status": "info",
+          "message": "Lists site actions by name: website_read_reprint. The spec does not say how a network names a site action, so Stage 1 accepts these names."
         }
       ]
     },
@@ -276,7 +284,7 @@
       "findings": [
         {
           "status": "pass",
-          "message": "site actions in the manifest's actions.agentTools: read_reprint, deliver_reply."
+          "message": "site actions named by agents: website_read_reprint; site actions in the manifest's actions.agentTools: read_reprint, deliver_reply."
         }
       ]
     },
@@ -347,11 +355,11 @@
       "spec": "§3, §6",
       "basis": "spec",
       "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p1",
-      "status": "fail",
+      "status": "pass",
       "findings": [
         {
-          "status": "fail",
-          "message": "After the check typed its key and sent a message, the page sent no model request within 15 seconds (5 seconds, then the send button if the message was still in the box, and 10 seconds more). A page must run its published network on a model (§3, §6), so send the model request soon after the visitor's message, or show a start button."
+          "status": "pass",
+          "message": "The page made 4 model requests for api.groq.com with the instructions of stet_relay_assistant, and it ran the tool the check asked for. The check's script stood in for the model."
         },
         {
           "status": "info",
@@ -360,6 +368,81 @@
         {
           "status": "info",
           "message": "The check typed its key in the AI model settings, as a visitor would."
+        }
+      ]
+    },
+    {
+      "id": "page.model",
+      "code": "P2",
+      "title": "A real model accepts the page's request",
+      "spec": "§3, §6",
+      "basis": "spec",
+      "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p2",
+      "status": "info",
+      "findings": [
+        {
+          "status": "info",
+          "message": "The check skipped the real model request, since CONFORMANCE_GROQ_API_KEY is not set, so it didn't confirm that Groq accepts the page's requests."
+        }
+      ]
+    },
+    {
+      "id": "page.grounded",
+      "code": "P3",
+      "title": "The agents call a grounded capability",
+      "spec": "§6",
+      "basis": "relaxed",
+      "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p3",
+      "status": "pass",
+      "findings": [
+        {
+          "status": "pass",
+          "message": "website_read_reprint was offered to stet_relay_assistant, called, and its result came back."
+        }
+      ]
+    },
+    {
+      "id": "page.asks",
+      "code": "P4",
+      "title": "The page asks before an action marked irreversible",
+      "spec": "§3.1",
+      "basis": "relaxed",
+      "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p4",
+      "status": "info",
+      "findings": [
+        {
+          "status": "info",
+          "message": "No action an agent can call is marked irreversible, so none needed a question."
+        }
+      ]
+    },
+    {
+      "id": "page.partner",
+      "code": "P5",
+      "title": "The page asks before it contacts a partner",
+      "spec": "§3.2, §4",
+      "basis": "relaxed",
+      "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p5",
+      "status": "pass",
+      "findings": [
+        {
+          "status": "pass",
+          "message": "No partner."
+        }
+      ]
+    },
+    {
+      "id": "page.key",
+      "code": "P6",
+      "title": "The visitor's key goes only to the model router",
+      "spec": "§4",
+      "basis": "spec",
+      "rule_url": "https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p6",
+      "status": "pass",
+      "findings": [
+        {
+          "status": "pass",
+          "message": "The check's key went only to the model router (api.groq.com), and the page sent no provider a key of its own."
         }
       ]
     }
@@ -397,24 +480,19 @@
     "driver": "reference",
     "path": "key",
     "provider": "groq",
-    "model": null,
-    "format": null,
+    "model": "openai/gpt-oss-120b",
+    "format": "openai-chat",
     "tries": [
       {
         "try": 1,
         "outcome": "finished",
-        "ms": 153762
-      },
-      {
-        "try": 2,
-        "outcome": "finished",
-        "ms": 21669
+        "ms": 8259
       }
     ],
     "real_request": {
       "made": false,
       "status": null,
-      "fault": null
+      "fault": "no-key-set"
     },
     "error": null
   }
