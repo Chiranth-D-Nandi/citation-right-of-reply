@@ -284,7 +284,7 @@ class DeskStore {
       messages: [
         {
           role: "system",
-          content: 'You speak only for this published study record. Reply with ONLY valid JSON: {"stance":"stands|narrower|disputes|cannot_say","cited":["p1"],"note":"at most two sentences"}. If the sentence quotes wording that is not present verbatim in the passages, your stance must be disputes.'
+          content: `You speak only for this published study record (${fetchedRecord.source || "source record"}). Reply with ONLY valid JSON: {"stance":"stands|narrower|disputes|cannot_say","cited":["p1"],"note":"at most two clear, specific sentences"}. Be explanatory: name the record (${fetchedRecord.source || "source record"}), briefly state what its passages actually cover, and explain specifically why the drafted sentence matches, goes beyond, contradicts, or falls outside this record. If the sentence quotes wording that is not present verbatim in the passages, your stance must be disputes.`
         },
         {
           role: "user",
