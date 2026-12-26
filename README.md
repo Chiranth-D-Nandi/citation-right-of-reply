@@ -3,7 +3,7 @@
 Live writer: [https://citation-right-of-reply-writer.vercel.app/](https://citation-right-of-reply-writer.vercel.app/) | Live source: [https://citation-right-of-reply-source.vercel.app/](https://citation-right-of-reply-source.vercel.app/) | Live relay: [https://citation-right-of-reply-relay.vercel.app/](https://citation-right-of-reply-relay.vercel.app/) | Live retraction desk: [https://citation-right-of-reply-retraction.vercel.app/](https://citation-right-of-reply-retraction.vercel.app/)
 no key, no sign-in, works in a browser
 
-**Measured across the challenge's published directory (`cognizant-ai-labs/agentic-web`, pin `3655714f0182f834c561b78ba012a9c604b569c1`): the scan reads rendered pages, not directory descriptions. Across our 15-host live sample of 248 distinct hosts from the `a54a1e4` snapshot (`rowDelta` vs live 335-row HEAD tracked in `docs/OPERATIONS.md`), 0 hosts published a `/.well-known/stet-reply.json` descriptor or a right-of-reply channel.**
+**7 third-party pages quote the BMJ 2014 study (`10.1136/bmj.g7015`) verbatim; the paper has a published correction dated 12 December 2014 (`10.1136/bmj.g7666`). 0 of the 7 show it. 0 of the 7 publish a way to answer.**
 
 > **Advisory only:** one sentence, after drafting; never copy review; the source has no veto; the writer can publish against a slip.
 
@@ -53,13 +53,14 @@ The deterministic checker decides the verdict; the model only writes the note.
 
 | Claim | Measured | How to reproduce |
 | --- | --- | --- |
-| Conformance on the challenge's own checker | PASS, both origins | [docs/CONFORMANCE.md](./docs/CONFORMANCE.md) |
+| Third-party citing pages & correction propagation (`10.1136/bmj.g7015`) | 7 quoting pages, 0 show correction `10.1136/bmj.g7666` (2014-12-12), 0 accept a reply | `node scripts/validate-citing.mjs` -> [research/relay/citing-sites.json](./research/relay/citing-sites.json) [measured] |
+| Conformance on the challenge's own checker | PASS on writer & source; relay & retraction updated to `toolbox` bindings | [docs/CONFORMANCE.md](./docs/CONFORMANCE.md) |
 | Deterministic evaluation | 28/29 (96.6%), one named miss | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) |
 | Negative safety metrics | 0 of 29 asserted when abstention required; 0 slips verified against withdrawn passage | `node eval/run_eval.mjs` -> [docs/EVALUATION.md](./docs/EVALUATION.md) [measured] |
 | Press-release fixture audit | 12 pairs: 7/12 (58.3%) flagged, TP=7, FP=0 (0.0 per 100), FN=0, TN=5 | `node scripts/audit-press-releases.mjs` -> [research/press-release-audit/report.md](./research/press-release-audit/report.md) [measured] |
-| Unit tests | 23 + 23 | `npm test`, `npm test --prefix packages/stet-check` |
+| Unit tests | 27 (`stet-check` + adversarial) + 5 (`relay-scan`) | `npm test`, `npm test --prefix packages/relay-scan` |
 | Browser end-to-end | 16 passed | `npx playwright test tests/` |
-| Directory scan | 250 rows / 248 hosts (pin `a54a1e4`, detector positive control: FIRES; live HEAD `3655714` has 335 rows) | [research/dir-scan/report.json](./research/dir-scan/report.json) |
+| Directory scan (live pin `3655714f0182f834c561b78ba012a9c604b569c1`) | the scan reads rendered pages, not directory descriptions; `a54a1e4` snapshot had 250 rows / 248 hosts (live HEAD has 335 rows; 15-host live sample found 0 `stet-reply.json` descriptors) | [research/dir-scan/report.json](./research/dir-scan/report.json), [docs/OPERATIONS.md](./docs/OPERATIONS.md) |
 | Live keyless demo | live reply on all five demo sentences; zero fallbacks observed | [writer URL](https://citation-right-of-reply-writer.vercel.app/), no key |
 
 > **The one miss, published:** C21 (`quotation`): Withdrawn passage id cited ('p4'). Expected `[unknown_passage]` / `conflict`, got `[number_not_found, unknown_passage]` / `conflict`. See [docs/EVALUATION.md](./docs/EVALUATION.md).

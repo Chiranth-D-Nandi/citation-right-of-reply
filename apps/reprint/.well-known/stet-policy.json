@@ -1,0 +1,8 @@
+{
+  "schema": "stet.policy/1",
+  "published": "2026-12-26",
+  "role": "reprint",
+  "acceptsReply": true,
+  "maxBytes": 32768,
+  "note": "Demo reprint origin run by Stet (not by medicalxpress.com). Accepts stet.reply/1 payloads via POST /api/deliver and exposes stored replies via GET /api/deliver."
+}

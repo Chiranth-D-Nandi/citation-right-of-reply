@@ -25,14 +25,7 @@
     },
     {
       "name": "website_lookup_doi",
-      "function": {
-        "description": "Looks up a DOI in Crossref updated-by.",
-        "parameters": {
-          "type": "object",
-          "properties": { "doi": { "type": "string" } },
-          "required": ["doi"]
-        }
-      }
+      "toolbox": "website_lookup_doi"
     }
   ]
 }

@@ -28,10 +28,7 @@
     },
     {
       "name": "website_read_reprint",
-      "function": {
-        "description": "Reads the reprinted sentence and its cited source URL.",
-        "parameters": { "type": "object", "properties": {} }
-      }
+      "toolbox": "website_read_reprint"
     }
   ]
 }
