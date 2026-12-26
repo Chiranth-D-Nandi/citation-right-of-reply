@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stet Reprint Desk : Origin C</title>
   <style>
-    :root { --paper:#FBF8F1; --paper-2:#F4EFE4; --ink:#14110F; --ink-2:#3F3832; --ink-3:#5B534C; --rule:#D9D2C3; --accent:#7A1B12; --serif:"Iowan Old Style",Georgia,serif; --sans:ui-sans-serif,Inter,Arial,sans-serif; --mono:ui-monospace,Consolas,monospace; }
+    :root { --paper:#FBF8F1; --paper-2:#F4EFE4; --ink:#14110F; --ink-2:#3F3832; --ink-3:#5B534C; --rule:#D9D2C3; --accent:#7A1B12; --ok:#1F5B3A; --serif:"Iowan Old Style",Georgia,serif; --sans:ui-sans-serif,Inter,Arial,sans-serif; --mono:ui-monospace,Consolas,monospace; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans); padding:24px; }
     .wrap { max-width:860px; margin:0 auto; }
@@ -15,6 +15,11 @@
     blockquote { margin:16px 0; padding:12px 16px; border-left:3px solid var(--accent); background:var(--paper-2); font:19px/1.55 var(--serif); }
     .meta { font:12.5px/1.5 var(--mono); color:var(--ink-3); }
     .reply { border-top:1px solid var(--rule); margin-top:20px; padding-top:16px; }
+    .card { border:1px solid var(--rule); background:var(--paper-2); border-radius:3px; padding:14px; margin-top:16px; }
+    textarea, select { width:100%; font:13.5px var(--sans); padding:8px 10px; border:1px solid var(--rule); border-radius:3px; background:var(--paper); color:var(--ink); margin-top:6px; }
+    button { margin-top:10px; font:500 14px var(--sans); padding:8px 14px; border-radius:3px; border:1px solid var(--accent); background:var(--accent); color:var(--paper); cursor:pointer; }
+    pre { font:12px/1.45 var(--mono); background:var(--paper); border:1px solid var(--rule); padding:10px; overflow:auto; margin-top:10px; }
+    .receipt-item { border-left:2px solid var(--ok); padding:6px 10px; margin:8px 0; background:var(--paper-2); font-size:13.5px; }
     a { color:var(--accent); }
   </style>
 </head>
@@ -22,10 +27,10 @@
   <div class="wrap">
     <header>
       <h1>Stet Reprint Desk · Origin C</h1>
-      <span class="meta"><a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./links.json">links.json</a></span>
+      <span class="meta"><a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./links.json">links.json</a> · <a href="./api/deliver">api/deliver</a></span>
     </header>
     <div class="banner" role="note">
-      A reprint used only to test propagation. Not a newsroom.
+      A reprint used only to test live propagation via <code>POST /api/deliver</code>. Not a newsroom.
     </div>
     <blockquote id="quoted-sentence">
       In 462 press releases on health related science, 40% contained exaggerated advice.
@@ -33,22 +38,87 @@
     <p class="meta">
       Source cited: <a id="source-url" href="https://doi.org/10.1136/bmj.g7015">https://doi.org/10.1136/bmj.g7015</a>
     </p>
+
+    <div class="card">
+      <div class="meta"><strong>LIVE DELIVERY ENDPOINT (POST /api/deliver)</strong></div>
+      <label for="stance-select" class="meta">Stance</label>
+      <select id="stance-select">
+        <option value="clarify">clarify</option>
+        <option value="disagree">disagree</option>
+        <option value="agree">agree</option>
+      </select>
+      <label for="reply-body" class="meta" style="display:block; margin-top:8px;">Source reply text</label>
+      <textarea id="reply-body" rows="2" placeholder="Write a live source reply to deliver to this reprint origin..."></textarea>
+      <button id="deliver-btn" type="button">Deliver reply live</button>
+      <pre id="receipt-out" style="display:none;"></pre>
+    </div>
+
     <section class="reply" aria-live="polite">
-      <div class="meta">PUBLISHED SOURCE REPLY</div>
-      <div id="relay-status" style="margin-top:6px;">No propagated reply published in this bundle yet.</div>
+      <div class="meta">LIVE DELIVERED RECEIPTS (FROM /api/deliver)</div>
+      <div id="relay-status" style="margin-top:6px;">Checking live receipts...</div>
     </section>
   </div>
   <script type="module">
-    const statusEl = document.querySelector("#relay-status");
-    try {
-      const res = await fetch("./receipt.json");
-      if (res.ok) {
-        const data = await res.json();
-        statusEl.textContent = `Reply propagated (${data.outcome}) at ${data.at}: ${data.detail || data.replyHash}`;
-      }
-    } catch {
-      // Static bundle without receipt stays explicit.
+    const $ = (s) => document.querySelector(s);
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
+
+    async function loadReceipts() {
+      const statusEl = $("#relay-status");
+      try {
+        const res = await fetch("./api/deliver", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data.receipts?.length) {
+          statusEl.textContent = "Endpoint is live. No replies delivered to this instance yet. Send one above.";
+          return;
+        }
+        statusEl.innerHTML = data.receipts.map((entry) => `
+          <div class="receipt-item">
+            <strong>${esc(entry.receipt.outcome.toUpperCase())}</strong> · <code>${esc(entry.receipt.replyHash.slice(0, 22))}…</code> · ${esc(entry.receipt.at)}<br>
+            <span>[${esc(entry.reply.stance)}] ${esc(entry.reply.body)}</span>
+          </div>
+        `).join("");
+      } catch (err) {
+        statusEl.textContent = `Could not load live receipts (${err.message}).`;
+      }
+    }
+
+    $("#deliver-btn").addEventListener("click", async () => {
+      const body = $("#reply-body").value.trim();
+      const stance = $("#stance-select").value;
+      const out = $("#receipt-out");
+      if (body.length < 5) {
+        out.style.display = "block";
+        out.textContent = "Please enter at least 5 characters.";
+        return;
+      }
+      $("#deliver-btn").disabled = true;
+      try {
+        const res = await fetch("./api/deliver", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            schema: "stet.deliver/1",
+            reply: { stance, body, sourceOrigin: "https://citation-right-of-reply-source.vercel.app" }
+          })
+        });
+        const receipt = await res.json();
+        out.style.display = "block";
+        out.textContent = JSON.stringify(receipt, null, 2);
+        $("#reply-body").value = "";
+        await loadReceipts();
+      } catch (err) {
+        out.style.display = "block";
+        out.textContent = `ERROR: ${err.message}`;
+      } finally {
+        $("#deliver-btn").disabled = false;
+      }
+    });
+
+    loadReceipts();
   </script>
 </body>
 </html>

@@ -689,6 +689,26 @@ async function main() {
     return out;
   }
 
+  $("#triage-add-direct-btn")?.addEventListener("click", () => {
+    const raw = ($("#triage-input")?.value || "").trim();
+    if (raw.length < 5) {
+      showError("Enter a sentence (at least 5 characters) before adding it to the draft.");
+      return;
+    }
+    const nextId = `s${Desk.sentences.length + 1}`;
+    Desk.sentences.push({
+      id: nextId,
+      paragraph: `¶${Desk.sentences.length + 1}`,
+      text: raw,
+      suggested: raw,
+      demoReply: { stance: "cannot_say", cited: [], note: "Custom sentence added live. Click Ask the source for a live reply." }
+    });
+    Desk.version += 1;
+    Desk.select(nextId);
+    $("#triage-input").value = "";
+    showQuiet(`Added ${nextId} to draft. Click Ask the source to check it live.`);
+  });
+
   // Draft triage: split pasted article into sentences and rank by attribution signals (G1)
   $("#triage-run-btn")?.addEventListener("click", () => {
     const raw = $("#triage-input")?.value || "";

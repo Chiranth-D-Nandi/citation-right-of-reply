@@ -1,8 +1,0 @@
-{
-  "schema": "stet.receipt/1",
-  "replyHash": "sha256:9f87bfa5cb422a67f325d7f5eb963c70c58b1ab67d456adfc6943246a8e9f839",
-  "origin": "https://citation-right-of-reply-writer.vercel.app",
-  "outcome": "updated",
-  "detail": "rendered in writer desk",
-  "at": "2026-12-25T16:12:39.613Z"
-}

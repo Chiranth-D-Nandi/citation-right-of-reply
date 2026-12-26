@@ -94,6 +94,38 @@ async function main() {
     Source.load(e.target.value);
   });
 
+  $("#check-crossref-btn")?.addEventListener("click", async () => {
+    const rec = Source.record;
+    const doi = rec?.meta?.doi;
+    const btn = $("#check-crossref-btn");
+    if (!doi || !btn) return;
+    btn.disabled = true;
+    btn.textContent = "Checking Crossref...";
+    try {
+      const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const msg = (await res.json()).message;
+      const updatedBy = msg["updated-by"] || [];
+      rec.meta.crossref = {
+        checkedAt: new Date().toISOString(),
+        updateTo: msg["update-to"] || [],
+        updatedBy: updatedBy.map((u) => ({
+          DOI: u.DOI || "",
+          type: u.type || "",
+          label: u.label || u.type || "",
+          source: u.source || ""
+        })),
+        type: msg.type || ""
+      };
+      Source.emit();
+      btn.textContent = `Crossref checked (${updatedBy.length} update${updatedBy.length === 1 ? "" : "s"})`;
+    } catch (err) {
+      btn.textContent = `Crossref error: ${err.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   $("#simulate-correction-btn")?.addEventListener("click", () => {
     Source.simulateCorrection();
   });
