@@ -1,0 +1,11 @@
+{
+  "schema": "stet.reply-endpoint/1",
+  "deliver": "/api/deliver",
+  "methods": ["POST", "GET"],
+  "contentTypes": ["application/json"],
+  "slipSchema": "stet.reply/1",
+  "receiptSchema": "stet.receipt/1",
+  "maxBytes": 32768,
+  "publicKey": "/.well-known/stet-key.json",
+  "policy": "/.well-known/stet-policy.json"
+}

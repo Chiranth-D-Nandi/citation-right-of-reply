@@ -1,0 +1,22 @@
+{
+  "name": "@chiranth_nandi/reply-endpoint",
+  "version": "0.1.0",
+  "description": "Portable Stet reply delivery handler (Ed25519 verification, deduplication, stet.receipt/1) and descriptor checker CLI.",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": { "access": "public" },
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "bin": {
+    "reply-endpoint-check": "./bin/reply-endpoint-check.js"
+  },
+  "files": [
+    "index.mjs",
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

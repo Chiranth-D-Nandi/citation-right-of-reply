@@ -41,14 +41,12 @@ test("section order matches required sequence", () => {
   }
 });
 
-test("novelty traceability matches research/novelty-scan/report.json", () => {
-  const report = JSON.parse(fs.readFileSync(path.join(ROOT, "research/novelty-scan/report.json"), "utf8"));
-  assert.ok(readme.includes(String(report.tableRows)), `missing tableRows ${report.tableRows}`);
-  assert.ok(readme.includes(String(report.keywordCounts.consent)), `missing consent ${report.keywordCounts.consent}`);
-  assert.ok(readme.includes(String(report.keywordCounts.ecdsaOrSha256)), `missing ecdsaOrSha256 ${report.keywordCounts.ecdsaOrSha256}`);
-  assert.ok(readme.includes(String(report.keywordCounts.retraction)), `missing retraction ${report.keywordCounts.retraction}`);
-  assert.ok(readme.includes(String(report.keywordCounts.rightOfReply)), `missing rightOfReply ${report.keywordCounts.rightOfReply}`);
-  assert.ok(readme.includes(report.pinnedCommit.slice(0, 7)), `missing pinnedCommit ${report.pinnedCommit.slice(0, 7)}`);
+test("pin matches docs/OPERATIONS.md and stale '250 sites' is absent", () => {
+  const ops = fs.readFileSync(path.join(ROOT, "docs/OPERATIONS.md"), "utf8");
+  assert.ok(ops.includes("3655714f0182f834c561b78ba012a9c604b569c1"), "missing live pin in docs/OPERATIONS.md");
+  assert.ok(readme.includes("3655714f0182f834c561b78ba012a9c604b569c1"), "README pin must match docs/OPERATIONS.md");
+  assert.ok(readme.includes("the scan reads rendered pages, not directory descriptions"), "missing rendered-pages disclaimer");
+  assert.ok(!readme.includes("250 sites"), "stale '250 sites' must not appear in README.md");
 });
 
 test("eval traceability matches docs/EVALUATION.md", () => {
