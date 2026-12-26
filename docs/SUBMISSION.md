@@ -76,10 +76,13 @@ HTML/CSS/JS, the unmodified reference runtime (`skills/agentify-website`), data-
 ## Shared with the community
 
 - **Live on npm (verified by `npm view`):** `https://www.npmjs.com/package/@chiranth_nandi/stet-check` (`0.2.3`, MIT, zero dependencies)
-- **Packaged and ready to publish (`npm pack --dry-run` verified):**
-  - `@chiranth_nandi/relay-scan` (`packages/relay-scan/`, `0.1.0`)
-  - `@chiranth_nandi/verify-slip` (`packages/verify-slip/`, `0.1.0`)
-  - `@chiranth_nandi/create-stet-source` (`packages/create-stet-source/`, `0.1.0`)
+- **Ready to publish (3 standalone tools, `npm pack --dry-run` verified):**
+  - `@chiranth_nandi/reply-endpoint` (`packages/reply-endpoint/`, `0.1.0`) : portable reply delivery handler and `reply-endpoint-check` CLI
+  - `@chiranth_nandi/verify-slip` (`packages/verify-slip/`, `0.1.0`) : offline receipt verifier CLI
+  - `@chiranth_nandi/create-stet-source` (`packages/create-stet-source/`, `0.1.0`) : scaffold a conformant source origin
+- **Held before publishing:** `@chiranth_nandi/relay-scan` (`packages/relay-scan/`, `0.1.0`) until its matcher uses fragment matching, a local-window correction-notice check, and the `replyCapability` probe so it matches `research/relay/citing-sites.json`
+- **Internal only (`private: true`, not published):** `@chiranth_nandi/stet-contracts` (`packages/contracts/`) and `@chiranth_nandi/outbound-gate` (`packages/outbound-gate/`)
+- **One-line judge check:** `npx @chiranth_nandi/reply-endpoint-check https://example.org` tells you whether any page in the network can accept a reply. Today, for the 7 pages that quote `10.1136/bmj.g7015` verbatim, it says no.
 - **Composite GitHub Action:** `Chiranth-D-Nandi/citation-right-of-reply` (`action.yml`, `.github/workflows/stet-check-action.yml`)
 - **Protocol specification:** `SPEC.md` and official vendored `conformance/check_site.mjs`
 - **Upstream contribution plan:** [CONTRIBUTIONS.md](./CONTRIBUTIONS.md) (`#322`, `#63`, `#300`, `#281`, `#135`: ready for human review)
