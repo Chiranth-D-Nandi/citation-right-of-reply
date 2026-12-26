@@ -57,6 +57,17 @@
       <div class="meta">LIVE DELIVERED RECEIPTS (FROM /api/deliver)</div>
       <div id="relay-status" style="margin-top:6px;">Checking live receipts...</div>
     </section>
+
+    <section id="assistant" class="reply" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" style="font-size:16px; margin:0 0 6px;">Ask the Reprint Desk</h2>
+      <p class="meta" id="assistant-status" role="status">Connecting assistant...</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
   </div>
   <script type="module">
     const $ = (s) => document.querySelector(s);
@@ -119,6 +130,17 @@
     });
 
     loadReceipts();
+    try {
+      const { boot } = await import("./runtime/index.js");
+      const siteBase = new URL("./", import.meta.url).href;
+      await boot("#agent-app", {
+        originUrl: siteBase,
+        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href
+      });
+      $("#assistant-status").textContent = "Reprint desk assistant connected.";
+    } catch (err) {
+      $("#assistant-status").textContent = `Assistant unavailable: ${err.message}`;
+    }
   </script>
 </body>
 </html>

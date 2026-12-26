@@ -21,7 +21,7 @@ jobs:
       - name: Check committed conformance reports contain zero fail entries
         run: |
           if ls out/*.json results/*.json >/dev/null 2>&1; then
-            if grep -l '"severity": *"fail"' out/*.json results/*.json; then
+            if grep -l '"status": *"fail"' out/*.json results/*.json; then
               echo "Conformance FAIL entries found"
               exit 1
             fi

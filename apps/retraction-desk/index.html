@@ -43,6 +43,17 @@
       <pre id="out"></pre>
     </div>
     <p class="note">Coverage limits: database lags publication, corrections and expressions of concern are less complete than retractions, papers without DOIs are invisible, and papers under investigation answer <em>not retracted</em>.</p>
+
+    <section id="assistant" style="border-top:1px solid var(--rule); margin-top:20px; padding-top:16px;" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" style="font-size:16px; margin:0 0 6px;">Ask the Retraction Desk</h2>
+      <p class="note" id="assistant-status" role="status">Connecting assistant...</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
   </div>
   <script type="module">
     const $ = (s) => document.querySelector(s);
@@ -73,6 +84,17 @@
       }
     });
     loadFixture();
+    try {
+      const { boot } = await import("./runtime/index.js");
+      const siteBase = new URL("./", import.meta.url).href;
+      await boot("#agent-app", {
+        originUrl: siteBase,
+        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href
+      });
+      $("#assistant-status").textContent = "Retraction desk assistant connected.";
+    } catch (err) {
+      $("#assistant-status").textContent = `Assistant unavailable: ${err.message}`;
+    }
   </script>
 </body>
 </html>

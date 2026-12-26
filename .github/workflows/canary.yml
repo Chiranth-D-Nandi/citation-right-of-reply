@@ -52,9 +52,10 @@ jobs:
       - name: Run official conformance checker (files-only) on Writer and Source
         run: |
           set -e
-          node conformance/check_site.mjs https://citation-right-of-reply-writer.vercel.app/ --files-only --json out/canary-writer.json
-          node conformance/check_site.mjs https://citation-right-of-reply-source.vercel.app/ --files-only --json out/canary-source.json
-          ! grep -q '"severity": *"fail"' out/canary-writer.json out/canary-source.json
+          mkdir -p out
+          node conformance/check_site.mjs https://citation-right-of-reply-writer.vercel.app/ --files-only --json > out/canary-writer.json
+          node conformance/check_site.mjs https://citation-right-of-reply-source.vercel.app/ --files-only --json > out/canary-source.json
+          ! grep -q '"status": *"fail"' out/canary-writer.json out/canary-source.json
 
       - name: Open issue on failure
         if: failure()
