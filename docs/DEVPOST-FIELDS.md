@@ -33,6 +33,8 @@ Publishing additional real publisher records, extending `stet-conformance` adopt
 
 - **Writer (Origin A):** `https://citation-right-of-reply-writer.vercel.app/`
 - **Source (Origin B, demonstration record):** `https://citation-right-of-reply-source.vercel.app/`
+- **Reprint / Relay (Origin C):** `https://citation-right-of-reply-relay.vercel.app/`
+- **Retraction Desk (real Crossref `updated-by` data):** `https://citation-right-of-reply-retraction.vercel.app/`
 - **GitHub Repository:** `https://github.com/Chiranth-D-Nandi/citation-right-of-reply`
 - **npm Package:** `https://www.npmjs.com/package/@chiranth_nandi/stet-check`
 - **Demo Video (Public YouTube, < 120s):** PENDING (record from `docs/VIDEO-FINAL.md`)

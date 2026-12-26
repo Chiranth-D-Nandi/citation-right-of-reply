@@ -23,9 +23,13 @@ jobs:
           set -e
           W=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-writer.vercel.app/)
           S=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-source.vercel.app/)
-          echo "writer=$W source=$S"
+          R=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-relay.vercel.app/)
+          D=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-retraction.vercel.app/)
+          echo "writer=$W source=$S relay=$R retraction=$D"
           test "$W" = "200"
           test "$S" = "200"
+          test "$R" = "200"
+          test "$D" = "200"
 
       - name: Check keyless /api/route returns HTTP 200 completion
         run: |
