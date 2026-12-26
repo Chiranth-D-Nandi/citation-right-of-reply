@@ -880,6 +880,27 @@ async function main() {
 
   await bootRuntime();
   watchExternalArrows(document.querySelector("#agent-app"));
+  loadRelayReach();
+}
+
+async function loadRelayReach() {
+  const el = document.querySelector("#relay-reach");
+  if (!el) return;
+  try {
+    const res = await fetch("https://citation-right-of-reply-relay.vercel.app/api/deliver", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = Array.isArray(data.receipts) ? data.receipts : [];
+    if (!list.length) {
+      el.classList.add("hidden");
+      return;
+    }
+    const updated = list.filter((e) => e.receipt?.outcome === "updated").length;
+    el.innerHTML = `<details><summary>Of the ${list.length} delivered relay record${list.length === 1 ? "" : "s"}, ${updated} updated.</summary><ul>${list.map((e) => `<li><code>${esc(e.receipt?.origin || "")}</code> · <strong>${esc(e.receipt?.outcome || "unknown")}</strong> · ${esc(e.receipt?.at || "")}</li>`).join("")}</ul></details>`;
+    el.classList.remove("hidden");
+  } catch {
+    el.classList.add("hidden");
+  }
 }
 
 function makeExtIcon() {

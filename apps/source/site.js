@@ -126,6 +126,35 @@ async function main() {
     }
   });
 
+  $("#relay-reply-btn")?.addEventListener("click", async () => {
+    const out = $("#relay-results");
+    if (!out) return;
+    out.classList.remove("hidden");
+    out.textContent = "Checking citing pages in the network...";
+    const relayOrigin = "https://citation-right-of-reply-relay.vercel.app";
+    const t0 = Date.now();
+    try {
+      const res = await fetch(`${relayOrigin}/api/deliver`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          schema: "stet.deliver/1",
+          reply: {
+            stance: "clarify",
+            body: `Record v${Source.record?.version ?? 4} (${Source.record?.source || "source record"}) live relay update.`,
+            sourceOrigin: window.location.origin
+          }
+        })
+      });
+      const ms = Date.now() - t0;
+      const receipt = await res.json();
+      const shortHash = String(receipt.replyHash || "").slice(0, 12);
+      out.innerHTML = `<div><strong>Relay delivery complete:</strong> <code>${esc(relayOrigin)}</code> · <strong>${esc(receipt.outcome || "refused")}</strong> · ${ms}ms · <code>${esc(shortHash)}</code></div>`;
+    } catch (err) {
+      out.textContent = `No page in the network answered (${err.message}).`;
+    }
+  });
+
   $("#simulate-correction-btn")?.addEventListener("click", () => {
     Source.simulateCorrection();
   });
