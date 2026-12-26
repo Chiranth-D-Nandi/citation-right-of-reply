@@ -275,6 +275,69 @@ a {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--paper-2);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reply-box.fresh {
+  border-color: var(--accent);
+  border-left: 4px solid var(--accent);
+  background: #F9EFEA;
+  box-shadow: 0 0 0 2px rgba(140, 47, 30, 0.14);
+  animation: stet-reply-pulse 1.8s ease-in-out 3;
+}
+
+@keyframes stet-reply-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(140, 47, 30, 0.14); }
+  50% { box-shadow: 0 0 0 5px rgba(140, 47, 30, 0.26); }
+}
+
+.new-reply-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* Floating reply arrival toast (60s duration) */
+.reply-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 950;
+  max-width: 380px;
+  width: calc(100vw - 40px);
+  padding: 14px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule-2);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(20, 17, 15, 0.18);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reply-toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reply-toast-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 .reply-note {

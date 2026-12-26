@@ -42,6 +42,56 @@ function showError(msg) {
   el.classList.remove("hidden");
 }
 
+let freshReplyId = null;
+let freshReplyTimer = null;
+let replyToastTimer = null;
+
+function highlightFreshReply(sentenceId, stance, out) {
+  freshReplyId = sentenceId;
+  if (freshReplyTimer) clearTimeout(freshReplyTimer);
+  freshReplyTimer = setTimeout(() => {
+    freshReplyId = null;
+    document.querySelectorAll(".reply-box.fresh").forEach((el) => el.classList.remove("fresh"));
+    document.querySelectorAll(".new-reply-pill").forEach((el) => el.remove());
+  }, 60_000);
+
+  render();
+
+  const card = document.querySelector(`[data-select='${sentenceId}'] .reply-box`) || document.querySelector(`[data-select='${sentenceId}']`);
+  if (card) {
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  let toast = document.getElementById("reply-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "reply-toast";
+    toast.className = "reply-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `
+    <div class="reply-toast-head">
+      <strong>New reply for ${esc(sentenceId)}</strong>
+      <button type="button" class="ghost" id="reply-toast-close" aria-label="Dismiss notification" style="min-height:26px; padding:2px 8px;">×</button>
+    </div>
+    <div>Source: <strong>${esc(String(stance || "").toUpperCase())}</strong> · Outcome: <strong>${esc(String(out || "").toUpperCase())}</strong></div>
+    <div class="reply-toast-actions">
+      <button type="button" class="primary" id="reply-toast-jump" style="min-height:32px; padding:4px 10px; font-size:13px;">Jump to reply</button>
+    </div>
+  `;
+  toast.classList.remove("hidden");
+  toast.querySelector("#reply-toast-close")?.addEventListener("click", () => toast.classList.add("hidden"));
+  toast.querySelector("#reply-toast-jump")?.addEventListener("click", () => {
+    const target = document.querySelector(`[data-select='${sentenceId}'] .reply-box`) || document.querySelector(`[data-select='${sentenceId}']`);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  if (replyToastTimer) clearTimeout(replyToastTimer);
+  replyToastTimer = setTimeout(() => toast.classList.add("hidden"), 60_000);
+}
+
 function showQuiet(msg) {
   const el = $("#quiet-banner");
   if (!el) return;
@@ -278,8 +328,8 @@ function render() {
           </div>
           <p class="sentence-prose">${esc(s.text)}</p>
           ${noteText ? `
-            <div class="reply-box">
-              <div class="meta-label">${esc(replyLabel)}</div>
+            <div class="reply-box ${freshReplyId === s.id ? "fresh" : ""}">
+              <div class="meta-label">${esc(replyLabel)}${freshReplyId === s.id ? `<span class="new-reply-pill">New reply</span>` : ""}</div>
               <p class="reply-note">${esc(noteText)}</p>
               ${citedList?.length ? `<p class="para-id reply-citations" style="margin:6px 0 0;">Cited passages: ${citedList.map((id) => `<a href="#passage-${esc(id)}" data-passage-link="${esc(id)}" aria-label="Jump to passage ${esc(id)}">${esc(id)}</a>`).join(", ")}</p>` : ""}
               ${s.hostile ? `<p class="para-id" style="margin-top:6px;"><strong>Instruction-like text in the reply was kept as text and not followed.</strong> Note truncated to 2 sentences / 600 characters; control characters stripped.</p>` : ""}
@@ -483,6 +533,7 @@ async function handleAsk(sentenceId) {
     showError(res.reason);
     return;
   }
+  highlightFreshReply(sentenceId, res.pending.stance, res.pending.outcome);
   if (res.pending.outcome === "no_reply") {
     showError("NO REPLY: the source desk did not respond. Silence never counts as approval.");
   } else if (res.pending.sourceMode === "live_guard") {
