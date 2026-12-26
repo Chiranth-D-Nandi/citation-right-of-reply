@@ -1,9 +1,10 @@
 {
-  "scannedAt": "2026-12-25T16:12:39.196Z",
+  "scannedAt": "2026-12-26T07:19:59.985Z",
   "pinnedCommit": "a54a1e4",
   "sourceFile": "vendor/agentic-web/docs/agentic_websites.md",
   "tableRows": 250,
   "distinctHosts": 248,
+  "detectorPositiveControl": true,
   "keywordCounts": {
     "consent": 102,
     "signing": 86,

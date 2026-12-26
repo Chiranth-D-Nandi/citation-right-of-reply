@@ -33,6 +33,9 @@ const consent = tableRows.filter((l) => /consent/i.test(l)).length;
 const signing = tableRows.filter((l) => /ecdsa|sha-?256|sign/i.test(l)).length;
 const retraction = tableRows.filter((l) => /retract/i.test(l)).length;
 const rightOfReply = tableRows.filter((l) => /right[- ]of[- ]reply/i.test(l)).length;
+const positiveControlFile = path.join(ROOT, "apps/writer/index.html");
+const positiveControlFires = fs.existsSync(positiveControlFile)
+  && /right[- ]of[- ]reply/i.test(fs.readFileSync(positiveControlFile, "utf8"));
 const ts = new Date().toISOString();
 
 const report = {
@@ -41,6 +44,7 @@ const report = {
   sourceFile: "vendor/agentic-web/docs/agentic_websites.md",
   tableRows: tableRows.length,
   distinctHosts: hosts.size,
+  detectorPositiveControl: positiveControlFires,
   keywordCounts: { consent, signing, retraction, rightOfReply }
 };
 
@@ -58,6 +62,7 @@ fs.writeFileSync(outMd, [
   `- **signing (ecdsa/sha256/sign):** ${signing}`,
   `- **retraction:** ${retraction}`,
   `- **right of reply:** ${rightOfReply}`,
+  `- **Detector positive control (` + "`apps/writer/index.html`" + `):** ${positiveControlFires ? "FIRES" : "FAILED"}`,
   "",
   "Detector check: `apps/writer/index.html` matches right-of-reply terminology, confirming the regex fires on positive examples."
 ].join("\n") + "\n");

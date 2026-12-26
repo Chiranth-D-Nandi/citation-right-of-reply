@@ -13,9 +13,9 @@
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "check:sync": "node scripts/check-sync.mjs",
-    "test": "node --test tests/unit.test.mjs tests/adversarial.test.mjs",
+    "test": "node --test packages/stet-check/test/unit.test.mjs tests/adversarial.test.mjs",
     "eval": "node eval/run_eval.mjs",
-    "verify": "node scripts/build.mjs && node scripts/check-sync.mjs && node --test tests/unit.test.mjs tests/adversarial.test.mjs && node eval/run_eval.mjs"
+    "verify": "node scripts/build.mjs && node scripts/check-sync.mjs && node --test packages/stet-check/test/unit.test.mjs tests/adversarial.test.mjs && node eval/run_eval.mjs"
   },
   "engines": {
     "node": ">=20"

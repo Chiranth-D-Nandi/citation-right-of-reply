@@ -1,6 +1,6 @@
 # Stet : a right-of-reply desk for the source of a sentence
 
-Live writer: [https://citation-right-of-reply-writer.vercel.app/](https://citation-right-of-reply-writer.vercel.app/) | Live source: [https://citation-right-of-reply-source.vercel.app/](https://citation-right-of-reply-source.vercel.app/)
+Live writer: [https://citation-right-of-reply-writer.vercel.app/](https://citation-right-of-reply-writer.vercel.app/) | Live source: [https://citation-right-of-reply-source.vercel.app/](https://citation-right-of-reply-source.vercel.app/) | Live relay: [https://citation-right-of-reply-relay.vercel.app/](https://citation-right-of-reply-relay.vercel.app/) | Live retraction desk: [https://citation-right-of-reply-retraction.vercel.app/](https://citation-right-of-reply-retraction.vercel.app/)
 no key, no sign-in, works in a browser
 
 **Of the 250 sites in the challenge's own published directory (pinned a54a1e4), the words "right of reply" appear in 0; 102 mention consent, 68 mention signing, and 1 handles retraction. None gives the source a way to answer for one specific sentence. Stet is that reply.**

@@ -6,11 +6,11 @@
   "stance": "clarify",
   "body": "Passage p1 reports 40% exaggerated advice in an observational sample of 462 UK university press releases.",
   "sourceOrigin": "https://citation-right-of-reply-source.vercel.app",
-  "createdAt": "2026-12-25T16:12:39.613Z",
+  "createdAt": "2026-12-26T07:20:00.158Z",
   "supersedes": null,
   "signature": {
     "alg": "Ed25519",
-    "keyId": "stet-demo-ed25519-1",
-    "sig": "OZ8h2aAmqS0RDBrjzHxXngFd1NxIgRRtiEAyjtW1YfwgbDINPTExNsaTEGmBiRd_rkB2nP3hjoxK5UxfmW5VDg"
+    "keyId": "stet-relay-ed25519-1",
+    "sig": "IyLSZ1If9-0jX6tu92uQKj7BtLRFK6xG2iLL558sPVGMTROWRpCvWhB2NPjIFZJu9Q1ZTts-mp54i1CjcimKCA"
   }
 }

@@ -1,27 +1,10 @@
 {
   "pinnedCommit": "a54a1e4",
-  "scannedAt": "2026-12-25T16:12:39.433Z",
-  "dryRun": false,
-  "needles": [
-    "10.1136/bmj.g7015",
-    "in 462 press releases on health related science,",
-    "when press releases contained such exaggeration,",
-    "odds ratios for each category of analysis were 6",
-    "the odds of exaggeration in news were substantia"
-  ],
-  "directoryRows": 579,
-  "hosts": 248,
-  "citing": [
-    {
-      "origin": "apps/relay/index.html",
-      "url": "apps/relay/index.html",
-      "needlesMatched": [
-        "10.1136/bmj.g7015",
-        "in 462 press releases on health related science,"
-      ],
-      "hasCorrectionNotice": false,
-      "status": 200,
-      "fetchedAt": "2026-12-25T16:12:39.427Z"
-    }
-  ]
+  "scannedAt": "2026-12-26T07:20:37.260Z",
+  "mode": "live",
+  "directoryRows": 250,
+  "distinctHosts": 248,
+  "hostsAttempted": 15,
+  "hostsAnswering": 15,
+  "citing": []
 }

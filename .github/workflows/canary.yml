@@ -49,11 +49,12 @@ jobs:
           cd "$TMP"
           npx -y @chiranth_nandi/stet-check --help | grep -q "stet-check verify"
 
-      - name: Run Stet protocol conformance on both live origins
+      - name: Run official conformance checker (files-only) on Writer and Source
         run: |
           set -e
-          node scripts/stet-conformance.mjs https://citation-right-of-reply-writer.vercel.app --role=writer
-          node scripts/stet-conformance.mjs https://citation-right-of-reply-source.vercel.app --role=source
+          node conformance/check_site.mjs https://citation-right-of-reply-writer.vercel.app/ --files-only --json out/canary-writer.json
+          node conformance/check_site.mjs https://citation-right-of-reply-source.vercel.app/ --files-only --json out/canary-source.json
+          ! grep -q '"severity": *"fail"' out/canary-writer.json out/canary-source.json
 
       - name: Open issue on failure
         if: failure()

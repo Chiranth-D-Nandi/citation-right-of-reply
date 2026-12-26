@@ -1,26 +1,13 @@
 [
   {
     "schema": "stet.receipt/1",
-    "replyHash": "sha256:9f87bfa5cb422a67f325d7f5eb963c70c58b1ab67d456adfc6943246a8e9f839",
-    "origin": "https://citation-right-of-reply-writer.vercel.app",
+    "replyHash": "sha256:0a7f3365cc3ad88d34f42dfba905053b1e29a7532399f989f603f9ea8277afbe",
+    "origin": "https://citation-right-of-reply-relay.vercel.app",
     "outcome": "updated",
-    "detail": "rendered in writer desk",
-    "at": "2026-12-25T16:12:39.613Z"
-  },
-  {
-    "schema": "stet.receipt/1",
-    "replyHash": "sha256:9f87bfa5cb422a67f325d7f5eb963c70c58b1ab67d456adfc6943246a8e9f839",
-    "origin": "https://citation-right-of-reply-source.vercel.app",
-    "outcome": "updated",
-    "detail": "published in source record",
-    "at": "2026-12-25T16:12:39.613Z"
-  },
-  {
-    "schema": "stet.receipt/1",
-    "replyHash": "sha256:9f87bfa5cb422a67f325d7f5eb963c70c58b1ab67d456adfc6943246a8e9f839",
-    "origin": "http://127.0.0.1:8082",
-    "outcome": "refused",
-    "detail": "static origin: reply not present in published bundle",
-    "at": "2026-12-25T16:12:39.613Z"
+    "detail": "Live delivery accepted (clarify): Passage p1 reports 40% exaggerated advice in an observational sample of 462 UK university press releases.",
+    "at": "2026-12-26T07:20:01.875Z",
+    "responseHash": "sha256:d312ce5eb7695a5dab704207299d10538d490c4d99c74b255d4315f4a7d0f3af",
+    "ms": 1260,
+    "verifiedRendered": true
   }
 ]

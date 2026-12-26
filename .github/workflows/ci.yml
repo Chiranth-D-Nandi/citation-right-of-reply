@@ -13,15 +13,25 @@ jobs:
       - run: node scripts/build.mjs
       - run: node scripts/check-sync.mjs
       - run: npm test --prefix packages/stet-check
-      - run: node --test tests/unit.test.mjs tests/adversarial.test.mjs
+      - run: node --test tests/adversarial.test.mjs
+      - run: node --test packages/outbound-gate/test/gate.test.mjs
       - run: node eval/run_eval.mjs
+      - run: node eval/run_adversarial.mjs
       - run: node --test tests/readme.test.mjs
+      - name: Check committed conformance reports contain zero fail entries
+        run: |
+          if ls out/*.json results/*.json >/dev/null 2>&1; then
+            if grep -l '"severity": *"fail"' out/*.json results/*.json; then
+              echo "Conformance FAIL entries found"
+              exit 1
+            fi
+          fi
       - run: npx playwright install --with-deps chromium
       - run: |
           node scripts/serve.mjs &
           SERVER_PID=$!
           sleep 2
-          npx playwright test tests/ --reporter=line
+          npx playwright test --reporter=line
           STATUS=$?
           kill $SERVER_PID || true
           exit $STATUS

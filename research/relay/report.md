@@ -1,13 +1,12 @@
 # Stet Relay Scan Report
-
-- **Timestamp (UTC):** 2026-12-25T16:12:39.433Z
+- **Timestamp (UTC):** 2026-12-26T07:20:37.260Z
 - **Pinned commit:** `a54a1e4`
-- **Duration:** 47 ms
-- **Mode:** local-bundle scan
-- **Directory URLs parsed:** 579
+- **Duration:** 5200 ms
+- **Directory rows:** 250
 - **Distinct hosts:** 248
-- **External hosts answering:** 0 (use live crawl flags for network probing)
-- **Citing pages found:** 1
-- **Pages with correction notice:** 0
-
+- **Hosts attempted:** 15
+- **Hosts answering:** 15
+- **Citing pages found:** 0
+- **Pages with a correction notice:** 0
+citing: 0 (a zero result is a valid result).
 This is a scan of published pages, not a legal analysis.

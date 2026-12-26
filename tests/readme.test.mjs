@@ -7,10 +7,19 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 const lines = readme.split(/\r?\n/);
 
-test("hero order: both live URLs and advisory-only sentence in first 12 lines", () => {
+test("hero order: all four live URLs and advisory-only sentence in first 12 lines", () => {
   const hero = lines.slice(0, 12).join("\n");
-  assert.ok(hero.includes("https://citation-right-of-reply-writer.vercel.app/"), "missing writer URL in hero");
-  assert.ok(hero.includes("https://citation-right-of-reply-source.vercel.app/"), "missing source URL in hero");
+  const urls = [
+    "https://citation-right-of-reply-writer.vercel.app/",
+    "https://citation-right-of-reply-source.vercel.app/",
+    "https://citation-right-of-reply-relay.vercel.app/",
+    "https://citation-right-of-reply-retraction.vercel.app/"
+  ];
+  const canary = fs.readFileSync(path.join(ROOT, ".github/workflows/canary.yml"), "utf8");
+  for (const u of urls) {
+    assert.ok(hero.includes(u), `missing URL in hero: ${u}`);
+    assert.ok(canary.includes(u), `missing URL in canary.yml: ${u}`);
+  }
   assert.ok(hero.includes("> **Advisory only:**"), "missing advisory-only sentence in hero");
 });
 
