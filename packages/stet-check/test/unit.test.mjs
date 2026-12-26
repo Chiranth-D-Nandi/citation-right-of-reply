@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  canonical,
   OutboundGate,
   checkSentence,
   outcome,
@@ -308,4 +309,28 @@ test("verbatim quotation of 15+ chars carries population and skips population_mi
   const paraphrase = "The authors said exaggeration was much higher when university announcements were overstated.";
   const r2 = checkSentence(paraphrase, rec, ["p4"]);
   assert.ok(r2.issues.some((i) => i.code === "population_missing"));
+});
+
+test("canonical is single-source across stet-check and contracts and verifies Ed25519 signatures on identical bytes", async () => {
+  const { canonical: contractsCanonical } = await import("../../contracts/canonical.mjs");
+  assert.equal(contractsCanonical, canonical);
+
+  const pair = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+  const nfcText = "caf\u00e9";
+  const nfdText = "cafe\u0301";
+  const signPayload = { schema: "stet.reply/1", note: nfcText, nested: { b: 2, a: 1 } };
+  const signBytes = new TextEncoder().encode(canonical(signPayload));
+  const sig = await crypto.subtle.sign({ name: "Ed25519" }, pair.privateKey, signBytes);
+
+  // Shuffled key order and NFD-decomposed Unicode must produce identical bytes on verify side
+  const verifyPayload = { nested: { a: 1, b: 2 }, note: nfdText, schema: "stet.reply/1" };
+  const verifyBytes = new TextEncoder().encode(contractsCanonical(verifyPayload));
+  assert.deepEqual(verifyBytes, signBytes);
+  const ok = await crypto.subtle.verify({ name: "Ed25519" }, pair.publicKey, sig, verifyBytes);
+  assert.equal(ok, true);
+
+  // Tampering a single field must fail verification
+  const tamperedBytes = new TextEncoder().encode(contractsCanonical({ ...verifyPayload, note: "changed" }));
+  const bad = await crypto.subtle.verify({ name: "Ed25519" }, pair.publicKey, sig, tamperedBytes);
+  assert.equal(bad, false);
 });

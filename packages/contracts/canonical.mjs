@@ -1,27 +1,6 @@
-function normaliseNfc(val) {
-  if (typeof val === "string") return val.normalize("NFC");
-  if (Array.isArray(val)) return val.map(normaliseNfc);
-  if (val && typeof val === "object") {
-    const out = {};
-    for (const k of Object.keys(val)) out[k] = normaliseNfc(val[k]);
-    return out;
-  }
-  return val;
-}
+import { canonical } from "../stet-check/src/slip.js";
 
-function sortKeys(val) {
-  if (Array.isArray(val)) return val.map(sortKeys);
-  if (val && typeof val === "object") {
-    const out = {};
-    for (const k of Object.keys(val).sort()) out[k] = sortKeys(val[k]);
-    return out;
-  }
-  return val;
-}
-
-export function canonical(obj) {
-  return JSON.stringify(sortKeys(normaliseNfc(obj)));
-}
+export { canonical };
 
 export async function sentenceHash(s) {
   const norm = String(s).normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();

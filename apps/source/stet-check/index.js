@@ -11,5 +11,5 @@ export {
   validateReply
 } from "./core.js";
 
-export { digest, recordDigest, slip, verifySlip, stale } from "./slip.js";
+export { canonical, digest, recordDigest, slip, verifySlip, stale } from "./slip.js";
 export { fetchCrossref, statusFromCrossref } from "./crossref.js";

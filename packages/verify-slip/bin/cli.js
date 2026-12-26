@@ -1,26 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
-
-function normaliseNfc(val) {
-  if (typeof val === "string") return val.normalize("NFC");
-  if (Array.isArray(val)) return val.map(normaliseNfc);
-  if (val && typeof val === "object") {
-    const out = {};
-    for (const k of Object.keys(val)) out[k] = normaliseNfc(val[k]);
-    return out;
-  }
-  return val;
-}
-function sortKeys(val) {
-  if (Array.isArray(val)) return val.map(sortKeys);
-  if (val && typeof val === "object") {
-    const out = {};
-    for (const k of Object.keys(val).sort()) out[k] = sortKeys(val[k]);
-    return out;
-  }
-  return val;
-}
-const canonical = (obj) => JSON.stringify(sortKeys(normaliseNfc(obj)));
+import { canonical } from "@chiranth_nandi/stet-check";
 
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h") || !args[0]) {

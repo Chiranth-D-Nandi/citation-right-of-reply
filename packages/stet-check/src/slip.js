@@ -1,5 +1,31 @@
 import { norm, checkSentence, outcome } from "./core.js";
 
+function normaliseNfc(val) {
+  if (typeof val === "string") return val.normalize("NFC");
+  if (Array.isArray(val)) return val.map(normaliseNfc);
+  if (val && typeof val === "object") {
+    const out = {};
+    for (const k of Object.keys(val)) out[k] = normaliseNfc(val[k]);
+    return out;
+  }
+  return val;
+}
+
+function sortKeys(val) {
+  if (Array.isArray(val)) return val.map(sortKeys);
+  if (val && typeof val === "object") {
+    const out = {};
+    for (const k of Object.keys(val).sort()) out[k] = sortKeys(val[k]);
+    return out;
+  }
+  return val;
+}
+
+/** Single-source canonical JSON serialiser: NFC-normalised strings, recursively sorted keys. */
+export function canonical(obj) {
+  return JSON.stringify(sortKeys(normaliseNfc(obj)));
+}
+
 export async function digest(text) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return "sha256-" + [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");

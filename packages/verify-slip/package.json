@@ -11,6 +11,9 @@
     "bin",
     "README.md"
   ],
+  "dependencies": {
+    "@chiranth_nandi/stet-check": "^0.2.4"
+  },
   "engines": {
     "node": ">=20"
   }
