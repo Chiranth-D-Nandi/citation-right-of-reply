@@ -917,7 +917,8 @@ async function loadCitingReach() {
       return `<li><a href="${url}" target="_blank" rel="noopener">${host}</a> · ${rel} · reply capability: <code>${cap}</code> · ${party}</li>`;
     }).join("");
     const corrMeta = corr?.doi ? `<p class="para-id" style="margin:6px 0 0;">Correction DOI: <code>${esc(corr.doi)}</code> (${esc(corr.source || "publisher")}, verified ${esc((corr.verifiedAt || "").slice(0, 10))}). Excludes ${Array.isArray(data.unverified) ? data.unverified.length : 0} HTTP 403 unverified and ${Array.isArray(data.noVerbatimMatch) ? data.noVerbatimMatch.length : 0} paraphrased pages.</p>` : "";
-    el.innerHTML = `<details><summary>${esc(summary)}</summary><ul>${items}</ul>${corrMeta}</details>`;
+    const reprintLine = `<p class="para-id" style="margin:6px 0 0;"><strong>One of these seven pages now accepts a reply. <a href="https://citation-right-of-reply-reprint.vercel.app/" target="_blank" rel="noopener">This one.</a></strong> (Run by Stet, not by the publisher.)</p>`;
+    el.innerHTML = `<details><summary>${esc(summary)}</summary><ul>${items}</ul>${corrMeta}${reprintLine}</details>`;
     el.classList.remove("hidden");
   } catch (err) {
     console.warn("Failed to load citing-sites.json:", err);
@@ -927,8 +928,9 @@ async function loadCitingReach() {
 async function loadRelayReach() {
   const el = document.querySelector("#relay-reach");
   if (!el) return;
+  const reprintOrigin = "https://citation-right-of-reply-reprint.vercel.app";
   try {
-    const res = await fetch("https://citation-right-of-reply-relay.vercel.app/api/deliver", { cache: "no-store" });
+    const res = await fetch(`${reprintOrigin}/api/deliver`, { cache: "no-store" });
     if (!res.ok) return;
     const data = await res.json();
     const list = Array.isArray(data.receipts) ? data.receipts : [];
@@ -936,9 +938,48 @@ async function loadRelayReach() {
       el.classList.add("hidden");
       return;
     }
-    const updated = list.filter((e) => e.receipt?.outcome === "updated").length;
-    el.innerHTML = `<details><summary>Of the ${list.length} delivered relay record${list.length === 1 ? "" : "s"}, ${updated} updated.</summary><ul>${list.map((e) => `<li><code>${esc(e.receipt?.origin || "")}</code> · <strong>${esc(e.receipt?.outcome || "unknown")}</strong> · ${esc(e.receipt?.at || "")}</li>`).join("")}</ul></details>`;
+    const latest = list[0];
+    const rec = latest?.receipt || {};
+    const rep = latest?.reply || {};
+    const kid = rec.kid || rep.signature?.kid || "unknown";
+    const date = rec.verifiedAt || rec.at || rep.createdAt || "";
+    const slipId = rec.id || rec.replyHash || "";
+    el.innerHTML = `
+      <details open>
+        <summary><strong>v3 -&gt; v4:</strong> Signed reply verified on reprint (<code>${esc(kid)}</code> · ${esc(date.slice(0, 10))})</summary>
+        <div style="margin-top:6px;">
+          <p class="para-id" style="margin:4px 0;"><strong>${esc((rep.stance || "clarify").toUpperCase())}</strong>: ${esc(rep.body || "")}</p>
+          <p class="para-id" style="margin:4px 0;">kid: <code>${esc(kid)}</code> · date: <code>${esc(date)}</code> · <a href="${reprintOrigin}/" target="_blank" rel="noopener">Open reprint</a></p>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="ghost" id="writer-reprint-verify-btn">Verify receipt</button>
+            <button type="button" class="ghost" id="writer-reprint-tamper-btn">Tamper and check again</button>
+          </div>
+          <pre id="writer-reprint-verify-out" class="verify-result hidden" style="margin-top:6px;" aria-live="polite"></pre>
+        </div>
+      </details>`;
     el.classList.remove("hidden");
+
+    const runWriterVerify = async (tamper) => {
+      const out = document.querySelector("#writer-reprint-verify-out");
+      if (!out) return;
+      out.classList.remove("hidden");
+      out.textContent = tamper ? "Testing tampered slip against /api/verify..." : "Verifying receipt against /api/verify...";
+      try {
+        const vr = await fetch(`${reprintOrigin}/api/verify`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: slipId || undefined, tamper })
+        });
+        const vd = await vr.json();
+        out.textContent = vd.ok && vd.result === "PASS"
+          ? `PASS · kid=${vd.kid} · bytes=${vd.bytesChecked} · replyHash=${vd.replyHash}`
+          : `FAIL · reason=${vd.reason || "verification_failed"}${vd.tampered ? " (tampered 1 char)" : ""}`;
+      } catch (err) {
+        out.textContent = `FAIL · ${err.message}`;
+      }
+    };
+    document.querySelector("#writer-reprint-verify-btn")?.addEventListener("click", () => runWriterVerify(false));
+    document.querySelector("#writer-reprint-tamper-btn")?.addEventListener("click", () => runWriterVerify(true));
   } catch {
     el.classList.add("hidden");
   }

@@ -30,6 +30,19 @@ Updated `2026-12-23` from live Vercel deployments and local test runs.
 - `node eval/run_eval.mjs` : `23/24 (95.8%)` agreement (honest miss `C21`: citing withdrawn passage `p4` flags both `unknown_passage` and `number_not_found`, outcome `conflict`)
 - `node packages/stet-check/bin/cli.js verify examples/slips/valid.json apps/source/record.json` : exit `0`
 - `node packages/stet-check/bin/cli.js verify examples/slips/tampered.json apps/source/record.json` : exit `1`
+- `node scripts/export-receipt.mjs` : exports `research/relay/verified-reply.json` (`kid=stet-source-1`, `bytes=596`, `id=43f56c2a251e5cf6`) and updates `apps/reprint/replies.json`
+- `node packages/verify-slip/bin/cli.js research/relay/verified-reply.json --key ./research/relay/verified-key.json` : `PASS kid=stet-source-1 bytes=596`, exit `0`
+- `node scripts/verify-tamper-matrix.mjs` : `7/7 matched` (1 PASS + 6 expected failures):
+
+| Case | Expected | Actual | Result |
+| --- | --- | --- | --- |
+| unmodified slip | PASS, exit 0 | PASS, exit 0 | MATCH |
+| one character changed in body | TAMPERED, exit 2 | TAMPERED, exit 2 | MATCH |
+| one byte changed in sig | TAMPERED, exit 2 | TAMPERED, exit 2 | MATCH |
+| signature removed | TAMPERED, exit 2 | TAMPERED, exit 2 | MATCH |
+| kid swapped | UNKNOWN_KEY, exit 3 | UNKNOWN_KEY, exit 3 | MATCH |
+| key file replaced with another origin's key | TAMPERED, exit 2 | TAMPERED, exit 2 | MATCH |
+| stance changed | TAMPERED, exit 2 | TAMPERED, exit 2 | MATCH |
 
 ## Remaining Human / Optional Items
 

@@ -1,0 +1,24 @@
+diff --git a/conformance/manifest_rules.mjs b/conformance/manifest_rules.mjs
+index 0000000..1111111 100644
+--- a/conformance/manifest_rules.mjs
++++ b/conformance/manifest_rules.mjs
+@@ -496,8 +496,17 @@ export class ManifestRules {
+     let count = 0;
+     if (hasPeers) {
+       for (const peer of peers) {
+-        if (ManifestRules.originOf(peer) === null) {
++        const parsedOrigin = ManifestRules.originOf(peer);
++        if (parsedOrigin === null) {
+           report.add("manifest.peer_policy", "warn", `allowed_peers has ${NetworkRules.show(peer)}, which is not an origin such as https://partner.example. The reference runtime never matches it.`);
+         } else {
++          try {
++            const u = new URL(peer);
++            if ((u.pathname && u.pathname !== "/") || u.search || u.hash) {
++              report.add("manifest.peer_policy", "warn", `allowed_peers has ${NetworkRules.show(peer)}, which includes a path, query, or fragment. Use the bare origin ${parsedOrigin}.`);
++            }
++          } catch {
++            // already validated by originOf
++          }
+           count += 1;
+         }
+       }

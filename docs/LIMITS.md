@@ -33,7 +33,7 @@ When no visitor API key is configured, the writer's desk runs a **disclosed demo
 
 1. **Tier 1 : Integrity hash (built today):** every reply slip carries a SHA-256 `digest` of the normalised sentence so offline verifiers detect tampering.
 2. **Tier 2 : Origin-fetched record (built today):** the record is served via HTTPS CORS from the source origin (`record.json`).
-3. **Tier 3 : Ed25519 signature (not yet built):** cryptographic signature verified against `/.well-known/stet-key.json`.
+3. **Tier 3 : Ed25519 signature (built):** `stet.reply/1` slips signed with domain separation (`stet.reply/1\n` + canonical JSON) using `kid` `stet-source-1`, published at `apps/source/.well-known/stet-key.json` (`docs/KEYS.md`), verified offline via `node packages/verify-slip/bin/cli.js research/relay/verified-reply.json --key ./research/relay/verified-key.json` (exit `0`) and tested against 6 expected failure modes via `node scripts/verify-tamper-matrix.mjs` (`7/7 matched`). Live `POST /api/sign` returns `503 key_unconfigured` until `STET_SOURCE_PRIVATE_JWK` is set in Vercel.
 4. **Tier 4 : Named human approval (not yet built):** explicit sign-off by a named editor or author at the source.
 
 Note: a SHA-256 digest proves **integrity** (the sentence matches the slip), not cryptographic authorship or truth. Origin B is a **demonstration record** hosted for this challenge : it is **not operated by the authors or BMJ**.

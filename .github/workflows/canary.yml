@@ -25,11 +25,13 @@ jobs:
           S=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-source.vercel.app/)
           R=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-relay.vercel.app/)
           D=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-retraction.vercel.app/)
-          echo "writer=$W source=$S relay=$R retraction=$D"
+          P=$(curl -s -o /dev/null -w "%{http_code}" https://citation-right-of-reply-reprint.vercel.app/)
+          echo "writer=$W source=$S relay=$R retraction=$D reprint=$P"
           test "$W" = "200"
           test "$S" = "200"
           test "$R" = "200"
           test "$D" = "200"
+          test "$P" = "200"
 
       - name: Check keyless /api/route returns HTTP 200 completion
         run: |
@@ -49,13 +51,16 @@ jobs:
           cd "$TMP"
           npx -y @chiranth_nandi/stet-check --help | grep -q "stet-check verify"
 
-      - name: Run official conformance checker (files-only) on Writer and Source
+      - name: Run official conformance checker (files-only) on all five origins
         run: |
           set -e
           mkdir -p out
           node conformance/check_site.mjs https://citation-right-of-reply-writer.vercel.app/ --files-only --json > out/canary-writer.json
           node conformance/check_site.mjs https://citation-right-of-reply-source.vercel.app/ --files-only --json > out/canary-source.json
-          ! grep -q '"status": *"fail"' out/canary-writer.json out/canary-source.json
+          node conformance/check_site.mjs https://citation-right-of-reply-relay.vercel.app/ --files-only --json > out/canary-relay.json
+          node conformance/check_site.mjs https://citation-right-of-reply-retraction.vercel.app/ --files-only --json > out/canary-retraction.json
+          node conformance/check_site.mjs https://citation-right-of-reply-reprint.vercel.app/ --files-only --json > out/canary-reprint.json
+          ! grep -q '"status": *"fail"' out/canary-*.json
 
       - name: Open issue on failure
         if: failure()

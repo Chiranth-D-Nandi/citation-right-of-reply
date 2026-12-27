@@ -1,0 +1,64 @@
+{
+  "brand": "Stet Reprint Origin (BMJ 2014 / medicalxpress.com)",
+  "networks": [
+    {
+      "name": "stet_reprint",
+      "front_man": "stet_reprint_assistant",
+      "hocon": "./stet_reprint.network.json",
+      "description": "A verbatim reprint of medicalxpress.com quoting BMJ 2014 (10.1136/bmj.g7015), run by Stet to accept and cryptographically verify a signed source reply.",
+      "tags": ["agentified-website", "right-of-reply", "reprint", "verification"],
+      "sample_queries": [
+        "What published correction did the original page omit?",
+        "Is there a verified signed source reply on this reprint?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "mock": false,
+    "byok_router": "https://api.groq.com/openai/v1"
+  },
+  "allowed_peers": [
+    "https://citation-right-of-reply-source.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Verifies signed replies only against origins listed in trusted-signers.json."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "stet_reprint",
+    "front_man": "stet_reprint_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#8c2f1e" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "stet_reprint",
+        "front_man": "stet_reprint_assistant",
+        "aliases": ["stet_reprint", "stet_reprint_assistant"],
+        "url": "stet_reprint"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["read_reprint", "verify_receipt"]
+  }
+}

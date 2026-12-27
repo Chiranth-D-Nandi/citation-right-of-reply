@@ -1,0 +1,13 @@
+diff --git a/conformance/public_fetch.mjs b/conformance/public_fetch.mjs
+index 0000000..1111111 100644
+--- a/conformance/public_fetch.mjs
++++ b/conformance/public_fetch.mjs
+@@ -562,7 +562,7 @@ export class PublicFetch {
+    */
+   static endText(file) {
+     if (file.status === null) {
+-      return file.error;
++      return file.error || "no response (network error or CORS block)";
+     }
+     // Vercel names its reason in a header, such as DEPLOYMENT_DISABLED for a 402.
+     const reason = file.headers.get("x-vercel-error");

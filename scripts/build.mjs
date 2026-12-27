@@ -13,6 +13,7 @@ const BRIDGE_SRC = path.join(VENDOR, "templates", "bridge");
 
 const WRITER_DIR = path.join(ROOT, "apps", "writer");
 const SOURCE_DIR = path.join(ROOT, "apps", "source");
+const REPRINT_DIR = path.join(ROOT, "apps", "reprint");
 const STET_CHECK_SRC = path.join(ROOT, "packages", "stet-check", "src");
 
 async function exists(p) {
@@ -88,8 +89,10 @@ async function main() {
   console.log("1. Copying unmodified reference runtime and bridge...");
   await copyFresh(RUNTIME_SRC, path.join(WRITER_DIR, "runtime"));
   await copyFresh(RUNTIME_SRC, path.join(SOURCE_DIR, "runtime"));
+  await copyFresh(RUNTIME_SRC, path.join(REPRINT_DIR, "runtime"));
   await copyFresh(BRIDGE_SRC, path.join(WRITER_DIR, "bridge"));
   await copyFresh(BRIDGE_SRC, path.join(SOURCE_DIR, "bridge"));
+  await copyFresh(BRIDGE_SRC, path.join(REPRINT_DIR, "bridge"));
 
   // Replace upstream TODO bridge-actions.js scaffolding with clean, accurate bridge modules (D1).
   const writerOriginHint = process.env.STET_WRITER_ORIGIN || "https://citation-right-of-reply-writer.vercel.app";
@@ -104,7 +107,12 @@ async function main() {
     "utf8"
   );
 
-  console.log("2. Copying @stet/check ESM modules into both static bundles...");
+  await writeFile(
+    path.join(REPRINT_DIR, "bridge", "bridge-actions.js"),
+    `// Reprint origin shares no actions with external callers.\nexport function registerBridgeActions() {}\n`,
+    "utf8"
+  );
+  console.log("2. Copying @stet/check ESM modules into static bundles...");
   await copyFresh(STET_CHECK_SRC, path.join(WRITER_DIR, "stet-check"));
   await copyFresh(STET_CHECK_SRC, path.join(SOURCE_DIR, "stet-check"));
 

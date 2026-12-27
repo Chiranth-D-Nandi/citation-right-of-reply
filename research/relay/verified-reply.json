@@ -1,0 +1,35 @@
+{
+  "schema": "stet.exported-receipt/1",
+  "slip": {
+    "schema": "stet.reply/1",
+    "recordId": "sumner-bmj-2014",
+    "passageId": "p1",
+    "stance": "clarify",
+    "body": "Passage p1 reports 40% exaggerated advice, 33% exaggerated causal claims, and 36% exaggerated inference to humans from animal research in an observational sample of 462 UK university press releases. A published correction (10.1136/bmj.g7666, 2014-12-12) is linked on the source record.",
+    "sourceOrigin": "https://citation-right-of-reply-source.vercel.app",
+    "inReplyTo": "https://medicalxpress.com/news/2014-12-exaggeration-health-news-academic.html",
+    "createdAt": "2026-12-27T10:00:00.000Z",
+    "signature": {
+      "alg": "Ed25519",
+      "kid": "stet-source-1",
+      "sig": "WrZaYaVxWhQEdhuiqqrlmHUgAOCLJ4Sx_sN4-xqbyykkc6IP8VHrRii86bhO4nNx4hW-7LdwNhU0_qnhkRIABA"
+    }
+  },
+  "key": {
+    "schema": "stet.key/1",
+    "alg": "Ed25519",
+    "kid": "stet-source-1",
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "QyehtGJlUtrjk6xXq-gzF3jD2x8q-gg_bccsjj-CQJ4"
+    },
+    "created": "2026-12-27T00:00:00.000Z",
+    "status": "active",
+    "rotation": "https://github.com/Chiranth-D-Nandi/citation-right-of-reply/blob/main/docs/KEYS.md"
+  },
+  "signedBytesBase64": "c3RldC5yZXBseS8xCnsiYm9keSI6IlBhc3NhZ2UgcDEgcmVwb3J0cyA0MCUgZXhhZ2dlcmF0ZWQgYWR2aWNlLCAzMyUgZXhhZ2dlcmF0ZWQgY2F1c2FsIGNsYWltcywgYW5kIDM2JSBleGFnZ2VyYXRlZCBpbmZlcmVuY2UgdG8gaHVtYW5zIGZyb20gYW5pbWFsIHJlc2VhcmNoIGluIGFuIG9ic2VydmF0aW9uYWwgc2FtcGxlIG9mIDQ2MiBVSyB1bml2ZXJzaXR5IHByZXNzIHJlbGVhc2VzLiBBIHB1Ymxpc2hlZCBjb3JyZWN0aW9uICgxMC4xMTM2L2Jtai5nNzY2NiwgMjAxNC0xMi0xMikgaXMgbGlua2VkIG9uIHRoZSBzb3VyY2UgcmVjb3JkLiIsImNyZWF0ZWRBdCI6IjIwMjYtMTItMjdUMTA6MDA6MDAuMDAwWiIsImluUmVwbHlUbyI6Imh0dHBzOi8vbWVkaWNhbHhwcmVzcy5jb20vbmV3cy8yMDE0LTEyLWV4YWdnZXJhdGlvbi1oZWFsdGgtbmV3cy1hY2FkZW1pYy5odG1sIiwicGFzc2FnZUlkIjoicDEiLCJyZWNvcmRJZCI6InN1bW5lci1ibWotMjAxNCIsInNjaGVtYSI6InN0ZXQucmVwbHkvMSIsInNvdXJjZU9yaWdpbiI6Imh0dHBzOi8vY2l0YXRpb24tcmlnaHQtb2YtcmVwbHktc291cmNlLnZlcmNlbC5hcHAiLCJzdGFuY2UiOiJjbGFyaWZ5In0=",
+  "domainPrefix": "stet.reply/1\\n",
+  "replyHash": "sha256:43f56c2a251e5cf6f36666d7ee8b2184ceb27f437e3eff9802e4e3ef3f1e0341",
+  "bodyHash": "sha256:04190093456d4db95cd61f4dc1ec7b771f2d7e7ba0708ad0cbb32a41944656b3"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "stet.trusted-signers/1",
+  "allowlist": [
+    {
+      "origin": "https://citation-right-of-reply-source.vercel.app",
+      "keyUrl": "https://citation-right-of-reply-source.vercel.app/.well-known/stet-key.json",
+      "role": "source-record-origin",
+      "note": "Demonstration source record origin run by Stet for BMJ 2014 (10.1136/bmj.g7015)."
+    }
+  ]
+}

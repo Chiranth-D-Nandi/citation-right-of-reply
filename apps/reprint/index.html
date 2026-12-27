@@ -5,61 +5,192 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stet Reprint Origin (BMJ 2014 / medicalxpress.com)</title>
   <style>
-    :root { --paper:#FBF8F1; --paper-2:#F4EFE4; --ink:#14110F; --ink-2:#3F3832; --rule:#D9D2C3; --accent:#8C2F1E; --warn-bg:#FFF4E5; --warn-ink:#6B3F06; --serif:Georgia,serif; --sans:ui-sans-serif,Inter,Arial,sans-serif; --mono:ui-monospace,Consolas,monospace; }
+    :root { --paper:#FBF8F1; --paper-2:#F4EFE4; --ink:#14110F; --ink-2:#3F3832; --ink-3:#5B534C; --rule:#D9D2C3; --accent:#8C2F1E; --ok:#1F5B3A; --ok-bg:#ECF7F0; --fail:#8C1D18; --fail-bg:#FBEBEA; --warn-bg:#FFF4E5; --warn-ink:#6B3F06; --serif:"Iowan Old Style",Georgia,serif; --sans:ui-sans-serif,Inter,Arial,sans-serif; --mono:ui-monospace,Consolas,monospace; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 var(--sans); padding:24px; }
     .wrap { max-width:860px; margin:0 auto; }
-    .label { border:1px solid var(--accent); background:#FBEDEA; color:var(--accent); padding:12px 14px; border-radius:3px; margin-bottom:16px; }
-    .correction { border:1px solid var(--warn-ink); background:var(--warn-bg); color:var(--warn-ink); padding:12px 14px; border-radius:3px; margin:16px 0; }
-    blockquote { margin:16px 0; padding:12px 16px; border-left:3px solid var(--accent); background:var(--paper-2); font:18px/1.55 var(--serif); }
-    .meta { font:12.5px var(--mono); color:var(--ink-2); }
+    header { border-bottom:1px solid var(--rule); padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+    h1 { font:600 18px/1.2 var(--sans); margin:0; color:var(--accent); }
+    .label { border:1px solid var(--accent); background:#FBEDEA; color:var(--accent); padding:12px 14px; border-radius:3px; margin:0 0 16px; font-size:14px; }
+    blockquote { margin:16px 0; padding:14px 18px; border:1px solid var(--rule); border-left:4px solid var(--accent); background:var(--paper-2); font:18px/1.55 var(--serif); }
+    .correction { border:1px solid var(--warn-ink); background:var(--warn-bg); color:var(--warn-ink); padding:12px 14px; border-radius:3px; margin:16px 0; font-size:14.5px; }
+    .reply-card { border:1px solid var(--rule); border-left:4px solid var(--ok); background:var(--paper-2); padding:14px 16px; border-radius:3px; margin:16px 0; }
+    .reply-card .meta { margin-top:8px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 10px; }
+    button { font:600 14px var(--sans); padding:9px 16px; border-radius:3px; cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:var(--paper); }
+    button.secondary { background:var(--paper); color:var(--accent); }
+    button:disabled { opacity:0.6; cursor:not-allowed; }
+    .verify-out { padding:12px 14px; border-radius:3px; border:1px solid var(--rule); background:var(--paper-2); font:13px/1.5 var(--mono); margin:10px 0 14px; white-space:pre-wrap; word-break:break-word; }
+    .verify-out.pass { border-color:var(--ok); background:var(--ok-bg); color:var(--ok); }
+    .verify-out.fail { border-color:var(--fail); background:var(--fail-bg); color:var(--fail); }
+    pre.cli { margin:8px 0 18px; padding:10px 12px; border:1px solid var(--rule); background:var(--paper-2); border-radius:3px; font:12px/1.45 var(--mono); overflow:auto; }
+    .meta { font:12.5px/1.5 var(--mono); color:var(--ink-3); }
+    .section { border-top:1px solid var(--rule); margin-top:24px; padding-top:16px; }
     a { color:var(--accent); }
+    .hidden { display:none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <p class="label">
-      A reprint of <a href="https://medicalxpress.com/">https://medicalxpress.com/</a>, fetched 2026-12-26, verbatim snapshot placeholder pending raw fetched bytes. This origin is run by Stet, not by the publisher, and it accepts a signed reply on their behalf so you can see what that page would receive if it published one file.
+    <header>
+      <h1>Stet Reprint Origin · BMJ 2014 / medicalxpress.com</h1>
+      <span class="meta">
+        <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./links.json">links.json</a> ·
+        <a href="./reply-endpoint.json">reply-endpoint.json</a> ·
+        <a href="./api/deliver">api/deliver</a>
+      </span>
+    </header>
+
+    <p class="label" role="note">
+      A reprint of <a href="https://medicalxpress.com/news/2014-12-exaggeration-health-news-academic.html" target="_blank" rel="noopener">https://medicalxpress.com/news/2014-12-exaggeration-health-news-academic.html</a>, fetched 2026-12-26, verbatim. Run by Stet, not by the publisher. It accepts a signed reply on their behalf so you can see what that page would receive if it published one file.
     </p>
-    <div class="correction">
-      <strong>Published correction notice (not shown on the original page):</strong>
-      Sumner et al. (BMJ 2014, <code>10.1136/bmj.g7015</code>) has a publisher correction dated <strong>2014-12-12</strong>:
-      <a href="https://doi.org/10.1136/bmj.g7666" target="_blank" rel="noopener">doi:10.1136/bmj.g7666</a>.
-    </div>
+
     <blockquote id="reprint-quote">
-      "In 462 press releases on health related science, 40% contained exaggerated advice, 33% contained exaggerated causal claims, and 36% contained exaggerated inference to humans from animal research."
+      ". they found that 40% of press releases contained exaggerated advice, 33% contained exaggerated causal claims, and 36% contained exaggerated inference to humans from animal research, compared with the"
+      <div class="meta" style="margin-top:8px;">
+        Source URL: <a href="https://medicalxpress.com/news/2014-12-exaggeration-health-news-academic.html" target="_blank" rel="noopener">medicalxpress.com/news/2014-12-exaggeration-health-news-academic.html</a> · fetched 2026-12-26T08:05:00.678Z
+      </div>
     </blockquote>
-    <p class="meta">
-      Reply descriptor: <a href="./reply-endpoint.json">reply-endpoint.json</a> (<code>stet.reply-endpoint/1</code>)
-    </p>
-    <div id="replies"></div>
+
+    <div class="correction">
+      <strong>What that page never showed:</strong>
+      Correction <a href="https://doi.org/10.1136/bmj.g7666" target="_blank" rel="noopener">10.1136/bmj.g7666</a>, dated <strong>12 December 2014</strong>, for Sumner et al. (BMJ 2014, <code>10.1136/bmj.g7015</code>).
+      <br>
+      The original page carries no notice of this correction. It is one of the seven pages that quote this sentence; none of the seven shows it.
+    </div>
+
+    <section aria-labelledby="reply-heading">
+      <h2 id="reply-heading" style="font-size:16px; margin:18px 0 6px;">Signed reply from the source record origin</h2>
+      <div id="replies">
+        <p class="meta">Loading stored reply…</p>
+      </div>
+
+      <div class="actions">
+        <button id="verify-receipt-btn" type="button">Verify this receipt</button>
+        <button id="tamper-verify-btn" type="button" class="secondary">Tamper with the reply and check again</button>
+      </div>
+      <div id="verify-result" class="verify-out hidden" role="status" aria-live="polite"></div>
+
+      <p class="meta" style="margin-bottom:4px;">Verify offline with the same Ed25519 key (no server required beyond the key fetch):</p>
+      <pre class="cli">npx @chiranth_nandi/verify-slip research/relay/verified-reply.json \
+  --key https://citation-right-of-reply-source.vercel.app/.well-known/stet-key.json</pre>
+    </section>
+
+    <section id="assistant" class="section" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading" style="font-size:16px; margin:0 0 6px;">Ask the Reprint Origin</h2>
+      <p class="meta" id="assistant-status" role="status">Connecting assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
   </div>
+
   <script type="module">
-    const box = document.getElementById("replies");
+    const $ = (s) => document.querySelector(s);
+    const box = $("#replies");
+    const out = $("#verify-result");
+    let latestId = "";
+
     function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
     }
+
     async function loadReplies() {
       try {
         let res = await fetch("./api/deliver", { cache: "no-store" });
         if (!res.ok) res = await fetch("./replies.json", { cache: "no-store" });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const items = Array.isArray(data) ? data : (Array.isArray(data.receipts) ? data.receipts : []);
         if (!items.length) {
-          box.innerHTML = `<p class="meta">No replies delivered yet. POST a <code>stet.reply/1</code> JSON payload to <code>/api/deliver</code>.</p>`;
+          box.innerHTML = `<p class="meta">No verified replies stored yet.</p>`;
           return;
         }
+        latestId = items[0]?.receipt?.id || items[0]?.receipt?.replyHash || "";
         box.innerHTML = items.map((e) => {
           const r = e.reply || {};
           const rec = e.receipt || {};
-          return `<div class="correction"><strong>${esc(r.stance || "reply").toUpperCase()}</strong>: ${esc(r.body || "")}<div class="meta">${esc(rec.replyHash || "")} · ${esc(rec.at || "")}</div></div>`;
+          const kid = rec.kid || r.signature?.kid || "unknown";
+          const date = rec.verifiedAt || rec.at || r.createdAt || "";
+          const sigPrefix = String(r.signature?.sig || "").slice(0, 12);
+          return `
+            <div class="reply-card">
+              <div><strong>${esc((r.stance || "reply").toUpperCase())}</strong> · answering <code>${esc(r.recordId || "")}</code> / <code>${esc(r.passageId || "")}</code></div>
+              <p style="margin:8px 0 0;">${esc(r.body || "")}</p>
+              <div class="meta">
+                kid: <code>${esc(kid)}</code> · sig: <code>${esc(sigPrefix)}…</code> · date: ${esc(date)} · hash: <code>${esc(String(rec.replyHash || "").slice(0, 22))}…</code>
+                ${r.inReplyTo ? `<br>answers: <a href="${esc(r.inReplyTo)}" target="_blank" rel="noopener">${esc(r.inReplyTo)}</a>` : ""}
+              </div>
+            </div>
+          `;
         }).join("");
       } catch (err) {
-        console.warn("Could not load replies:", err);
+        box.innerHTML = `<p class="meta">Could not load stored replies (${esc(err.message)}).</p>`;
       }
     }
-    loadReplies();
+
+    async function runVerify(tamper) {
+      const btnA = $("#verify-receipt-btn");
+      const btnB = $("#tamper-verify-btn");
+      btnA.disabled = true;
+      btnB.disabled = true;
+      out.classList.remove("hidden", "pass", "fail");
+      out.textContent = tamper
+        ? "Flipping one character server-side and re-verifying Ed25519 signature…"
+        : "Re-verifying stored slip against published Ed25519 key…";
+      try {
+        const res = await fetch("./api/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: latestId || undefined, tamper })
+        });
+        const data = await res.json();
+        const isPass = data.ok === true && data.result === "PASS";
+        out.classList.add(isPass ? "pass" : "fail");
+        if (isPass) {
+          out.textContent = [
+            `PASS — signature verified against ${data.keyOrigin}/.well-known/stet-key.json`,
+            `kid: ${data.kid} | bytes checked: ${data.bytesChecked} | key status: ${data.keyStatus}`,
+            `replyHash: ${data.replyHash}`,
+            `bodyHash:  ${data.bodyHash}`
+          ].join("\n");
+        } else {
+          out.textContent = [
+            `FAIL${data.tampered ? " (tampered 1 char in body)" : ""} — reason: ${data.reason || "verification_failed"}`,
+            `bytes checked: ${data.bytesChecked ?? "n/a"} | id: ${data.id || "n/a"}`
+          ].join("\n");
+        }
+      } catch (err) {
+        out.classList.add("fail");
+        out.textContent = `FAIL — network error: ${err.message}`;
+      } finally {
+        btnA.disabled = false;
+        btnB.disabled = false;
+      }
+    }
+
+    $("#verify-receipt-btn").addEventListener("click", () => runVerify(false));
+    $("#tamper-verify-btn").addEventListener("click", () => runVerify(true));
+
+    await loadReplies();
+
+    try {
+      const { boot } = await import("./runtime/index.js");
+      const siteBase = new URL("./", import.meta.url).href;
+      await boot("#agent-app", {
+        originUrl: siteBase,
+        sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href
+      });
+      $("#assistant-status").textContent = "Reprint origin assistant connected.";
+    } catch (err) {
+      $("#assistant-status").textContent = `Assistant unavailable: ${err.message}`;
+    }
   </script>
 </body>
 </html>

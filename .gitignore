@@ -8,3 +8,6 @@ playwright-report/
 test-results/
 audit-logs/
 data/
+.stet-private/
+*.private.jwk.json
+.env.local

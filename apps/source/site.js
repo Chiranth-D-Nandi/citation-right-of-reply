@@ -130,26 +130,42 @@ async function main() {
     const out = $("#relay-results");
     if (!out) return;
     out.classList.remove("hidden");
-    out.textContent = "Checking citing pages in the network...";
-    const relayOrigin = "https://citation-right-of-reply-relay.vercel.app";
+    out.textContent = "Signing reply with source origin key...";
+    const reprintOrigin = "https://citation-right-of-reply-reprint.vercel.app";
     const t0 = Date.now();
     try {
-      const res = await fetch(`${relayOrigin}/api/deliver`, {
+      const signRes = await fetch("./api/sign", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recordId: Source.record?.id || "sumner-bmj-2014",
+          passageId: "p1",
+          stance: "clarify",
+          body: `Record v${Source.record?.version ?? 4} (${Source.record?.source || "source record"}): passage p1 reports 40% exaggerated advice in 462 UK university press releases (observational).`
+        })
+      });
+      const signData = await signRes.json();
+      if (!signRes.ok || !signData.ok || !signData.reply) {
+        out.innerHTML = `<div><strong>Signing refused:</strong> <code>${esc(signData.reason || `HTTP ${signRes.status}`)}</code>. Set <code>STET_SOURCE_PRIVATE_JWK</code> on the source project to enable signing.</div>`;
+        return;
+      }
+      const signedReply = signData.reply;
+      const kid = signedReply.signature?.kid || "unknown";
+      const sigPrefix = String(signedReply.signature?.sig || "").slice(0, 12);
+      out.textContent = `Sealed (${kid}, sig ${sigPrefix}…). Delivering to reprint...`;
+
+      const res = await fetch(`${reprintOrigin}/api/deliver`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           schema: "stet.deliver/1",
-          reply: {
-            stance: "clarify",
-            body: `Record v${Source.record?.version ?? 4} (${Source.record?.source || "source record"}) live relay update.`,
-            sourceOrigin: window.location.origin
-          }
+          reply: signedReply
         })
       });
       const ms = Date.now() - t0;
       const receipt = await res.json();
-      const shortHash = String(receipt.replyHash || "").slice(0, 12);
-      out.innerHTML = `<div><strong>Relay delivery complete:</strong> <code>${esc(relayOrigin)}</code> · <strong>${esc(receipt.outcome || "refused")}</strong> · ${ms}ms · <code>${esc(shortHash)}</code></div>`;
+      const shortHash = String(receipt.replyHash || signData.replyHash || "").slice(0, 16);
+      out.innerHTML = `<div><strong>Sealed reply:</strong> <code>${esc(kid)}</code> · sig <code>${esc(sigPrefix)}…</code> · ${esc(reprintOrigin)} · <strong>${esc(receipt.outcome || receipt.reason || "refused")}</strong> · ${ms}ms · <code>${esc(shortHash)}</code></div>`;
     } catch (err) {
       out.textContent = `No page in the network answered (${err.message}).`;
     }
