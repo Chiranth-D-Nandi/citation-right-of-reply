@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const FILES = ["core.js", "slip.js", "crossref.js", "index.js"];
+const FILES = ["core.js", "slip.js", "crossref.js", "attest.js", "sign-endpoint.js", "forensics.js", "index.js"];
 
 let mismatches = 0;
 for (const file of FILES) {

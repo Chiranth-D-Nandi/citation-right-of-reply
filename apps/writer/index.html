@@ -136,6 +136,38 @@
       </aside>
     </div>
 
+    <section id="reply-composer" class="verify-panel" aria-labelledby="composer-heading" style="margin:18px 0;">
+      <h2 id="composer-heading" class="pane-heading" style="margin-bottom:6px;">
+        <span>Signed reply composer</span>
+        <span class="para-id">POST /api/sign · no LLM key</span>
+      </h2>
+      <p class="para-id" style="margin:0 0 8px;">
+        Sign a <code>stet.reply/1</code> slip directly through this origin's signing endpoint. Choose one of the four stances below.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <label class="para-id" for="composer-record-id">Record ID
+          <input id="composer-record-id" type="text" value="sumner-bmj-2014" style="font-family:var(--mono); padding:4px 8px; border:1px solid var(--rule-2); background:var(--paper); color:var(--ink);">
+        </label>
+        <label class="para-id" for="composer-passage-id">Passage ID
+          <input id="composer-passage-id" type="text" value="p1" style="font-family:var(--mono); padding:4px 8px; border:1px solid var(--rule-2); background:var(--paper); color:var(--ink); width:90px;">
+        </label>
+      </div>
+      <label class="sr-only" for="composer-body">Reply body</label>
+      <textarea id="composer-body" rows="3" maxlength="2000" placeholder="Write a concise reply referencing the cited passage (1 to 2000 chars)."></textarea>
+      <div class="btn-row" role="group" aria-label="Sign reply with stance" style="margin-top:8px;">
+        <button type="button" data-sign-stance="clarify">clarify</button>
+        <button type="button" data-sign-stance="agree">agree</button>
+        <button type="button" data-sign-stance="challenge">challenge</button>
+        <button type="button" data-sign-stance="decline">decline</button>
+      </div>
+      <div id="composer-status" class="para-id hidden" role="status" aria-live="polite" style="margin-top:8px;"></div>
+      <pre id="composer-output" class="verify-result hidden" aria-live="polite" style="margin-top:6px;"></pre>
+      <div class="btn-row hidden" id="composer-fallback-row" style="margin-top:6px;">
+        <button type="button" class="ghost" id="composer-copy-unsigned-btn">Copy unsigned text</button>
+      </div>
+    </section>
+    <script type="module" src="./composer.js"></script>
+
     <section id="assistant" class="assistant-section" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading" class="pane-heading">Ask Stet</h2>
       <p class="assistant-note">

@@ -10,4 +10,5 @@ audit-logs/
 data/
 .stet-private/
 *.private.jwk.json
+stet-key.private.json
 .env.local

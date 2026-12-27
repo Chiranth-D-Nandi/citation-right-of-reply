@@ -2,6 +2,10 @@
 
 Stet is designed to be verifiable and honest about what it does not do.
 
+## What Stet does not do
+
+It does not judge whether a claim is true, only whether a sentence is supportable from the quoted passage, and it cannot detect a distortion shared identically by the passage and the article.
+
 ## Interaction model
 
 **Advisory only:** one sentence, after drafting; never copy review; the source has no veto; the writer can publish against a slip.

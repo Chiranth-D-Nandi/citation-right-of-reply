@@ -1,6 +1,6 @@
 {
   "name": "@chiranth_nandi/stet-check",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "description": "Deterministic lexical sentence check, one-use outbound gate, W3C Web Annotation reply slips, and staleness detection for Stet.",
   "license": "MIT",
   "author": "Chiranth D Nandi",
@@ -32,7 +32,10 @@
     ".": "./src/index.js",
     "./core": "./src/core.js",
     "./slip": "./src/slip.js",
-    "./crossref": "./src/crossref.js"
+    "./crossref": "./src/crossref.js",
+    "./attest": "./src/attest.js",
+    "./sign-endpoint": "./src/sign-endpoint.js",
+    "./forensics": "./src/forensics.js"
   },
   "bin": {
     "stet-check": "./bin/cli.js"

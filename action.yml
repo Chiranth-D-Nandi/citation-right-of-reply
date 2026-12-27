@@ -1,37 +1,27 @@
-name: "stet-check"
-description: "Verify W3C Web Annotation reply slips against a published record.json using @stet/check"
+name: "verify-slip"
+description: "Verify Ed25519-signed Stet reply slips (stet.reply/1), receipts (stet.receipt/1), and reply chains using @chiranth_nandi/verify-slip"
 inputs:
-  slips:
-    description: "Path(s) to slip JSON file(s) (space-separated, no shell metacharacters)"
+  slip:
+    description: "Path to signed slip JSON file"
     required: true
-  record:
-    description: "Path to record.json"
+  key:
+    description: "Path or HTTPS URL to stet.key/1 public key document"
     required: true
+  domain:
+    description: "Signature domain (stet.reply/1, stet.receipt/1, or stet.record/1)"
+    required: false
+    default: "stet.reply/1"
 runs:
   using: "composite"
   steps:
     - uses: actions/setup-node@v4
       with:
-        node-version: "20"
+        node-version: "22"
     - shell: bash
       env:
-        INPUT_SLIPS: ${{ inputs.slips }}
-        INPUT_RECORD: ${{ inputs.record }}
+        INPUT_SLIP: ${{ inputs.slip }}
+        INPUT_KEY: ${{ inputs.key }}
+        INPUT_DOMAIN: ${{ inputs.domain }}
         ACTION_PATH: ${{ github.action_path }}
       run: |
-        node -e '
-          const { execFileSync } = require("node:child_process");
-          const path = require("node:path");
-          const bad = /[;&|`$<>\\]/;
-          const slips = (process.env.INPUT_SLIPS || "").split(/\s+/).filter(Boolean);
-          const record = (process.env.INPUT_RECORD || "").trim();
-          if (!slips.length || !record) { console.error("Missing slips or record input."); process.exit(1); }
-          for (const p of [...slips, record]) {
-            if (bad.test(p) || p.split(/[\\/]/).includes("..")) {
-              console.error("Rejected unsafe path:", p);
-              process.exit(1);
-            }
-          }
-          const cli = path.join(process.env.ACTION_PATH, "packages", "stet-check", "bin", "cli.js");
-          execFileSync(process.execPath, [cli, "verify", ...slips, record], { stdio: "inherit" });
-        '
+        node "$ACTION_PATH/packages/verify-slip/bin/cli.js" "$INPUT_SLIP" --key "$INPUT_KEY" --domain "$INPUT_DOMAIN"
