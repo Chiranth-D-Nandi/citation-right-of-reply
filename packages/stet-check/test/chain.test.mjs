@@ -74,7 +74,7 @@ test("verifyChain accepts valid chain and rejects swapped parent, reorder, depth
 
 test("createAckHandler returns stet.receipt/1 rejected as stet.reply/1", async () => {
   const { priv, doc } = await mkKey("stet-ack-1");
-  const env = { STET_SIGNING_JWK: JSON.stringify(priv), STET_SIGNING_KID: "stet-ack-1" };
+  const env = { STET_SOURCE_PRIVATE_JWK: JSON.stringify(priv), STET_SIGNING_KID: "stet-ack-1" };
   const sign = createSignHandler({ origin: "https://example.test", env });
   const ack = createAckHandler({ origin: "https://example.test", env, keyDoc: doc });
 
@@ -109,7 +109,7 @@ test("retired kid stops minting while previous key still verifies archived slip"
   assert.equal((await verifyReply(archived, rotatedDoc, { allowRetired: true })).ok, true);
 
   const sign = createSignHandler({
-    env: { STET_SIGNING_JWK: JSON.stringify(oldK.priv), STET_SIGNING_KID: "old-1", STET_RETIRED_KIDS: "old-1" }
+    env: { STET_SOURCE_PRIVATE_JWK: JSON.stringify(oldK.priv), STET_SIGNING_KID: "old-1", STET_RETIRED_KIDS: "old-1" }
   });
   const res = mkRes();
   await sign({ method: "POST", headers: {}, body: { recordId: "r1", passageId: "p1", stance: "clarify", body: "No mint." } }, res);

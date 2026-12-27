@@ -28,11 +28,11 @@ This document describes the Ed25519 signing key published by the Stet demonstrat
    "previous": [{ "kid": "stet-source-1", "jwk": { "kty": "OKP", "crv": "Ed25519", "x": "..." }, "retiredAt": "2027-01-01T00:00:00.000Z" }]
    ```
 3. Add the old `kid` to `STET_RETIRED_KIDS` in the host environment so the origin refuses to mint new slips with the retired key (`403 kid_retired`).
-4. Update `STET_SIGNING_JWK`, `STET_SIGNING_KID`, and `STET_SIGNING_CREATED` in the host environment. Keep `previous` published so archived slips from 2027 keep verifying in 2030 and beyond.
+4. Update `STET_SOURCE_PRIVATE_JWK`, `STET_SIGNING_KID`, and `STET_SIGNING_CREATED` in the host environment. Keep `previous` published so archived slips from 2027 keep verifying in 2030 and beyond.
 
 ## Signer scope
 
-- This demonstration uses a single active signer key (`stet-source-1`) stored in Vercel environment settings as `STET_SOURCE_PRIVATE_JWK` (and also accepted as `STET_SIGNING_JWK` by `packages/stet-check/src/sign-endpoint.js`).
+- This demonstration uses a single active signer key (`stet-source-1`) stored in Vercel environment settings as `STET_SOURCE_PRIVATE_JWK`.
 
 ## Revocation
 

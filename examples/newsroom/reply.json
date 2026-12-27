@@ -1,0 +1,15 @@
+{
+  "schema": "stet.reply/1",
+  "recordId": "sumner-bmj-2014",
+  "passageId": "p1",
+  "stance": "clarify",
+  "body": "Passage p1 reports 40% exaggerated advice, 33% exaggerated causal claims, and 36% exaggerated inference to humans from animal research in an observational sample of 462 UK university press releases. A published correction (10.1136/bmj.g7666, 2014-12-12) is linked on the source record.",
+  "sourceOrigin": "https://citation-right-of-reply-source.vercel.app",
+  "inReplyTo": "https://medicalxpress.com/news/2014-12-exaggeration-health-news-academic.html",
+  "createdAt": "2026-12-27T10:00:00.000Z",
+  "signature": {
+    "alg": "Ed25519",
+    "kid": "stet-source-1",
+    "sig": "WrZaYaVxWhQEdhuiqqrlmHUgAOCLJ4Sx_sN4-xqbyykkc6IP8VHrRii86bhO4nNx4hW-7LdwNhU0_qnhkRIABA"
+  }
+}

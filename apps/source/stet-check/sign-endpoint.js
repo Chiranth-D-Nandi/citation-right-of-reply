@@ -9,7 +9,7 @@ const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const RATE_LIMIT_MAX = 60;
 
 export function readSigner(env = process.env) {
-  const raw = env.STET_SIGNING_JWK || env.STET_SOURCE_PRIVATE_JWK || "";
+  const raw = env.STET_SOURCE_PRIVATE_JWK || "";
   if (!raw) return null;
   let jwk;
   try {

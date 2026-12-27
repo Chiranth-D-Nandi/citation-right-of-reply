@@ -27,4 +27,4 @@ console.log(`Wrote private key: ${privPath} (gitignored — NEVER commit)`);
 console.log(`Env vars to paste into host settings:`);
 console.log(`  STET_SIGNING_KID=${kid}`);
 console.log(`  STET_SIGNING_CREATED=${created}`);
-console.log(`  STET_SIGNING_JWK=<paste contents of ${privPath} as single-line JSON>`);
+console.log(`  STET_SOURCE_PRIVATE_JWK=<paste contents of ${privPath} as single-line JSON>`);
