@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "options": {
+    "origin": null,
+    "scriptedOnly": false,
+    "filesOnly": false,
+    "parseTimeMs": null,
+    "column": null,
+    "fallbackColumn": null,
+    "labelColumn": null,
+    "timeoutMs": null,
+    "chrome": "C:\\Users\\chiranth\\AppData\\Local\\ms-playwright\\chromium-1260\\chrome-win64\\chrome.exe",
+    "concurrency": null,
+    "retryDelayMs": null
+  },
+  "rows": {
+    "1": {
+      "page": "done",
+      "lastTry": false,
+      "errorRetried": false,
+      "downRechecked": false
+    },
+    "2": {
+      "page": "done",
+      "lastTry": false,
+      "errorRetried": false,
+      "downRechecked": false
+    },
+    "3": {
+      "page": "done",
+      "lastTry": false,
+      "errorRetried": false,
+      "downRechecked": false
+    },
+    "4": {
+      "page": "done",
+      "lastTry": false,
+      "errorRetried": false,
+      "downRechecked": false
+    },
+    "5": {
+      "page": "done",
+      "lastTry": false,
+      "errorRetried": false,
+      "downRechecked": false
+    }
+  }
+}
