@@ -1,7 +1,7 @@
 {
   "source": "Wakefield et al. (The Lancet 1998, retracted 2010)",
   "home": "http://127.0.0.1:8802/",
-  "version": 4,
+  "version": 5,
   "status": "retracted",
   "notice": "Retracted by The Lancet on 6 February 2010 (doi:10.1016/S0140-6736(10)60175-4): \"several elements of the 1998 paper by Wakefield et al have been falsified\" and \"the editors of The Lancet fully retract this paper from the published record.\"",
   "design": "observational",
@@ -13,7 +13,7 @@
   "passages": [
     {
       "id": "p1",
-      "text": "We investigated a consecutive series of 12 children referred to a paediatric gastroenterology unit with a history of normal development followed by loss of acquired skills.",
+      "text": "12 children (mean age 6 years [range 3-10], 11 boys) were referred to a paediatric gastroenterology unit with a history of normal development followed by loss of acquired skills, including language, together with diarrhoea and abdominal pain.",
       "locator": "Summary, Methods",
       "validFrom": "1998-2",
       "validTo": null,
@@ -29,7 +29,7 @@
     },
     {
       "id": "p3",
-      "text": "We did not prove an association between measles, mumps, and rubella vaccine and the syndrome described.",
+      "text": "We identified associated gastrointestinal disease and developmental regression in a group of previously normal children, which was generally associated in time with possible environmental triggers.",
       "locator": "Discussion",
       "validFrom": "1998-2",
       "validTo": null,
@@ -110,7 +110,7 @@
       "change": "full retraction by The Lancet (doi:10.1016/S0140-6736(10)60175-4)"
     },
     {
-      "version": 4,
+      "version": 5,
       "date": "2026-12-23",
       "change": "v4 bitemporal schema (validFrom, validTo, knownAt)"
     }

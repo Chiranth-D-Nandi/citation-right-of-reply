@@ -41,7 +41,7 @@ const INITIAL_DRAFT = [
     id: "s3",
     paragraph: "¶3",
     text: "As the authors wrote, \"universities routinely amplify findings beyond what the data shows.\"",
-    suggested: "The authors wrote that \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
+    suggested: "The authors wrote that \"Exaggeration in news is strongly associated with exaggeration in press releases.\"",
     demoReply: {
       stance: "disputes",
       cited: ["p4"],
@@ -63,8 +63,8 @@ const INITIAL_DRAFT = [
   {
     id: "s5",
     paragraph: "¶5",
-    text: "In their study of press releases, the authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
-    suggested: "In their study of press releases, the authors wrote, \"The odds of exaggeration in news were substantially higher when the academic press releases issued by universities were exaggerated.\"",
+    text: "In their study of press releases, the authors wrote, \"Exaggeration in news is strongly associated with exaggeration in press releases.\"",
+    suggested: "In their study of press releases, the authors wrote, \"Exaggeration in news is strongly associated with exaggeration in press releases.\"",
     demoReply: {
       stance: "stands",
       cited: ["p4"],

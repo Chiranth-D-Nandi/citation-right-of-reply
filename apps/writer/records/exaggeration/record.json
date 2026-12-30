@@ -1,7 +1,7 @@
 {
   "source": "Sumner et al. (BMJ 2014)",
   "home": "http://127.0.0.1:8802/",
-  "version": 4,
+  "version": 6,
   "status": "current",
   "notice": "",
   "design": "observational",
@@ -39,9 +39,34 @@
     },
     {
       "id": "p4",
-      "text": "Exaggeration in news is strongly associated with exaggeration in press releases. Improving the accuracy of academic press releases could represent a key opportunity for reducing misleading health related news.",
+      "text": "Exaggeration in news is strongly associated with exaggeration in press releases.",
       "locator": "Abstract, Conclusions",
       "withdrawn": false,
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "p4b",
+      "text": "Improving the accuracy of academic press releases could represent a key opportunity for reducing misleading health related news.",
+      "locator": "Abstract, Conclusions",
+      "withdrawn": false,
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "p5",
+      "text": "Press releases (n=462) on biomedical and health related science issued by 20 leading UK universities in 2011, alongside their associated peer reviewed research papers and news stories (n=668).",
+      "locator": "Abstract, Sample",
+      "validFrom": "2014-12-9",
+      "validTo": null,
+      "knownAt": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "p6",
+      "text": "Therefore the odds of exaggerated news were substantially higher when the press releases issued by the academic institutions were exaggerated (odds ratios 6.5, 20, and 56, respectively).",
+      "locator": "Results body",
       "validFrom": "2014-12-9",
       "validTo": null,
       "knownAt": "2026-12-30T00:00:00.000Z"
@@ -104,7 +129,7 @@
       "change": "initial publication of this record"
     },
     {
-      "version": 4,
+      "version": 6,
       "date": "2026-12-23",
       "change": "v4 bitemporal schema (validFrom, validTo, knownAt)"
     }

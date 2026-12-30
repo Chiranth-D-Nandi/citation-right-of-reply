@@ -1,7 +1,7 @@
 {
   "source": "Crossref Retraction Desk (10.1038/s41586-020-2801-z)",
   "home": "https://citation-right-of-reply-source.vercel.app/",
-  "version": 4,
+  "version": 5,
   "status": "retracted",
   "notice": "Retracted per Crossref updated-by (notice 10.1038/s41586-022-05294-9, 2022-09-26). Data: Crossref / Retraction Watch (CC0). Retrieved 2026-12-23T18:17:16.995Z.",
   "design": "observational",
@@ -19,7 +19,10 @@
       "locator": "Crossref updated-by (10.1038/s41586-022-05294-9)",
       "validFrom": "2022-09-26",
       "validTo": null,
-      "knownAt": "2026-12-23T18:17:16.995Z"
+      "knownAt": "2026-12-23T18:17:16.995Z",
+      "kind": "derived",
+      "derivedFrom": "https://api.crossref.org/works/10.1038/s41586-020-2801-z",
+      "fetchedAt": "2026-12-30T00:00:00.000Z"
     },
     {
       "id": "p2",
@@ -27,7 +30,10 @@
       "locator": "Crossref updated-by (expression_of_concern)",
       "validFrom": "2021-08-30",
       "validTo": null,
-      "knownAt": "2026-12-23T18:17:16.995Z"
+      "knownAt": "2026-12-23T18:17:16.995Z",
+      "kind": "derived",
+      "derivedFrom": "https://api.crossref.org/works/10.1038/s41586-020-2801-z",
+      "fetchedAt": "2026-12-30T00:00:00.000Z"
     }
   ],
   "limits": [
@@ -62,7 +68,7 @@
   },
   "changelog": [
     {
-      "version": 4,
+      "version": 5,
       "date": "2026-12-23",
       "change": "Fetched from Crossref REST API updated-by (polite pool) on 2026-12-23T18:17:16.995Z"
     }

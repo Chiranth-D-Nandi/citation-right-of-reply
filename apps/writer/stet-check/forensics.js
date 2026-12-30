@@ -98,7 +98,12 @@ const ASPECT_PATIENT = /\b(patients?|humans?|people|adults?|children|clinical)\b
 const ASPECT_PRECLIN = /\b(mice|rats?|animals?|cells?|vitro|rodents?|model)\b/i;
 const STRENGTH_HIGH = /\b(significant|strong|clear|dramatic|massive|major|breakthrough)\b/i;
 
+const DENIAL = /\b(no|not|never|cannot|can't|without|failed to|did not|does not)\b/i;
+
 function scoreHedge(s) {
+  // "cannot establish whether press releases caused" is the least certain thing a sentence
+  // can say. A denial must never read as high certainty, whatever verbs it contains.
+  if (DENIAL.test(s)) return 0;
   if (HEDGE_STRONG.test(s) && !HEDGE_WEAK.test(s)) return 2;
   if (HEDGE_WEAK.test(s)) return 0;
   return 1;
@@ -147,6 +152,7 @@ export function certaintyShift(sentence, passageText) {
 }
 
 const ISSUE_DETAIL = {
+  causal_claim: () => "The study is observational; the sentence says one thing causes the other.",
   certainty_shift: (axis) => `The sentence is more certain about ${axis || "the finding"} than the cited passage.`,
   near_quote_drift: () => "A quoted phrase is close to the published wording but not the same.",
   negation_flip: () => "The sentence denies something the cited passage states.",
