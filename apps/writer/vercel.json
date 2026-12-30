@@ -1,13 +1,14 @@
 {
   "rewrites": [
-    { "source": "/.well-known/stet-key.json", "destination": "/api/stet-key" }
+    { "source": "/.well-known/stet-key.json", "destination": "/api/stet-key" },
+    { "source": "/.well-known/stet-log.json", "destination": "/api/stet-log" }
   ],
   "headers": [
     {
       "source": "/.well-known/stet-key.json",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=300" }
+        { "key": "Cache-Control", "value": "public, max-age=60" }
       ]
     },
     {

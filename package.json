@@ -10,6 +10,8 @@
   ],
   "scripts": {
     "setup": "node scripts/vendor.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "audit": "node verify-submission.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "check:sync": "node scripts/check-sync.mjs",

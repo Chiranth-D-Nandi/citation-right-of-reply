@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+node scripts/preflight.mjs
+
 echo "== 1. unit + adversarial =="
 node --test tests/unit.test.mjs tests/adversarial.test.mjs | tee /tmp/stet-t1
 grep -q "fail 0" /tmp/stet-t1

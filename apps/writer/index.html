@@ -168,6 +168,22 @@
     </section>
     <script type="module" src="./composer.js"></script>
 
+    <section id="proof" class="verify-panel" aria-labelledby="proof-heading" style="margin:18px 0;">
+      <h2 id="proof-heading" class="pane-heading" style="margin-bottom:6px;">
+        <span>Judge proof strip</span>
+        <span class="para-id">sign · verify · tamper · refuse</span>
+      </h2>
+      <div class="btn-row" role="group" aria-label="Cryptographic proof actions">
+        <button type="button" id="proof-sign-btn">Sign</button>
+        <button type="button" id="proof-verify-btn">Verify</button>
+        <button type="button" id="proof-tamper-btn" class="ghost">Tamper</button>
+        <button type="button" id="proof-refuse-btn" class="ghost">Refuse</button>
+        <button type="button" id="proof-restore-btn" class="ghost hidden">Restore original</button>
+      </div>
+      <pre id="proof-output" class="verify-result hidden" aria-live="polite" style="margin-top:8px;"></pre>
+    </section>
+    <script type="module" src="./proof.js"></script>
+
     <section id="assistant" class="assistant-section" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading" class="pane-heading">Ask Stet</h2>
       <p class="assistant-note">

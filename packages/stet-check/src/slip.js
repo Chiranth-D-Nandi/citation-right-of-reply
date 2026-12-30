@@ -1,29 +1,27 @@
 import { norm, checkSentence, outcome } from "./core.js";
 
-function normaliseNfc(val) {
-  if (typeof val === "string") return val.normalize("NFC");
-  if (Array.isArray(val)) return val.map(normaliseNfc);
-  if (val && typeof val === "object") {
-    const out = {};
-    for (const k of Object.keys(val)) out[k] = normaliseNfc(val[k]);
-    return out;
+function jcsSerialise(val) {
+  if (val === null || val === undefined) return "null";
+  if (typeof val === "boolean") return val ? "true" : "false";
+  if (typeof val === "number") {
+    if (!Number.isFinite(val)) throw new TypeError("RFC 8785 JCS forbids NaN and Infinity");
+    return Object.is(val, -0) ? "0" : String(val);
   }
-  return val;
+  if (typeof val === "string") return JSON.stringify(val.normalize("NFC"));
+  if (Array.isArray(val)) return "[" + val.map((x) => (x === undefined ? "null" : jcsSerialise(x))).join(",") + "]";
+  if (typeof val === "object") {
+    // RFC 8785 §3.2.3: sort property names by UTF-16 code unit order.
+    const keys = Object.keys(val)
+      .filter((k) => val[k] !== undefined)
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    return "{" + keys.map((k) => `${JSON.stringify(k.normalize("NFC"))}:${jcsSerialise(val[k])}`).join(",") + "}";
+  }
+  throw new TypeError(`Unsupported type in RFC 8785 JCS: ${typeof val}`);
 }
 
-function sortKeys(val) {
-  if (Array.isArray(val)) return val.map(sortKeys);
-  if (val && typeof val === "object") {
-    const out = {};
-    for (const k of Object.keys(val).sort()) out[k] = sortKeys(val[k]);
-    return out;
-  }
-  return val;
-}
-
-/** Single-source canonical JSON serialiser: NFC-normalised strings, recursively sorted keys. */
+/** Single-source RFC 8785 (JCS) canonical JSON serialiser with NFC-normalised strings. */
 export function canonical(obj) {
-  return JSON.stringify(sortKeys(normaliseNfc(obj)));
+  return jcsSerialise(obj);
 }
 
 export async function digest(text) {

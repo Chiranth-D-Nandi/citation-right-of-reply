@@ -1,0 +1,15 @@
+{
+  "schema": "stet.reply/1",
+  "recordId": "sumner-bmj-2014",
+  "passageId": "p1",
+  "stance": "clarify",
+  "stanceAsSent": "clarify",
+  "body": "Self-signed reproducible fixture referencing passage p2.",
+  "parent": null,
+  "createdAt": "2026-12-30T07:29:09.931Z",
+  "signature": {
+    "alg": "Ed25519",
+    "kid": "stet-selfsigned-2026-12-30",
+    "sig": "POebVH7u3Plyq0HUhhXTAinBNnZclFgTsSOyg9ZbmgM29D2K5Tt530RAq6uNad5rzt2m29Ijf-g7VAmOPucNAw"
+  }
+}

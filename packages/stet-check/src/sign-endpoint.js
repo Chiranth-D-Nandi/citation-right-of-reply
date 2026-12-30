@@ -2,7 +2,22 @@ import crypto from "node:crypto";
 import { keyDocument, signPayload, verifyReply } from "./attest.js";
 import { canonical } from "./slip.js";
 
-const VALID_STANCES = new Set(["clarify", "agree", "challenge", "decline"]);
+const CANONICAL_STANCES = new Set(["clarify", "agree", "challenge", "decline"]);
+const STANCE_ALIASES = Object.freeze({
+  stands: "agree",
+  narrower: "clarify",
+  disputes: "challenge",
+  disagree: "challenge",
+  cannot_say: "decline"
+});
+
+function normaliseStance(raw) {
+  if (typeof raw !== "string") return null;
+  const s = raw.trim().toLowerCase();
+  if (CANONICAL_STANCES.has(s)) return { stance: s, stanceAsSent: s };
+  if (STANCE_ALIASES[s]) return { stance: STANCE_ALIASES[s], stanceAsSent: s };
+  return null;
+}
 const MAX_BODY_BYTES = 4 * 1024;
 const MAX_REPLY_CHARS = 2000;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
@@ -146,7 +161,8 @@ export function createSignHandler({ origin = "", env = process.env } = {}) {
       res.status(400).json({ ok: false, reason: "invalid_passage_id" });
       return;
     }
-    if (typeof stance !== "string" || !VALID_STANCES.has(stance)) {
+    const normStance = normaliseStance(stance);
+    if (!normStance) {
       res.status(400).json({ ok: false, reason: "invalid_stance" });
       return;
     }
@@ -163,7 +179,8 @@ export function createSignHandler({ origin = "", env = process.env } = {}) {
       schema: "stet.reply/1",
       recordId: recordId.trim(),
       passageId: passageId.trim(),
-      stance,
+      stance: normStance.stance,
+      stanceAsSent: normStance.stanceAsSent,
       body: body.normalize("NFC"),
       parent: parent || null,
       inReplyTo: inReplyTo ? String(inReplyTo) : null,

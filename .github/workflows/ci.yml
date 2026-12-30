@@ -9,9 +9,12 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - run: node scripts/preflight.mjs
       - run: npm run setup
       - run: node scripts/build.mjs
       - run: node scripts/check-sync.mjs
+      - run: node scripts/verify-tamper-matrix.mjs
+      - run: node verify-submission.mjs
       - run: npm test --prefix packages/stet-check
       - run: node --test tests/adversarial.test.mjs
       - run: node --test packages/outbound-gate/test/gate.test.mjs

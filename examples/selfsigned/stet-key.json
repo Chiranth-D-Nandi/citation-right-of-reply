@@ -1,0 +1,13 @@
+{
+  "schema": "stet.key/1",
+  "alg": "Ed25519",
+  "kid": "stet-selfsigned-2026-12-30",
+  "jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "ZESLH-cSjdQC833MIhsN0JiViQy2Rj1h6pOGIt63LMM"
+  },
+  "created": "2026-12-30T07:29:09.931Z",
+  "status": "active",
+  "rotation": "https://github.com/Chiranth-D-Nandi/citation-right-of-reply/blob/main/docs/KEYS.md"
+}

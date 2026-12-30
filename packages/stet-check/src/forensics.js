@@ -92,6 +92,60 @@ export function causalLeap(sentence, record) {
   return [];
 }
 
+const HEDGE_STRONG = /\b(proves?|confirms?|causes?|caused|certainly|definitely)\b/i;
+const HEDGE_WEAK = /\b(may|might|could|suggests?|appears?|possibly|potentially)\b/i;
+const ASPECT_PATIENT = /\b(patients?|humans?|people|adults?|children|clinical)\b/i;
+const ASPECT_PRECLIN = /\b(mice|rats?|animals?|cells?|vitro|rodents?|model)\b/i;
+const STRENGTH_HIGH = /\b(significant|strong|clear|dramatic|massive|major|breakthrough)\b/i;
+
+function scoreHedge(s) {
+  if (HEDGE_STRONG.test(s) && !HEDGE_WEAK.test(s)) return 2;
+  if (HEDGE_WEAK.test(s)) return 0;
+  return 1;
+}
+
+function scoreAspect(s) {
+  if (ASPECT_PATIENT.test(s) && !ASPECT_PRECLIN.test(s)) return 2;
+  if (ASPECT_PRECLIN.test(s)) return 0;
+  return 1;
+}
+
+function scoreStrength(s) {
+  return STRENGTH_HIGH.test(s) ? 2 : 0;
+}
+
+/**
+ * Certainty-strength shift detector (K5, inspired by Pei & Jurgens).
+ * Evaluates three axes independently (never collapses them into one score):
+ *   - hedge (0..2)
+ *   - aspect (0..2)
+ *   - strength (0..2)
+ * Fires `certainty_shift` when the sentence scores >= 2 above the passage on any axis
+ * while sharing >= 3 content words.
+ */
+export function certaintyShift(sentence, passageText) {
+  const sWords = new Set(tokenise(sentence).filter((w) => w.length >= 4));
+  const pWords = new Set(tokenise(passageText).filter((w) => w.length >= 4));
+  const shared = [...sWords].filter((w) => pWords.has(w)).length;
+
+  const axes = {
+    hedge: { sentence: scoreHedge(sentence), passage: scoreHedge(passageText) },
+    aspect: { sentence: scoreAspect(sentence), passage: scoreAspect(passageText) },
+    strength: { sentence: scoreStrength(sentence), passage: scoreStrength(passageText) }
+  };
+  const movedAxes = Object.entries(axes)
+    .filter(([, v]) => v.sentence - v.passage >= 2)
+    .map(([k]) => k);
+
+  return {
+    fired: shared >= 3 && movedAxes.length > 0,
+    issue: shared >= 3 && movedAxes.length > 0 ? "certainty_shift" : null,
+    sharedWords: shared,
+    movedAxes,
+    axes
+  };
+}
+
 export function checkSentenceFull(sentence, record, cited = []) {
   const base = checkSentence(sentence, record, cited);
   const passages = (record?.passages || []).filter((p) => !p.withdrawn);

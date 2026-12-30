@@ -112,9 +112,10 @@ async function main() {
     `// Reprint origin shares no actions with external callers.\nexport function registerBridgeActions() {}\n`,
     "utf8"
   );
-  console.log("2. Copying @stet/check ESM modules into static bundles...");
-  await copyFresh(STET_CHECK_SRC, path.join(WRITER_DIR, "stet-check"));
-  await copyFresh(STET_CHECK_SRC, path.join(SOURCE_DIR, "stet-check"));
+  console.log("2. Copying @stet/check ESM modules into all 5 static bundles...");
+  for (const app of ["writer", "source", "relay", "reprint", "retraction-desk"]) {
+    await copyFresh(STET_CHECK_SRC, path.join(ROOT, "apps", app, "stet-check"));
+  }
 
   // Optionally patch peer origin and/or router URL in manifests + hocon
   let writerHocon = path.join(ROOT, "networks", "stet_desk.hocon");

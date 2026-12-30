@@ -35,7 +35,9 @@
     "./crossref": "./src/crossref.js",
     "./attest": "./src/attest.js",
     "./sign-endpoint": "./src/sign-endpoint.js",
-    "./forensics": "./src/forensics.js"
+    "./forensics": "./src/forensics.js",
+    "./log": "./src/log.js",
+    "./retraction": "./src/retraction.js"
   },
   "bin": {
     "stet-check": "./bin/cli.js"
