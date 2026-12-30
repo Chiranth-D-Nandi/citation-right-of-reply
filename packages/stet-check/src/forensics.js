@@ -146,16 +146,41 @@ export function certaintyShift(sentence, passageText) {
   };
 }
 
+const ISSUE_DETAIL = {
+  certainty_shift: (axis) => `The sentence is more certain about ${axis || "the finding"} than the cited passage.`,
+  near_quote_drift: () => "A quoted phrase is close to the published wording but not the same.",
+  negation_flip: () => "The sentence denies something the cited passage states.",
+  unit_mismatch: () => "A count appears where the record reports a percentage, or the reverse."
+};
+
 export function checkSentenceFull(sentence, record, cited = []) {
   const base = checkSentence(sentence, record, cited);
   const passages = (record?.passages || []).filter((p) => !p.withdrawn);
-  const extra = new Set([
+  const shifted = passages
+    .map((p) => certaintyShift(sentence, p.text))
+    .filter((r) => r.fired)
+    .flatMap((r) => r.movedAxes.map((axis) => `certainty_shift:${axis}`));
+
+  const raw = [
     ...nearQuoteDrift(sentence, passages),
     ...unitMismatch(sentence, passages),
     ...negationFlip(sentence, passages),
-    ...causalLeap(sentence, record)
-  ]);
-  const issues = [...new Set([...base.issues, ...extra])];
+    ...causalLeap(sentence, record),
+    ...shifted
+  ];
+  const extra = raw.map((i) => {
+    if (typeof i !== "string") return i;
+    const [code, axis] = i.split(":");
+    return { code, detail: ISSUE_DETAIL[code] ? ISSUE_DETAIL[code](axis) : "" };
+  });
+  const seen = new Set();
+  const issues = [];
+  for (const i of [...base.issues, ...extra]) {
+    const key = `${i.code}|${i.detail || ""}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    issues.push(i);
+  }
   return { ...base, issues };
 }
 

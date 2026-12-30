@@ -15,7 +15,7 @@ export const numbers = (s) => [
 
 const CAUSAL = /\b(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|makes?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|works?|worked|effect(ive)?|driv(e|es|en)|drove)\b|\bimproved?\s+(?!after\b|in\b|within\b|over\b|by\b|among\b)\w+/i;
 // Exclude amplifying idioms ("not only", "not just", "not merely") from negation suppression.
-const NEGATED_CAUSAL = /\b(not(?!\s+(?:only|just|merely)\b)|no|never|cannot|can't|did not|didn't|does not|doesn't|do not|don't|failed to|no evidence(?: that)?|unable to)\s+(?:\w+\s+){0,4}(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|driv(e|es|en)|drove)\b/i;
+const NEGATED_CAUSAL = /\b(not(?!\s+(?:only|just|merely)\b)|no|never|cannot|can't|did not|didn't|does not|doesn't|do not|don't|failed to|no evidence(?: that)?|unable to)\s+(?:\w+\s+){0,8}(cause[sd]?|causing|prevent(s|ed|ing)?|cut(s|ting)?|reduce[sd]?|reducing|boost(s|ed|ing)?|lower(s|ed|ing)?|improve[sd]?|leads? to|protects?( against)?|halve[sd]?|doubles?|cures?|reverse[sd]?|prove[sdn]?|proved|driv(e|es|en)|drove)\b/i;
 const HEDGE  = /\b(associated|association|linked|link between|correlat\w+|may|might|could)\b/i;
 const INVERSION = /\b(avoid\w*|without|stop\w*|instead of|not taking|discontinu\w*)\b/i;
 
@@ -116,7 +116,8 @@ export function checkSentence(sentence, record, citedIds = []) {
   const text = norm(passages.map((p) => p.text).join(" "));
   for (const q of quoted(sentence)) if (!text.includes(norm(q))) issues.push({ code: "quote_not_found", detail: q });
   const body = String(sentence).replace(/["\u201c][^"\u201d]*["\u201d]/g, "");
-  const have = new Set(numbers((cited.length ? cited : passages).map((p) => p.text).join(" ")));
+  const limitsText = (record.limits || []).map((l) => l.text).join(" ");
+  const have = new Set(numbers([...((cited.length ? cited : passages).map((p) => p.text)), limitsText].join(" ")));
   for (const n of numbers(body)) if (!have.has(n)) issues.push({ code: "number_not_found", detail: String(n) });
   // Flag explicit time/currency unit swaps and direction flips against cited passages.
   const srcText = (cited.length ? cited : passages).map((p) => p.text).join(" ");
@@ -133,8 +134,8 @@ export function checkSentence(sentence, record, citedIds = []) {
         issues.push({ code: "unit_mismatch", detail: `${u.value} ${u.unit} (record uses ${[...allowed].join("/")})` });
       }
     }
-    // Flag percent->count unit loss (e.g. "50 adults" where the record says "50%").
-    for (const m of norm(body).matchAll(/\b(\d+(?:[.,]\d+)?)\s+(adults?|people|patients?|cases?|children|participants?|subjects?|references?|releases?)\b/g)) {
+    // Flag percent->count unit loss (e.g. "50 adults" or "40 press releases" where the record says "40%").
+    for (const m of norm(body).matchAll(/\b(\d+(?:[.,]\d+)?)\s+(?:[a-z-]+\s+){0,2}(adults?|people|patients?|cases?|children|participants?|subjects?|references?|releases?)\b/g)) {
       const val = Number(m[1].replace(",", ""));
       const allowed = srcByValue.get(val);
       if (allowed && allowed.has("%")) {

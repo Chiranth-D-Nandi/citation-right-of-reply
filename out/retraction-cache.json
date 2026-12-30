@@ -1,0 +1,35 @@
+{
+  "updatedAt": "2026-12-30T10:31:17.377Z",
+  "dois": {
+    "10.1136/bmj.g7015": {
+      "retracted": false,
+      "kind": "correction",
+      "source": "crossref",
+      "checkedAt": "2026-12-30T10:31:12.179Z"
+    },
+    "10.1136/bmj.291.6499.884": {
+      "retracted": false,
+      "kind": null,
+      "source": "openalex",
+      "checkedAt": "2026-12-30T10:31:14.424Z"
+    },
+    "10.1016/s0140-6736(97)11096-0": {
+      "retracted": true,
+      "kind": "retraction",
+      "source": "openalex",
+      "checkedAt": "2026-12-30T10:31:15.238Z"
+    },
+    "10.1038/s41586-020-2801-z": {
+      "retracted": true,
+      "kind": "retraction",
+      "source": "openalex",
+      "checkedAt": "2026-12-30T10:31:15.959Z"
+    },
+    "10.1136/bmj.k3426": {
+      "retracted": false,
+      "kind": null,
+      "source": "openalex",
+      "checkedAt": "2026-12-30T10:31:16.486Z"
+    }
+  }
+}

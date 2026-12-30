@@ -37,7 +37,7 @@ function render() {
     </div>
     ${rec.notice ? `<div class="banner">${esc(rec.notice)}</div>` : ""}
     <p class="para-id">Design: <strong>${esc(rec.design)}</strong> · Population: <strong>${esc(rec.population)}</strong> · ${esc(crossrefNote)}</p>
-    <div class="meta-label">Passages (verbatim)</div>
+    <div class="meta-label">Source passages (demo record; verify quotes against linked DOI)</div>
     <ul class="passage-list">
       ${(rec.passages || []).map((p) => `
         <li class="passage-item ${p.withdrawn ? "withdrawn" : ""}">
