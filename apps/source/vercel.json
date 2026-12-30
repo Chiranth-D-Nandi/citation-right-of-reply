@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/.well-known/stet-key.json", "destination": "/api/stet-key" }
+  ],
   "headers": [
     {
       "source": "/(agent-manifest\\.json|source_desk\\.network\\.json|links\\.json|agent-mcp\\.json|record\\.json|\\.well-known/.*|records/.*)",

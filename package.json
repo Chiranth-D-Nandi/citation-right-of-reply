@@ -12,6 +12,7 @@
     "setup": "node scripts/vendor.mjs",
     "preflight": "node scripts/preflight.mjs",
     "audit": "node verify-submission.mjs",
+    "judge": "node scripts/preflight.mjs && node scripts/build.mjs && node scripts/check-sync.mjs && node scripts/verify-tamper-matrix.mjs && node eval/run_eval.mjs && node verify-submission.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
     "check:sync": "node scripts/check-sync.mjs",

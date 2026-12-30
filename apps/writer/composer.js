@@ -1,3 +1,5 @@
+import { renderTokenDiff } from "./diff.js";
+
 const $ = (sel) => document.querySelector(sel);
 
 async function signWithStance(stance) {
@@ -40,7 +42,10 @@ async function signWithStance(stance) {
       statusEl.textContent = `Signing refused (${data?.reason || `HTTP ${res.status}`}).`;
       return;
     }
-    statusEl.textContent = `Signed with kid=${data.kid || data.slip.signature?.kid || "unknown"} (stance=${stance}).`;
+    statusEl.innerHTML = renderTokenDiff(
+      `Record ${recordId} / ${passageId}`,
+      body
+    ) + `<div class="para-id" style="margin-top:6px;">Signed with <code>kid=${data.kid || data.slip.signature?.kid || "unknown"}</code> (stance=${stance}${data.slip.stanceAsSent && data.slip.stanceAsSent !== stance ? `, sent=${data.slip.stanceAsSent}` : ""}).</div>`;
     outEl.textContent = JSON.stringify(data.slip, null, 2);
     outEl.classList.remove("hidden");
   } catch (err) {
