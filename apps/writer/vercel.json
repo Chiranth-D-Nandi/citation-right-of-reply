@@ -1,7 +1,8 @@
 {
   "rewrites": [
     { "source": "/.well-known/stet-key.json", "destination": "/api/stet-key" },
-    { "source": "/.well-known/stet-log.json", "destination": "/api/stet-log" }
+    { "source": "/.well-known/stet-log.json", "destination": "/api/stet-log" },
+    { "source": "/replies/:sig.jsonld", "destination": "/api/claim-review?sig=:sig" }
   ],
   "headers": [
     {

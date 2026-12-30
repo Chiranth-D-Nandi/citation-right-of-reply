@@ -1,0 +1,14 @@
+{
+  "name": "@chiranth_nandi/stet-slip",
+  "version": "0.1.0",
+  "description": "Zero-dependency <stet-slip> custom element and browser WebCrypto verifier for Ed25519-signed Stet reply slips.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./stet-slip.js"
+  },
+  "files": [
+    "stet-slip.js",
+    "README.md"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "apiVersion": 3,
+  "name": "stet/slip",
+  "title": "Stet Reply Slip",
+  "category": "widgets",
+  "description": "Embed and verify an Ed25519-signed Stet reply slip.",
+  "attributes": {
+    "src": { "type": "string", "default": "" },
+    "key": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false }
+}
