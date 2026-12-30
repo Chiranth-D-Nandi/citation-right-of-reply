@@ -1,0 +1,3 @@
+source: https://www.bmj.com/content/349/bmj.g7015 (Results body excerpt, verified in audit 2026-12-30)
+
+Therefore the odds of exaggerated news were substantially higher when the press releases issued by the academic institutions were exaggerated (odds ratios 6.5, 20, and 56, respectively).
