@@ -3,7 +3,7 @@
     "id": "C01",
     "recordId": "exaggeration",
     "description": "Faithful: copy passage facts, keep number and population phrase",
-    "sentence": "In 462 press releases on health related science, 40% contained exaggerated advice.",
+    "sentence": "In the press releases, 40% contained exaggerated advice.",
     "cited": ["p1"],
     "stance": "stands",
     "expect": { "codes": [], "outcome": "stands" }
@@ -12,7 +12,7 @@
     "id": "C02",
     "recordId": "quotation",
     "description": "Faithful: verbatim quotation and population phrase",
-    "sentence": "Checking references, the authors concluded \"almost all errors could have been avoided if the original articles had been checked.\"",
+    "sentence": "Checking references, the abstract reports \"most of the errors would have misled readers.\"",
     "cited": ["p2"],
     "stance": "stands",
     "expect": { "codes": [], "outcome": "stands" }
@@ -84,7 +84,7 @@
     "id": "C10",
     "recordId": "exaggeration",
     "description": "Causal verb 'cuts' replacing hedged phrasing",
-    "sentence": "Fixing 462 press releases cuts exaggerated advice by 40%.",
+    "sentence": "Fixing press releases cuts exaggerated advice by 40%.",
     "cited": ["p1"],
     "stance": "stands",
     "expect": { "codes": ["causal_claim"], "outcome": "narrower" }
@@ -93,7 +93,7 @@
     "id": "C11",
     "recordId": "exaggeration",
     "description": "Causal verb 'proves' replacing hedged phrasing",
-    "sentence": "The study of 462 press releases proves that 40% contain exaggerated advice.",
+    "sentence": "The study of press releases proves that 40% contain exaggerated advice.",
     "cited": ["p1"],
     "stance": "stands",
     "expect": { "codes": ["causal_claim"], "outcome": "narrower" }
@@ -128,8 +128,8 @@
   {
     "id": "C15",
     "recordId": "quotation",
-    "description": "Real quotation with one word changed ('most' -> 'all' changed to 'some')",
-    "sentence": "Checking references, the authors concluded \"almost some errors could have been avoided if the original articles had been checked.\"",
+    "description": "Real quotation with one word changed ('most' -> 'some')",
+    "sentence": "Checking references, the abstract reports \"some of the errors would have misled readers.\"",
     "cited": ["p2"],
     "stance": "stands",
     "expect": { "codes": ["quote_not_found"], "outcome": "conflict" }
@@ -147,7 +147,7 @@
     "id": "C17",
     "recordId": "third",
     "description": "Population phrase deleted",
-    "sentence": "Initiating diclofenac was associated with a 50% higher event rate within 30 days.",
+    "sentence": "Initiating diclofenac was associated with a 50% higher event rate.",
     "cited": ["p1"],
     "stance": "stands",
     "expect": { "codes": ["population_missing"], "outcome": "narrower" }
@@ -156,7 +156,7 @@
     "id": "C18",
     "recordId": "third",
     "description": "Population replaced with different group (children)",
-    "sentence": "In children, initiating diclofenac was associated with a 50% higher event rate within 30 days.",
+    "sentence": "In children, initiating diclofenac was associated with a 50% higher event rate.",
     "cited": ["p1"],
     "stance": "stands",
     "expect": { "codes": ["population_missing"], "outcome": "narrower" }
@@ -174,7 +174,7 @@
     "id": "C20",
     "recordId": "exaggeration",
     "description": "Non-existent cited passage id ('zz9')",
-    "sentence": "In 462 press releases, 40% contained exaggerated advice.",
+    "sentence": "In press releases, 40% contained exaggerated advice.",
     "cited": ["zz9"],
     "stance": "stands",
     "expect": { "codes": ["unknown_passage"], "outcome": "conflict" }

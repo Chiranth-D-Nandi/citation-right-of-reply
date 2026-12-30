@@ -13,27 +13,27 @@
   "passages": [
     {
       "id": "p1",
-      "text": "In a series of 252 nationwide cohort studies of Danish adults, initiating diclofenac was associated with a 50% higher event rate of major adverse cardiovascular events within 30 days compared with non-initiators.",
+      "text": "The adverse event rate among diclofenac initiators increased by 50% compared with non-initiators (incidence rate ratio 1.5, 95% confidence interval 1.4 to 1.7), 20% compared with paracetamol or ibuprofen initiators (both 1.2, 1.1 to 1.3), and 30% compared with naproxen initiators (1.3, 1.1 to 1.5).",
       "locator": "Abstract, Results",
       "validFrom": "2018-9-4",
       "validTo": null,
-      "knownAt": "2026-12-22T00:00:00.000Z"
+      "knownAt": "2026-12-30T00:00:00.000Z"
     },
     {
       "id": "p2",
-      "text": "The cardiovascular risk was increased by 20% compared with ibuprofen or paracetamol initiators and by 30% compared with naproxen initiators.",
+      "text": "Diclofenac initiation also increased the risk of upper gastrointestinal bleeding at 30 days, by approximately 4.5-fold compared with no initiation, 2.5-fold compared with initiation of ibuprofen or paracetamol, and to a similar extent as naproxen initiation.",
       "locator": "Abstract, Results",
       "validFrom": "2018-9-4",
       "validTo": null,
-      "knownAt": "2026-12-22T00:00:00.000Z"
+      "knownAt": "2026-12-30T00:00:00.000Z"
     },
     {
       "id": "p3",
-      "text": "The increased event rate ratio for diclofenac initiation was observed in both men and women of all ages and also at low doses in Danish adults.",
-      "locator": "Results, Subgroup analyses",
+      "text": "Diclofenac poses a cardiovascular health risk compared with non-use, paracetamol use, and use of other traditional non-steroidal anti-inflammatory drugs.",
+      "locator": "Abstract, Conclusions",
       "validFrom": "2018-9-4",
       "validTo": null,
-      "knownAt": "2026-12-22T00:00:00.000Z"
+      "knownAt": "2026-12-30T00:00:00.000Z"
     }
   ],
   "limits": [

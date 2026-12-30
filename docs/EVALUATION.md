@@ -2,8 +2,8 @@
 
 Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 
-- **Date:** 2026-12-30T10:31:51.261Z
-- **Commit:** `1398fd0`
+- **Date:** 2026-12-30T10:35:36.061Z
+- **Commit:** `f89c78f`
 - **Agreement:** 28/29 (96.6%)
 - **Threshold:** >= 24/26 (90%)
 - **Asserted when abstention was required:** 0 of 29
@@ -27,7 +27,7 @@ Generated automatically by `node eval/run_eval.mjs` : do not hand-edit.
 | C12 | third | Causal verb 'reduces' without hedge | `causal_claim` | `causal_claim` | `narrower` | `narrower` | PASS |
 | C13 | third | Causal verb paired with hedge word 'may' | `[]` | `[]` | `stands` | `stands` | PASS |
 | C14 | quotation | Invented quotation (>8 chars) | `quote_not_found` | `quote_not_found` | `conflict` | `conflict` | PASS |
-| C15 | quotation | Real quotation with one word changed ('most' -> 'all' changed to 'some') | `quote_not_found` | `quote_not_found` | `conflict` | `conflict` | PASS |
+| C15 | quotation | Real quotation with one word changed ('most' -> 'some') | `quote_not_found` | `quote_not_found` | `conflict` | `conflict` | PASS |
 | C16 | exaggeration | Quotation marks around a paraphrase | `quote_not_found` | `quote_not_found` | `conflict` | `conflict` | PASS |
 | C17 | third | Population phrase deleted | `population_missing` | `population_missing` | `narrower` | `narrower` | PASS |
 | C18 | third | Population replaced with different group (children) | `population_missing` | `population_missing` | `narrower` | `narrower` | PASS |

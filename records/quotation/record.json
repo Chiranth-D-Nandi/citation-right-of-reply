@@ -15,36 +15,27 @@
   "passages": [
     {
       "id": "p1",
-      "text": "The accuracy of 300 references and quotations in six medical journals was examined; 15% of the quotations in the original papers were misquoted.",
-      "locator": "Abstract, Results",
+      "text": "The accuracy of quotations and references in six medical journals published during January 1984 was assessed.",
+      "locator": "Abstract",
       "validFrom": "1985-9-28",
       "validTo": null,
-      "knownAt": "2026-12-22T00:00:00.000Z"
+      "knownAt": "2026-12-30T00:00:00.000Z"
     },
     {
       "id": "p2",
-      "text": "In the worst cases the authors concluded \"almost all errors could have been avoided if the original articles had been checked.\"",
-      "locator": "Discussion",
+      "text": "The original author was misquoted in 15% of all references, and most of the errors would have misled readers.",
+      "locator": "Abstract",
       "validFrom": "1985-9-28",
       "validTo": "2026-12-30",
-      "knownAt": "2026-12-22T00:00:00.000Z"
+      "knownAt": "2026-12-30T00:00:00.000Z"
     },
     {
       "id": "p3",
-      "text": "Overall citation errors occurred in 24% of the references examined across the six medical journals.",
-      "locator": "Results, Table 1",
+      "text": "Errors in citation of references occurred in 24%, of which 8% were major errors--that is, they prevented immediate identification of the source of the reference.",
+      "locator": "Abstract",
       "validFrom": "1985-9-28",
       "validTo": null,
-      "knownAt": "2026-12-22T00:00:00.000Z"
-    },
-    {
-      "id": "p4",
-      "text": "Earlier preliminary count estimated 41% error rate prior to reconciliation of duplicate citations.",
-      "locator": "Preliminary draft note",
-      "withdrawn": true,
-      "validFrom": "1985-9-28",
-      "validTo": null,
-      "knownAt": "2026-12-22T00:00:00.000Z"
+      "knownAt": "2026-12-30T00:00:00.000Z"
     }
   ],
   "limits": [
